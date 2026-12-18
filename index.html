@@ -429,6 +429,186 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
 @media (prefers-reduced-motion:reduce){
  #curvePlot .plotSeries{transition:none}
 }
+
+/* 角色录入 */
+#base{display:grid;gap:1.1rem}
+#base .sheading{flex-wrap:wrap}
+.panelCard{background:linear-gradient(110deg,#162939,#122030 68%,#152738);border-color:#385364;padding-top:1.1rem}
+.stepNum{font:650 .81rem/1.3 "Avenir Next",system-ui,sans-serif;border:1px solid #8d7853a6;background:#453a2c5e;color:var(--amber);display:inline-grid;place-content:center;border-radius:.39rem;width:1.84rem;height:1.68rem;margin-right:.17rem}
+#panelGuide{margin-top:.29rem}
+.panelLinks{display:flex;align-items:center;gap:1rem;font-size:.81rem}
+.panelLinks a,#skipExtras{text-decoration:none}
+#skipExtras{display:none}
+.panelLinks a:hover,#skipExtras:hover{text-decoration:underline}
+#fifth[aria-invalid="true"]{border-color:var(--loss)}
+.panelFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.12rem;margin-top:1.06rem}
+.panelFields label,#altPick>label{display:block;font-size:.89rem;font-weight:520;color:#d5e1ef;margin-bottom:.34rem}
+.panelFields input[type=number]{background:#0b1723;font-size:1.15rem;min-height:3.12rem;padding-left:.86rem;border-color:#536c80}
+.panelFields input[type=number]:focus{border-color:var(--green)}
+.panelFields input::placeholder{font-size:.94rem;color:#8d9eae;font-weight:420}
+.number input[aria-invalid=true]{border-color:var(--loss)}
+#sampleTip{color:var(--amber)}
+.notice{font-size:.81rem;display:flex;align-items:center;justify-content:space-between;gap:.74rem;line-height:1.65;margin-top:1rem;color:#f2d199;background:#b7975920;padding:.52rem .82rem;border-radius:.55rem}
+.notice button{flex:none}
+.setupGrid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(23rem,1fr);gap:1.1rem;align-items:start}
+.extras{display:grid;gap:1rem;min-width:0}
+.treeCard,.equipCard,.skillCard,.recap{padding:1.21rem 1.33rem;container-type:inline-size}
+#treeTitle+.small{color:var(--amber)}
+#firstTier{border-top:1px solid var(--line);margin-top:.84rem}
+#firstTier summary{gap:.5rem;min-height:2.95rem}
+#statsSummary{margin-left:auto;font-size:.76rem;text-align:right}
+.tier,.fifthSet{border-top:1px solid var(--line);padding-block:.78rem 1rem}
+#tier1{border-top:0;padding-top:0}
+.tierHead,.optionLine,.lock,.skillFlags span,.buffHead,.battleLine,.resultsHead,.resultLinks,.primary{display:flex;align-items:center}
+.tierHead{gap:.6rem;margin-bottom:.5rem;min-height:2rem}
+.tierHead h3{font-size:.92rem;font-weight:560}
+.spent{font-size:.765rem;color:#afc0d3;border:1px solid #324860;background:#192737;padding:.08rem .48rem;border-radius:.38rem;line-height:1.6}
+.spent.full{color:var(--green);background:#183732;border-color:#28564d}
+.lock{margin-left:auto;font-size:.79rem;gap:.36rem;cursor:pointer;color:#b9c8d7;min-height:2rem}
+.clearTier{margin-left:auto;min-height:2rem;font-size:.78rem}
+.lock+.clearTier{margin-left:.25rem;padding-left:.88rem;border-left:1px solid var(--line)}
+.lock input,.optionLine input,.skillFlags input{width:1rem;height:1rem;margin:0;cursor:pointer}
+.nodeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem}
+.talent{border:1px solid #3a4b60;border-radius:.64rem;background:#0d1926;display:flex;align-items:center;justify-content:space-between;gap:.28rem;padding:.58rem .64rem;min-width:0;position:relative}
+.talent:hover,.talent:focus-within{border-color:#8ca6be}
+.talent.active{border-color:#bb9967;background:linear-gradient(105deg,#332e27,#232831)}
+.talent.locked{background:#101b26;border-color:#293c50}
+.talent label{display:grid;flex:1;gap:.15rem;min-width:0}
+.talent label strong{font-size:.88rem;color:#e1e9f2;font-weight:560}
+.talent label span{font-size:.704rem;line-height:1.45;color:#a5b6c8;overflow-wrap:anywhere}
+.talent.active label strong{color:var(--amber)}
+.talent select{font-size:.8rem;width:3.68rem;min-height:2.22rem;line-height:1.35;background:#152536;color:#baccde;border:1px solid #425870;padding-inline:.23rem;cursor:pointer}
+.talent.active select{color:#fee1a8;border-color:#998257;background:#322f29}
+.talent input[type=checkbox]{margin:0;width:1.12rem;height:1.12rem;cursor:pointer}
+.talent input[type=checkbox]:disabled{cursor:default}
+.talent:has(input[type=checkbox]) label:after{content:"";position:absolute;inset:0}
+.talent input[type=checkbox]{position:relative;z-index:1}
+#tier4 .talent{min-height:3.5rem}
+#tier1 .talent select{width:4.5rem}
+#tier1 .talent{padding-block:.32rem}
+.optionLine,.skillFlags span{gap:.44rem;min-height:2rem;font-size:.82rem;color:#d6e2ef}
+.optionLine label,.skillFlags label{padding-block:.33rem}
+.skillFlags{display:flex;justify-content:flex-end;gap:.95rem;flex-wrap:wrap}
+.skillFlags:not(:has(span:not([hidden]))){display:none}
+.fifthSet{padding-bottom:0}
+.fifthSet .tierHead{min-height:1.72rem;margin-bottom:.72rem}
+.fifthPick,.engravingRow{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.fifthNumbers,#altPick{margin-top:.74rem}
+#altPick>label{font-size:.83rem}
+#altPick .optionLine{margin-top:.36rem}
+#passiveCheck{color:#efcb91}
+#base .pair{align-items:start}
+#base .pair label{font-size:.83rem}
+.engravingRow{margin-top:1.05rem}
+.equipCard details{margin-top:.68rem;border-block:1px solid var(--line)}
+.equipCard summary{min-height:2.7rem;font-size:.85rem}
+.equipCard summary .small{margin-left:auto}
+.equipCard details[open]{padding-bottom:.8rem}
+.buffHead{margin-top:.88rem;justify-content:space-between}
+.buffHead h3{font-size:.92rem}
+.buffHead+.hint{margin-top:.32rem;margin-bottom:.72rem}
+#otherBuffs{border-bottom:0}
+#autoBonus{color:#87d5c0;margin-top:.25rem}
+#autoBonus[hidden]+*{margin-top:0}
+.skillCard .layer{padding:.64rem 0}
+.skillCard .groupBox{margin-top:.78rem}
+.skillCard .optionLine{margin-top:.55rem}
+.skillCard .groupName{font-size:.81rem;gap:.34rem}
+.recap{border-color:#40545b;background:linear-gradient(130deg,#162935,#152331)}
+.recap h2{font-size:1rem}
+.previewStats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
+.previewStats div{display:grid}
+.previewStats strong{color:var(--amber);font-size:1.13rem}
+.battleLine{justify-content:space-between;gap:.35rem;flex-wrap:wrap;font-size:.81rem;border-top:1px solid #304350;padding:.54rem 0}
+.battleLine strong{font-weight:550;color:#cbdfeb}
+#baseSummary{margin-top:.46rem;line-height:1.65}
+.primary{width:100%;justify-content:center;margin-top:.85rem;background:var(--amber);color:#202126;border-radius:.65rem;min-height:2.85rem;font-size:.94rem;font-weight:620}
+.primary:hover{background:#ffdfad}
+#copyResult:disabled{opacity:.58}
+#results,#panel,#talents{scroll-margin-top:1rem}
+#results:focus{outline:none}
+.resultsHead{gap:1rem;margin:1.65rem 0 .92rem;flex-wrap:wrap}
+.resultsHead h2{font-size:1.21rem}
+.resultLinks{font-size:.83rem;gap:1rem;flex-wrap:wrap}
+.resultLinks a{text-decoration:none}
+.resultLinks a:hover{text-decoration:underline}
+.resultGrid{display:grid;grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);grid-template-areas:"hero hero" "choices thorn" "choices marginal";gap:1rem;align-items:start}
+.resultGrid .hero{grid-area:hero;position:relative;top:auto}
+.resultGrid .astro{width:min(40%,25rem);right:2%}
+.resultGrid .choices{grid-area:choices}
+.resultGrid .marginal{grid-area:marginal}
+.resultGrid .thornPanel{grid-area:thorn}
+.resultGrid #more{grid-template-columns:1fr;gap:.75rem}
+.resultGrid .metric{grid-template-columns:6rem minmax(0,1fr) 4.95rem}
+.resultGrid .track{grid-area:auto}
+.resultGrid .metric strong{text-align:right}
+.resultGrid .labText{font-size:.775rem}
+html{scroll-padding-block-start:0}
+#curve{scroll-margin-top:1rem}
+@container (max-width:38rem){
+ .nodeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:25rem){
+ .talent{padding:.54rem .44rem}
+ .talent label strong{font-size:.83rem}
+ .talent label span{font-size:.68rem}
+ .talent select{width:3.5rem;font-size:.79rem}
+ .talent:has(select){display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:.19rem .18rem}
+ .talent:has(select) label{display:contents}
+ .talent:has(select) label span{grid-column:1/-1;grid-row:2}
+ .talent:has(select) select{grid-row:1;grid-column:2}
+ .nodeGrid{gap:.4rem}
+ #tier1 .talent select{width:4rem}
+ .resultGrid .labText{font-size:.7rem}
+}
+@container (max-width:19rem){
+ .talent select{width:3.15rem;padding-inline:.05rem;font-size:.73rem}
+ .talent label strong{font-size:.75rem}
+ .talent{padding:.4rem .3rem}
+ .skillCard .gRow{grid-template-columns:2.8rem repeat(3,minmax(0,1fr))}
+ .tierHead{gap:.35rem}
+ #statsSummary{font-size:.68rem}
+}
+@media(max-width:60rem){
+ #skipExtras{display:inline-flex;font-size:.84rem;min-height:2.5rem;align-items:center;margin-top:.38rem}
+ .setupGrid{grid-template-columns:100%}
+ .resultGrid{grid-template-columns:100%;grid-template-areas:"hero" "choices" "thorn" "marginal"}
+ .panelFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+ .extras{grid-template-columns:1fr 1fr;align-items:start}
+ .recap{grid-column:1/-1}
+ .resultGrid .heroContent{max-width:78%}
+}
+@media(max-width:48rem){
+ .extras{grid-template-columns:100%}
+ .resultGrid .heroContent{max-width:100%}
+ .resultGrid .astro{width:49%;opacity:.29;right:-2rem}
+ .resultGrid .hero{position:sticky;top:.3rem}
+ .notice{display:block}
+ .treeCard,.equipCard,.skillCard,.recap{padding:1.04rem .94rem}
+}
+@media(max-width:31rem){
+ .panelLinks{gap:.62rem;font-size:.765rem}
+ #clearData{font-size:.765rem}
+ #base,.setupGrid,.extras,.resultGrid{gap:.85rem}
+ .panelFields{gap:.68rem}
+ .panelFields label{font-size:.85rem}
+ .panelFields input[type=number]{font-size:1.02rem;padding-left:.66rem;min-height:2.8rem}
+ .panelCard{padding-block:.85rem 1.05rem}
+ .clearTier,.lock{min-height:2.33rem}
+ #base .pair{gap:.63rem}
+ .resultGrid .labText{font-size:.74rem}
+ .rowName .small{font-size:.73rem}
+ .resultsHead{gap:.36rem}
+ .resultsHead h2{font-size:1.03rem}
+ .resultLinks{gap:.52rem;font-size:.76rem}
+ #baseTitle,#treeTitle,#equipTitle{font-size:1.01rem}
+ .stepNum{height:1.52rem;width:1.64rem;font-size:.75rem}
+}
+@media(pointer:coarse){
+ .talent select{min-height:2.55rem}
+ .talent input[type=checkbox],.optionLine input,.lock input,.skillFlags input{width:1.12rem;height:1.12rem}
+ .clearTier,.lock,.optionLine,.skillFlags span{min-height:2.55rem}
+}
 </style>
 </head>
 <body>
@@ -457,86 +637,128 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
   </div>
   <div class="tools">
     <span id="storage"></span>
-    <button class="plain" type="button" id="reset"><svg aria-hidden="true"><use href="#reload"/></svg><span>恢复示例</span></button>
-    <button class="plain" type="button" id="copyResult"><svg aria-hidden="true"><use href="#copy"/></svg>复制结果</button>
+    <button class="plain" type="button" id="reset"><svg aria-hidden="true"><use href="#reload"/></svg><span>载入示例</span></button>
+    <button class="plain" type="button" id="copyResult" disabled><svg aria-hidden="true"><use href="#copy"/></svg>复制结果</button>
   </div>
 </header>
 <noscript><p class="wrap">请在支持 JavaScript 的浏览器里打开此文件。</p></noscript>
 <main class="wrap">
-  <div class="layout">
-    <form class="card controls" id="base" autocomplete="off" action="#" aria-labelledby="baseTitle" novalidate>
+<form id="base" autocomplete="off" action="#" aria-labelledby="baseTitle" novalidate>
+  <section class="card panelCard" id="panel">
+    <div class="sheading">
+      <h2 id="baseTitle"><span class="stepNum">01</span>站街面板</h2>
+      <div class="panelLinks"><a href="#results" id="fastResults" hidden>查看收益 ↓</a><a href="#curve" id="fastCurve" hidden>曲线 ↓</a><button type="button" class="textButton" id="clearData">清空重填</button></div>
+    </div>
+    <p class="hint" id="panelGuide">照抄当前角色面板，填百分号前的数字。暴击伤害填总值，暴击率填钉锤限制前的数值。</p>
+    <div class="panelFields">
+      <div data-field="streetRate"></div><div data-field="streetEvo"></div><div data-field="streetAdd"></div><div data-field="streetCD"></div>
+    </div>
+    <div class="notice" id="oldData" hidden>
+      <span>旧版只保存了实战数据。暂用其他技能的属性作站街基准，技能间的差值已保留。请核对面板和第二排剩余点数。</span>
+      <button type="button" class="textButton" id="confirmOld">已核对</button>
+    </div>
+    <p id="sampleTip" class="hint" hidden>正在使用示例配装。各项数值均可修改。</p>
+  </section>
+  <div class="setupGrid">
+    <section class="card treeCard" id="talents" aria-labelledby="treeTitle">
       <div class="sheading">
-        <h2 id="baseTitle"><svg aria-hidden="true"><use href="#sliders"/></svg>当前实战属性</h2>
-        <span class="small">改点前</span>
+        <h2 id="treeTitle"><span class="stepNum">02</span>当前天赋树</h2>
+        <span class="small" id="points"></span>
       </div>
-      <p class="hint">填入含现有刻印、天赋和队友增益的数值。暴击率填钉锤限制前的数值，可超过 100%。</p>
-      <fieldset class="groupBox">
-        <legend class="sr">按技能分组填写换装前数据，单位为百分比</legend>
-        <div class="gRow cols" aria-hidden="true"><span>技能组</span><span>暴击率</span><span>暴伤</span><span>伤害占比</span></div>
-        <div id="groups"></div>
-        <div class="gRow" id="other">
-          <strong class="groupName">其他</strong>
-          <div data-field="restRate"></div>
-          <div data-field="restCD"></div>
-          <span class="remaining" id="restShare"></span>
+      <p class="hint">照着进化页填等级。下方标注每级效果，常驻加成不会重复计算。点满后先降级再改点。锁定后整排不参与换点。</p>
+      <details id="firstTier">
+        <summary><span>第一排 · 战斗特性</span><span id="statsSummary" class="small">已计入站街面板，可跳过</span></summary>
+        <div id="tier1"></div>
+      </details>
+      <div id="tier2"></div>
+      <div id="tier3"></div>
+      <div id="tier4"></div>
+      <div id="masterLine" class="optionLine" hidden><input type="checkbox" id="masterShown"><label for="masterShown">站街面板已含满层达人</label></div>
+      <div id="danceLine" class="optionLine" hidden><input type="checkbox" id="danceShown"><label for="danceShown">站街面板已含热情舞姿的进化伤害</label></div>
+      <fieldset class="fifthSet">
+        <legend class="sr">第五排天赋</legend>
+        <div class="tierHead"><h3>第五排</h3><span id="fifthCount" class="spent"></span></div>
+        <div class="pair fifthPick">
+          <div><label for="fifth">当前天赋</label><select id="fifth" required><option value="">选择第五排天赋</option></select><span class="error" id="fifthError" hidden>请选择当前第五排天赋。</span></div>
+          <div><label for="thornLevel">天赋等级</label><select id="thornLevel"><option value="1">1 级</option><option value="2">2 级</option></select></div>
         </div>
-        <div class="miniActions">
-          <button id="split" type="button" class="textButton"><svg aria-hidden="true"><use href="#plus"/></svg>拆分主力</button>
-          <button id="merge" type="button" class="textButton" hidden>合并末组</button>
-          <span class="small" id="mainShare"></span>
+        <div id="altPick" hidden>
+          <label for="altKind">换下钉锤时对比的天赋</label><select id="altKind"></select>
+          <div class="optionLine"><input id="thornHidden" type="checkbox"><label for="thornHidden">站街面板未包含钉锤的固定进化伤害</label></div>
         </div>
-        <div class="layer">
-          <label class="switchLine" for="bonus">
-            <span>主力额外暴伤 <em>+300</em></span>
-            <input type="checkbox" role="switch" id="bonus" name="bonus" aria-describedby="cdHint">
-          </label>
-          <p class="hint" id="cdHint"></p>
-        </div>
-      </fieldset>
-      <fieldset class="multipliers">
-        <legend class="sr">增伤与刻印效果</legend>
-        <div class="pair"><div data-field="evo"></div><div data-field="add"></div></div>
-        <div class="pair"><div data-field="old"></div><div class="boxTick"><input type="checkbox" name="critical" id="critical"><label for="critical">强击 <span>+12%</span></label></div></div>
-      </fieldset>
-      <fieldset class="thornSettings">
-        <legend class="sr">钉锤和普通天赋的对比参数</legend>
-        <div class="sheading">
-          <label for="orig-thorn">原配第五排</label>
-          <select id="orig-thorn" name="orig-thorn">
-            <option value="0">普通天赋 · 多重暴击</option>
-            <option value="1">厚钝荆棘 · 钉锤</option>
-          </select>
-        </div>
-        <div class="pair">
-          <div><label for="thornLevel">钉锤等级</label><select id="thornLevel" name="thornLevel">
-            <option value="2">2 级 · 1.4 倍</option>
-            <option value="1">1 级 · 1.2 倍</option>
-          </select></div>
-          <div data-field="altEvo"></div>
-        </div>
+        <div class="pair fifthNumbers" id="fifthNumbers"><div data-field="altEvo"></div><div data-field="shownEvo"></div></div>
         <p class="hint" id="evoHint"></p>
-        <p id="issues" hidden></p>
-        <button id="fixEvo" class="textButton" type="button" hidden></button>
+        <a href="#results" id="skipExtras" hidden>不改实战加成，直接看收益 ↓</a>
       </fieldset>
-      <details id="original">
-        <summary><span>当前天赋与刻印</span></summary>
-        <p class="hint">选择原配装。已有加成应包含在上面的数据中。没有对应节点时，选“固定不动”。</p>
-        <div id="originalFields"></div>
-        <div class="pair smallSlots">
-          <div><label for="senseSlots">二排可互换等级</label><select id="senseSlots" name="senseSlots"><option value="2">共 2 级</option><option value="1">共 1 级</option></select></div>
-          <div><label for="smiteSlots">三排可互换等级</label><select id="smiteSlots" name="smiteSlots"><option value="2">共 2 级</option><option value="1">共 1 级</option></select></div>
+      <div id="passiveCheck" class="hint" hidden></div>
+    </section>
+    <div class="extras">
+      <section class="card equipCard" aria-labelledby="equipTitle">
+        <div class="sheading"><h2 id="equipTitle"><span class="stepNum">03</span>刻印与实战加成</h2></div>
+        <div class="pair engravingRow">
+          <div><label for="orig-dagger">当前刻印</label><select id="orig-dagger"><option value="0">增伤刻印</option><option value="1">精密短刀</option><option value="-1">不比较刻印</option></select></div>
+          <div data-field="old"></div>
         </div>
-        <p class="hint">可互换的等级中，剩余点数分别计入突破极限、战车。其他天赋始终不变。第四排只比较粉碎和满层达人。</p>
-      </details>
-      <details id="advanced">
-        <summary><span>技能与短刀参数</span></summary>
-        <div class="boxTick"><input id="noncrit" type="checkbox" name="noncrit"><label for="noncrit">其他技能无法暴击</label></div>
-        <div class="pair"><div data-field="daggerRate"></div><div data-field="penalty"></div></div>
-        <p class="hint">遗物 4 阶精密短刀默认加 21 点暴击率，减 6 点暴伤。若有额外能力石效果，可自行调整。</p>
-      </details>
-      <div id="baseSummary" class="hint"></div>
-    </form>
-    <div class="right">
+        <details id="advanced">
+          <summary><span>精密短刀参数</span><span class="small" id="daggerStats"></span></summary>
+          <div class="pair"><div data-field="daggerRate"></div><div data-field="penalty"></div></div>
+          <p class="hint">默认按遗物 4 阶计算。当前刻印已计入站街面板，切换时只计算差值。</p>
+        </details>
+        <div class="buffHead"><h3>全技能加成</h3><span class="small">选填</span></div>
+        <p class="hint">只填站街面板以外的增益，如队友暴击、肾上腺素和职业增益。没有就留 0。</p>
+        <div class="pair"><div data-field="bonusRate"></div><div data-field="bonusCD"></div></div>
+        <details id="otherBuffs">
+          <summary>其他实战增伤</summary>
+          <div class="pair"><div data-field="bonusEvo"></div><div data-field="bonusAdd"></div></div>
+        </details>
+        <p class="hint" id="autoBonus"></p>
+      </section>
+      <section class="card skillCard">
+        <div class="sheading"><h2><svg aria-hidden="true"><use href="#sliders"/></svg>技能差异</h2><span class="small">选填</span></div>
+        <p class="hint">填每组技能在全局加成之外多出的百分点。伤害占比用换装前的统计。</p>
+        <div class="groupBox">
+          <div class="gRow cols" aria-hidden="true"><span>技能组</span><span>暴击加成</span><span>暴伤加成</span><span>伤害占比</span></div>
+          <div id="groups"></div>
+          <div class="gRow" id="other">
+            <strong class="groupName">其他</strong>
+            <div data-field="restRate"></div><div data-field="restCD"></div>
+            <span class="remaining" id="restShare"></span>
+          </div>
+          <div id="restOptions" class="skillFlags">
+            <span id="restManaBox"><input type="checkbox" id="restMana"><label for="restMana">法力技能</label></span>
+            <span id="restHeadBox"><input type="checkbox" id="restHead"><label for="restHead">方向性技能</label></span>
+          </div>
+          <div class="miniActions">
+            <button id="split" type="button" class="textButton"><svg aria-hidden="true"><use href="#plus"/></svg>拆分主力</button>
+            <button id="merge" type="button" class="textButton" hidden>合并末组</button>
+            <span class="small" id="mainShare"></span>
+          </div>
+          <div class="layer">
+            <label class="switchLine" for="bonus">
+              <span>主力额外暴伤 <em>+300</em></span>
+              <input type="checkbox" role="switch" id="bonus" name="bonus" aria-describedby="cdHint">
+            </label>
+            <p class="hint" id="cdHint"></p>
+          </div>
+          <div class="optionLine"><input id="noncrit" type="checkbox"><label for="noncrit">其他技能无法暴击</label></div>
+        </div>
+      </section>
+      <section class="card recap" aria-labelledby="battleTitle">
+        <div class="sheading"><h2 id="battleTitle">原配实战预览</h2><span class="small">限制前</span></div>
+        <div id="battleInfo"></div>
+        <div class="hint" id="baseSummary"></div>
+        <div id="issues" class="error" hidden></div>
+        <button id="showResults" type="submit" class="primary">查看配装收益<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </section>
+    </div>
+  </div>
+</form>
+<div id="results" tabindex="-1" hidden>
+  <div class="resultsHead sheading">
+    <h2>配装收益</h2>
+    <div class="resultLinks"><a href="#panel">修改面板</a><a href="#talents">修改天赋</a><a href="#curve">收益曲线 ↓</a></div>
+  </div>
+  <div class="resultGrid">
       <section class="hero" id="hero">
         <svg class="astro" viewBox="0 0 370 260" aria-hidden="true">
           <defs>
@@ -571,7 +793,7 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
           <div class="difference">同配装下，钉锤相对多重暴击 <strong id="thornDiff">—</strong></div>
         </div>
         <div class="quickCompare">
-          <p class="hint">只切换第五排，沿用下方四项。两栏均显示相对原配的整场增幅。</p>
+          <p class="hint">只切换第五排，沿用所选四项。两栏均显示相对原配的整场增幅。</p>
           <button class="textButton" type="button" id="matchOriginal">按原配四项对比</button>
         </div>
         <div class="paths">
@@ -620,7 +842,6 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
         <h2><svg aria-hidden="true"><use href="#chart"/></svg>原配装再加 10 点</h2>
         <div id="more"></div>
       </section>
-    </div>
   </div>
   <section class="card curveCard" id="curve" aria-labelledby="curveTitle" tabindex="-1">
     <div class="sheading">
@@ -687,16 +908,18 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
       <div id="hitRows"></div>
     </details>
   </section>
+</div>
   <details class="card help" id="help">
     <summary>计算规则、适用范围与数值来源</summary>
     <div class="helpGrid">
       <div>
         <h3>怎样填写</h3>
-        <p>输入改动前的实战总属性。暴击率 90% 就填 90，基础 200% 加 50 点暴伤就填 250。若已在暴伤中算入职业的 300 点加成，请关闭额外暴伤开关。</p>
+        <p>先填站街面板的四项总值，再照着游戏填当前进化天赋。暴伤为 250% 就填 250。常驻天赋和刻印已反映在面板上，只有换点时才算它们的差值。实战加成和技能差异只填面板以外的增量。</p>
         <p>伤害占比来自原配装的伤害统计。拆分主力可分别设置最多三组技能，其余伤害自动补足。切换特性时保持占比不变，实测占比变化后应重新填入。</p>
-        <p>自动择优逐一比较可选组合。每项改动都从当前配装出发，原配节点、可互换等级和刻印可在“当前天赋与刻印”中设置。固定项和未列出的节点保持不变。</p>
+        <p>第二排共 3 级，突破极限最多 3 级，敏锐感知最多 2 级。第三排共 2 级。自动择优只在已投入的敏锐感知与突破极限、神魂强击与破坏战车之间换点。如果第四排只点了达人和粉碎中的一个，可以比较这两项。其余节点、未分配点数和锁定的排保持不动。</p>
+        <p>第三排绝迹猛击的常驻暴击率已在面板中。勾选方向性技能才补对应的暴伤。禁断咒语的额外法力技能进化伤害按技能勾选，整场曲线也会计入。单技能参考曲线按通用进化伤害计算。满层达人和热情舞姿默认在实战时补入，站街已含时可勾选排除。</p>
         <h3>如何对比钉锤</h3>
-        <p>第五排普通天赋填同等点数实际提供的进化伤害，示例为 2 级共 21 点。切换钉锤等级时，普通天赋的数值会等比例调整，可再修改。进化型伤害总值要包含原配第五排的固定加成，原配钉锤时不含超出 80% 的转化量。</p>
+        <p>第五排普通天赋填同等点数实际提供的进化伤害，示例为 2 级共 21 点。切换钉锤等级时，普通天赋的数值会等比例调整，可再修改。普通天赋会自动补上实战收益与站街已含部分的差值。伫立英姿按满层预填，音速突破和法力熔炉按上限预填，请按实战调整。钉锤默认站街已含固定加成，超出 80% 的转化由计算器处理。</p>
         <p>同配装对比只换第五排。点击“选多重最优”或“选钉锤最优”可分别套用该分支的最高期望搭配。两边择优后的差距按两套最优伤害之比计算。</p>
         <p>收益曲线固定原配或所选的二至四排天赋和刻印，只改变第五排和待考察的暴击率。纵轴为钉锤伤害 ÷ 多重暴击伤害 − 1。切换配装、普通天赋进化伤害和强击，分界点都可能变化。</p>
         <p>整场曲线保留各技能原始伤害占比和总暴伤差异，按限制前暴击率同步增减，最低为 0%。计算器在各组暴击率达到 0%、80%、100% 的位置分段求解两边伤害相等的点。占优区间不包含持平点。</p>
@@ -735,15 +958,15 @@ const ArkMath = (() => {
   function groups(s) {
     const rows=s.main.map((g,i)=>({
       name:s.main.length===1?"主力技能":"主力 "+(i+1),
-      weight:g.share/100,rate:g.rate,cd:g.cd+(s.bonus?300:0),eligible:true
+      weight:g.share/100,rate:g.rate,cd:g.cd+(s.bonus?300:0),eligible:true,extraEvo:g.extraEvo||0
     }));
     rows.push({name:"其他技能",weight:Math.max(0,1-rows.reduce((v,g)=>v+g.weight,0)),
-      rate:s.restRate,cd:s.restCD,eligible:!s.noncrit});
+      rate:s.restRate,cd:s.restCD,eligible:!s.noncrit,extraEvo:s.restEvo||0});
     return rows;
   }
   function available(s,k) {
     if(s.now[k]===-1) return [-1];
-    const n=k==="sense"?s.senseSlots:k==="smite"?s.smiteSlots:1;
+    const n=k==="sense"?Math.min(2,s.senseSlots):k==="smite"?Math.min(2,s.smiteSlots):1;
     return Array.from({length:n+1},(_,i)=>i);
   }
   function possible(s) {
@@ -785,7 +1008,7 @@ const ArkMath = (() => {
       const after=resolve(Math.max(0,rate),g.eligible,d.thorn,rule);
       const from=g.eligible?hit(before.effective,g.cd,s.critical):1;
       const to=g.eligible?hit(after.effective,cd,s.critical):1;
-      const oldEvo=s.evo+before.converted,newEvo=s.evo+d.evo+after.converted;
+      const oldEvo=s.evo+g.extraEvo+before.converted,newEvo=s.evo+g.extraEvo+d.evo+after.converted;
       const mult=common*(100+newEvo)/(100+oldEvo)*to/from;
       total+=mult*g.weight;
       items.push({...g,rate:before.effective,newRate:after.effective,rawRate:Math.max(0,rate),newCD:cd,
@@ -794,7 +1017,11 @@ const ArkMath = (() => {
     return {gain:total-1,items,common,delta:d};
   }
   function test(s,t) {
-    const value=evaluate(s,delta(s,t));
+    if((t.sense>=0&&(t.sense>2||t.sense>s.senseSlots))||(t.smite>=0&&(t.smite>2||t.smite>s.smiteSlots)))return null;
+    const d=delta(s,t);
+    // 仅比较进化伤害在两种第五排下均有效的搭配。
+    if(s.now.thorn!=null&&s.evo+d.evo+(d.thorn?-1:1)*(thornRule(s).fixed-s.altEvo)<-1e-7)return null;
+    const value=evaluate(s,d);
     return value?{...value,plan:t,cost:axes.reduce((a,k)=>a+Math.abs(s.now[k]-t[k]),Number(value.delta.thorn!==(s.now.thorn||0)))}:null;
   }
   function rank(s) {
@@ -832,8 +1059,8 @@ const ArkMath = (() => {
         for(const g of rows){
           const rate=g.eligible?Math.max(0,x+g.offset):0;
           const t=resolve(rate,g.eligible,true,rule);
-          multi+=g.weight*(100+regular)*hit(rate,g.cd,s.critical);
-          thorn+=g.weight*(100+fixed+t.converted)*hit(t.effective,g.cd,s.critical);
+          multi+=g.weight*(100+regular+g.extraEvo)*hit(rate,g.cd,s.critical);
+          thorn+=g.weight*(100+fixed+g.extraEvo+t.converted)*hit(t.effective,g.cd,s.critical);
         }
         const diff=Math.abs(thorn-multi)<=1e-12*(thorn+multi)?0:thorn-multi;
         return {gain:diff/multi,diff};
@@ -851,7 +1078,7 @@ const ArkMath = (() => {
         if(b===Infinity){
           let m=0,t=0;
           for(const g of rows)if(g.eligible){
-            m+=g.weight*(100+regular)*(g.cd-100)/10000*(s.critical?1.12:1);
+            m+=g.weight*(100+regular+g.extraEvo)*(g.cd-100)/10000*(s.critical?1.12:1);
             t+=g.weight*rule.scale*hit(80,g.cd,s.critical);
           }
           slope=Math.abs(t-m)<=1e-12*(t+m)?0:t-m;
@@ -872,12 +1099,110 @@ const ArkMath = (() => {
     }
     const whole=anchor?profile(active.map(g=>({
       weight:g.weight/((100+g.oldEvo)*g.from),eligible:g.eligible,
-      cd:g.newCD,offset:g.rawRate-anchor.rawRate
+      cd:g.newCD,offset:g.rawRate-anchor.rawRate,extraEvo:g.extraEvo
     }))):null;
-    const single=cd=>profile([{weight:1,eligible:true,cd,offset:0}]);
+    const single=cd=>profile([{weight:1,eligible:true,cd,offset:0,extraEvo:0}]);
     return {regular,fixed,whole,single,anchor};
   }
   return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top,thornRule,minEvo,sweep};
+})();
+
+/* 站街属性作为基准。已显示在面板的常驻天赋只在更换方案时计算差值。 */
+const ArkProfile=(()=>{
+  'use strict';
+  const tree=[
+    {row:1,limit:40,nodes:[['critStat','会心',30],['special','专长',30],['dominate','压制',30],['swift','迅捷',30],['endure','忍耐',30],['expert','异化',30]]},
+    {row:2,limit:3,nodes:[
+      ['endless','无尽法力',2,'法力技能冷却 −7%'],['spell','禁断咒语',2,'进化 +5，法力技再 +5'],
+      ['sense','敏锐感知',2,'暴击 +4，进化 +5'],['limit','突破极限',3,'进化 +10'],
+      ['training','优化训练',2,'冷却 −4%，进化 +5'],['bless','祝福女神',3,'队伍攻移速 +3%']]},
+    {row:3,limit:2,nodes:[
+      ['mana','无限魔力',2,'进化 +8，法力技减冷却'],['smite','神魂强击',2,'暴击 +12，进化 +2'],
+      ['strike','绝迹猛击',2,'暴击 +10，方向技暴伤 +16'],['tank','破坏战车',2,'进化 +12，攻速 +4'],
+      ['timing','时机支配',2,'冷却 −5%，进化 +8'],['dance','热情舞姿',2,'战斗中队伍进化 +6']]},
+    {row:4,limit:2,nodes:[
+      ['critical','强击',1,'暴击命中伤害 +12%'],['master','达人',1,'满层暴击 +7，额伤 +8.5'],['crush','粉碎',1,'进化 +20'],
+      ['seer','先知',1,'辅助节点'],['march','进军',1,'辅助节点'],['pray','祈愿',1,'辅助节点']]}
+  ];
+  const fifths={standing:['伫立英姿',10.5,6],close:['近身作战',9,0],sonic:['音速突破',12,0],furnace:['法力熔炉',12,0],custom:['自定义普通天赋',null,null]};
+  const fields={
+    streetRate:['站街暴击率',0,1000,65],streetEvo:['进化伤害',0,1000,85],
+    streetAdd:['额外伤害',0,1000,50],streetCD:['暴击伤害',100,10000,250],
+    altEvo:['普通天赋实战进化',0,100],shownEvo:['其中站街已含',0,100],
+    old:['原增伤刻印',0,200],daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100],
+    bonusRate:['额外暴击率',-100,1000],bonusCD:['额外暴伤',-100,10000],
+    bonusEvo:['额外进化伤害',-100,1000],bonusAdd:['额外伤害加成',-100,1000],
+    restRate:['其他技能暴击率加成',-1000,1000],restCD:['其他技能暴伤加成',-10000,10000]
+  };
+  const flags=['bonus','noncrit','masterShown','thornHidden','danceShown','lock2','lock3','lock4','restMana','restHead'];
+  const blank=()=>({
+    streetRate:null,streetEvo:null,streetAdd:null,streetCD:null,tree:Object.fromEntries(tree.flatMap(t=>t.nodes.map(([id])=>[id,0]))),
+    bonusRate:0,bonusCD:0,bonusEvo:0,bonusAdd:0,restRate:0,restCD:0,
+    main:[{rate:0,cd:0,share:60,mana:false,head:false}],fifth:'',altKind:'standing',
+    level:2,altEvo:21,shownEvo:12,dagger:0,old:17,daggerRate:21,penalty:6,
+    ...Object.fromEntries(flags.map(f=>[f,false])),migrated:false
+  });
+  function example(){
+    const p=blank();
+    Object.assign(p,{streetRate:70,streetEvo:76,streetAdd:50,streetCD:250,bonusRate:10,fifth:'standing'});
+    Object.assign(p.tree,{critStat:10,special:30,limit:1,sense:1,training:1,tank:2,crush:1,critical:1});
+    p.main[0].rate=10;
+    return p;
+  }
+  const spent=(p,t)=>t.nodes.reduce((acc,[id])=>acc+p.tree[id],0);
+  function validTree(p){
+    return tree.every(t=>t.nodes.every(([id,,cap])=>Number.isInteger(p.tree[id])&&p.tree[id]>=0&&p.tree[id]<=cap)&&spent(p,t)<=t.limit);
+  }
+  function standingEvo(p){
+    const a=p.tree;
+    const fifth=!p.fifth?0:p.fifth==='thorn'?(p.thornHidden?0:9.5*p.level):p.shownEvo;
+    return a.limit*10+(a.sense+a.training+a.spell)*5+(a.mana+a.timing)*8+
+      a.smite*2+a.tank*12+a.crush*20+(p.danceShown?a.dance*6:0)+fifth;
+  }
+  function battle(p){
+    const a=p.tree,thorn=p.fifth==='thorn';
+    const master=a.master&&!p.masterShown;
+    const commonRate=p.streetRate+p.bonusRate+(master?7:0),commonCD=p.streetCD+p.bonusCD;
+    const fifth=!p.fifth?0:thorn?(p.thornHidden?9.5*p.level:0):p.altEvo-p.shownEvo;
+    const evo=p.streetEvo+p.bonusEvo+fifth+(p.danceShown?0:6*a.dance);
+    const add=p.streetAdd+p.bonusAdd+(master?8.5:0);
+    const senseSlots=a.sense+a.limit,smiteSlots=a.smite+a.tank;
+    const group=g=>({rate:commonRate+g.rate,cd:commonCD+g.cd+(g.head?16*a.strike:0),share:g.share,extraEvo:g.mana?5*a.spell:0});
+    const rest=group({rate:p.restRate,cd:p.restCD,mana:p.restMana,head:p.restHead});
+    return {main:p.main.map(group),restRate:rest.rate,restCD:rest.cd,restEvo:rest.extraEvo,commonRate,commonCD,
+      evo,add,bonus:p.bonus,critical:!!a.critical,noncrit:p.noncrit,old:p.old,daggerRate:p.daggerRate,penalty:p.penalty,
+      altEvo:p.altEvo,thornLevel:p.level,senseSlots,smiteSlots,
+      now:{sense:p.lock2||!senseSlots?-1:a.sense,smite:p.lock3||!smiteSlots?-1:a.smite,
+        master:p.lock4||a.master===a.crush?-1:a.master,dagger:p.dagger,thorn:Number(thorn)}};
+  }
+  function migrate(o){
+    const s=o?.state;
+    if(!s||!s.now||!Array.isArray(s.main)||!s.main.length||s.main.length>3)return null;
+    const p=blank();
+    const rate=s.noncrit?s.main[0].rate:s.restRate,cd=s.noncrit?s.main[0].cd:s.restCD;
+    Object.assign(p,{streetRate:rate,streetCD:cd,streetEvo:s.evo,streetAdd:s.add,bonus:s.bonus,noncrit:s.noncrit,
+      dagger:s.now.dagger,old:s.old,daggerRate:s.daggerRate,penalty:s.penalty,masterShown:s.now.master===1,
+      fifth:s.now.thorn?'thorn':'custom',altKind:'custom',level:s.thornLevel||2,
+      altEvo:s.altEvo??Math.max(0,Math.min(21,s.evo-ArkMath.minEvo(s))),migrated:true,
+      lock2:s.now.sense<0,lock3:s.now.smite<0,lock4:s.now.master<0});
+    p.shownEvo=p.altEvo;
+    p.main=s.main.map(g=>({rate:+(g.rate-rate).toFixed(8),cd:+(g.cd-cd).toFixed(8),share:g.share,mana:false,head:false}));
+    if(!p.lock2)Object.assign(p.tree,{sense:s.now.sense,limit:s.senseSlots-s.now.sense});
+    if(!p.lock3)Object.assign(p.tree,{smite:s.now.smite,tank:s.smiteSlots-s.now.smite});
+    Object.assign(p.tree,{critical:Number(s.critical),master:+(s.now.master===1),crush:+(s.now.master===0)});
+    if(!valid(p))return null;
+    return {profile:p,auto:o.auto,plan:{...o.plan,thorn:o.plan?.thorn||0},curve:o.curve};
+  }
+  function valid(p){
+    const inRange=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
+    return p&&p.tree&&validTree(p)&&[1,2].includes(p.level)&&[-1,0,1].includes(p.dagger)&&
+      (p.fifth===''||p.fifth==='thorn'||Object.hasOwn(fifths,p.fifth))&&Object.hasOwn(fifths,p.altKind)&&
+      (!p.fifth||p.fifth==='thorn'||p.fifth===p.altKind)&&flags.every(id=>typeof p[id]==='boolean')&&
+      Object.entries(fields).every(([id,[,a,b]])=>(id.startsWith('street')&&p[id]===null)||inRange(p[id],a,b))&&
+      Array.isArray(p.main)&&inRange(p.main.length,1,3)&&p.main.every(g=>inRange(g.rate,-1000,1000)&&inRange(g.cd,-10000,10000)&&
+      inRange(g.share,0,100)&&typeof g.mana==='boolean'&&typeof g.head==='boolean');
+  }
+  return {tree,fifths,fields,flags,blank,example,battle,spent,validTree,standingEvo,migrate,valid};
 })();
 </script>
 <script>function createCurvePanel(options){
@@ -1126,24 +1451,12 @@ const ArkMath = (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const engine=ArkMath, keys=engine.axes;
-  const STORE='lostark.calc.2026-12.user.v1';
-  const base=$('base'), controls=new Map(), inputNames=new Map();
-  const defaults=()=>({
-    main:[{rate:90,cd:250,share:60}],restRate:80,restCD:250,
-    bonus:false,evo:85,add:50,old:17,critical:true,noncrit:false,altEvo:21,thornLevel:2,
-    senseSlots:2,smiteSlots:2,daggerRate:21,penalty:6,
-    now:{sense:0,smite:0,master:0,dagger:0,thorn:0}
-  });
-  const config={
-    restRate:['其他技能暴击率',0,1000],restCD:['其他技能暴伤',100,10000],
-    evo:['进化型伤害',0,1000],add:['额外伤害',0,1000],old:['原刻印增伤',0,200],
-    daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100],
-    altEvo:['普通天赋进化伤害',0,100]
-  };
-  const flags=['bonus','critical','noncrit'], slots=['senseSlots','smiteSlots'];
+  const P=ArkProfile,legacyStore='lostark.calc.2026-12.user.v1',STORE='lostark.calc.2026-12.user.v2';
+  const base=$('base'),controls=new Map(),inputNames=new Map();
+  let profile=P.blank(),lastLevel=2;
   const titles={sense:'敏锐感知',smite:'神魂强击',master:'第四排',dagger:'刻印'};
-  let state=defaults(),plan={...state.now},auto=true,selected=null,recommendation=null;
-  let undo=null,storeOK=true,timer,announceTimer,bestPaths=[],minimum=0;
+  let state=P.battle(profile),plan={...state.now},auto=true,selected=null,recommendation=null;
+  let undo=null,storeOK=true,timer,announceTimer,bestPaths=[];
   const rnd=(x,n=2)=>String(Number(x.toFixed(n)));
   const pp=x=>rnd(x)+'%';
   const signed=x=>(x>0?'+':x<0?'−':'')+rnd(Math.abs(x));
@@ -1200,150 +1513,260 @@ const ArkMath = (() => {
     host.replaceChildren(label,shell,error);
     controls.set(key,el);inputNames.set(key,text);
   }
+  function nodeTitle(t){return ['','第一排','第二排','第三排','第四排'][t.row]}
+  function buildTree(){
+    for(const t of P.tree){
+      const host=$('tier'+t.row);host.className='tier';
+      const head=make('div','tierHead');
+      const badge=make('span','spent');badge.id='spent'+t.row;
+      head.append(make('h3','',t.row===1?'已投入':nodeTitle(t)),badge);
+      if(t.row>1){
+        const id='lock'+t.row,lock=make('input'),label=make('label','lock');
+        lock.type='checkbox';lock.id=id;label.htmlFor=id;
+        lock.setAttribute('aria-label','锁定'+nodeTitle(t)+'，自动择优时不换点');
+        label.append(lock,'锁定');head.append(label);
+      }
+      const clear=make('button','textButton clearTier','清空');
+      clear.type='button';clear.setAttribute('aria-label','清空'+nodeTitle(t));
+      clear.id='clearTier'+t.row;
+      clear.addEventListener('click',()=>{
+        for(const [k] of t.nodes){
+          const el=$('talent-'+k);
+          if(t.row===4)el.checked=false;else el.value='0';
+        }
+        edited();read();
+      });
+      const grid=make('div','nodeGrid');head.append(clear);host.replaceChildren(head,grid);
+      for(const [id,name,cap,tip] of t.nodes){
+        const box=make('div','talent'),label=make('label'),el=make(t.row===4?'input':'select');
+        el.id='talent-'+id;el.name=el.id;label.htmlFor=el.id;
+        label.append(make('strong','',name));
+        if(tip)label.append(make('span','',tip));
+        if(t.row===4)el.type='checkbox';
+        else{
+          for(let n=0;n<=cap;n++)el.add(new Option(n+' / '+cap,n));
+        }
+        el.setAttribute('aria-label',nodeTitle(t)+' '+name+(t.row===4?'':' 等级'));
+        box.append(label,el);grid.append(box);
+      }
+    }
+    for(const [key,[name]] of Object.entries(P.fifths)){
+      for(const field of ['fifth','altKind'])$(field).add(new Option(name,key));
+    }
+    $('fifth').add(new Option('厚钝荆棘（钉锤）','thorn'));
+  }
+  function readTree(p){
+    for(const t of P.tree){
+      for(const [id] of t.nodes){
+        const el=$('talent-'+id);
+        p.tree[id]=t.row===4?Number(el.checked):Number(el.value);
+      }
+      const total=P.spent(p,t),free=t.limit-total,tag=$('spent'+t.row);
+      tag.textContent=total+' / '+t.limit+' 级';
+      tag.classList.toggle('full',!free);
+      tag.title=free?'还可以投 '+free+' 级':'点数已满，先调低现有节点再分配。';
+      $('clearTier'+t.row).disabled=total===0;
+      for(const [id,,cap] of t.nodes){
+        const el=$('talent-'+id),n=p.tree[id],box=el.parentElement;
+        if(t.row===4)el.disabled=!n&&!free;
+        else for(const o of el.options)o.disabled=Number(o.value)>n+free;
+        box.classList.toggle('active',!!n);box.classList.toggle('atLimit',n===cap);
+        box.classList.toggle('locked',!free&&!n);
+        box.title=!free&&!n?'本排已满，先调低其他节点或清空本排。':'';
+      }
+    }
+    $('statsSummary').textContent=P.tree[0].nodes.filter(([id])=>p.tree[id]).map(([id,n])=>n+' '+p.tree[id]).join(' / ')||'已计入站街面板，可跳过';
+    $('masterLine').hidden=!p.tree.master;$('danceLine').hidden=!p.tree.dance;
+    $('fifthCount').textContent=(p.fifth?p.level:0)+' / 2 级';
+    $('fifthNumbers').hidden=!p.fifth;
+    $('thornLevel').disabled=!p.fifth;
+    $('fifthError').hidden=true;$('fifth').setAttribute('aria-invalid','false');$('fifth').removeAttribute('aria-describedby');
+    const total=P.tree.reduce((v,t)=>v+P.spent(p,t)*(t.row===1?1:10),0)+(p.fifth?15*p.level:0);
+    $('points').textContent='已填 '+total+' / 140 点';
+    $('altPick').hidden=p.fifth!=='thorn';
+    const shown=controls.get('shownEvo');
+    shown.disabled=p.fifth==='thorn';shown.closest('[data-field]').hidden=shown.disabled;
+    $('restHeadBox').hidden=!p.tree.strike;$('restManaBox').hidden=!p.tree.spell;
+    for(let i=0;i<profile.main.length;i++){
+      $('skill'+i+'head').parentElement.hidden=!p.tree.strike;
+      $('skill'+i+'mana').parentElement.hidden=!p.tree.spell;
+    }
+    $('restOptions').hidden=!(p.tree.strike||p.tree.spell);
+  }
   function buildGroups(){
     for(const k of Array.from(controls.keys()))if(k.startsWith('skill')){controls.delete(k);inputNames.delete(k)}
     $('groups').replaceChildren();
-    state.main.forEach((g,i)=>{
-      const row=make('div','gRow'),name='主力'+(state.main.length===1?'':' '+(i+1));
+    profile.main.forEach((g,i)=>{
+      const row=make('div','gRow'),name='主力'+(profile.main.length===1?'':' '+(i+1));
       row.append(make('strong','groupName',name));
-      for(const [key,l,min,max] of [['rate','暴击率',0,1000],['cd','暴伤',100,10000],['share','占比',0,100]]){
+      for(const [key,l,min,max] of [['rate','暴击率加成',-1000,1000],['cd','暴伤加成',-10000,10000],['share','占比',0,100]]){
         const h=make('div');
         buildField(h,'skill'+i+key,name+l,min,max,g[key],true);row.append(h);
       }
-      $('groups').append(row);
+      const opts=make('div','skillFlags');
+      for(const [key,l] of [['mana','法力技能'],['head','方向性技能']]){
+        const h=make('span'),check=make('input'),lab=make('label','',l);
+        check.type='checkbox';check.checked=g[key];check.id='skill'+i+key;lab.htmlFor=check.id;
+        check.setAttribute('aria-label',name+l);h.append(check,lab);opts.append(h);
+      }
+      $('groups').append(row,opts);
     });
-    $('split').hidden=state.main.length===3;
-    $('merge').hidden=state.main.length===1;
-  }
-  function buildOriginal(){
-    const frag=document.createDocumentFragment();
-    for(const k of keys){
-      const box=make('div','selectLine'),label=make('label','',({sense:'第二排',smite:'第三排',master:'第四排',dagger:'刻印'})[k]);
-      const el=document.createElement('select');el.name='orig-'+k;el.id=el.name;label.htmlFor=el.id;
-      box.append(label,el);frag.append(box);
-    }
-    $('originalFields').replaceChildren(frag);
-  }
-  function syncOriginal(){
-    for(const k of keys){
-      const el=$('orig-'+k);
-      const n=state[k+'Slots']||1;
-      el.replaceChildren(...Array.from({length:n+1},(_,i)=>new Option(optionText(state,k,i,true),i)),new Option('固定不动',-1));
-      el.value=String(state.now[k]);
-    }
+    $('split').hidden=profile.main.length===3;
+    $('merge').hidden=profile.main.length===1;
   }
   function populate(){
-    for(const [k,[l,min,max]] of Object.entries(config)){
+    for(const [k,[l,min,max,example]] of Object.entries(P.fields)){
       const el=base.querySelector('[data-field="'+k+'"]');
-      buildField(el,k,l,min,max,state[k],k.startsWith('rest'));
+      buildField(el,k,l,min,max,profile[k]??'',k.startsWith('rest'));
+      if(example!==undefined){
+        const field=controls.get(k);
+        field.placeholder='如 '+example;
+        field.setAttribute('aria-describedby','panelGuide');
+      }
     }
-    buildGroups();
-    for(const k of flags)$(k).checked=state[k];
-    for(const k of slots)$(k).value=String(state[k]);
-    $('orig-thorn').value=String(state.now.thorn);
-    $('thornLevel').value=String(state.thornLevel);
-    syncOriginal();
+    for(const t of P.tree)for(const [id] of t.nodes){
+      const el=$('talent-'+id);
+      if(t.row===4)el.checked=!!profile.tree[id];else el.value=String(profile.tree[id]);
+    }
+    for(const k of P.flags)$(k).checked=profile[k];
+    $('orig-dagger').value=String(profile.dagger);
+    $('fifth').value=profile.fifth;$('altKind').value=profile.altKind;
+    $('thornLevel').value=String(profile.level);
+    buildGroups();state=P.battle(profile);
+    if(!plan||!keys.every(k=>engine.available(state,k).includes(plan[k]))||![0,1].includes(plan.thorn)){
+      auto=true;plan={...state.now};
+    }
     read();
   }
   function error(key,t){
     const el=controls.get(key),err=$('err-'+key);
-    el.setAttribute('aria-invalid',String(!!t));
-    err.hidden=!t;err.textContent=t||'';
-    if(t)el.setAttribute('aria-describedby',err.id);
-    else el.removeAttribute('aria-describedby');
-  }
-  function fieldCheck(el){
-    if(el.disabled)return '';
-    if(!el.validity.valid || !Number.isFinite(el.valueAsNumber))return '请填 '+el.min+' 至 '+el.max;
-    return '';
-  }
-  function showIssue(msg){
-    $('issues').textContent=msg;$('issues').hidden=!msg;
+    el.setAttribute('aria-invalid',String(!!t));err.hidden=!t;err.textContent=t||'';
+    const ids=[key.startsWith('street')?'panelGuide':'',t?err.id:''].filter(Boolean);
+    if(ids.length)el.setAttribute('aria-describedby',ids.join(' '));else el.removeAttribute('aria-describedby');
   }
   function block(msg,show){
     selected=null;recommendation=null;
-    curves.refresh(null,null);
-    $('net').textContent='—';$('net').className='impact neutral';
-    $('mode').textContent='待输入';$('chosen').textContent=show?msg:'正在编辑实战属性';
-    $('verdict').textContent='整场期望伤害';
-    for(const k of ['changes','matrix','gap','count','speedWarning','more','breakRows','shortWindow','daggerEqual','hitRows','baseSummary',
-      'thornRows','multiDesc','thornDesc','bestDiff','thornNote'])$(k).replaceChildren();
-    for(const k of ['multiNet','thornNet','multiOpt','thornOpt','thornDiff']){$(k).textContent='—';$(k).className='neutral'}
-    for(const btn of $('thorn').querySelectorAll('button'))btn.disabled=true;
-    $('matrix').append(make('p','hint pending','填写完整后自动重新计算。'));
-    $('useBest').disabled=true;$('useBase').disabled=true;
-    showIssue(show?msg:'');
+    $('results').hidden=true;$('copyResult').disabled=true;
+    for(const id of ['fastResults','fastCurve','skipExtras'])$(id).hidden=true;
+    $('issues').textContent=show?msg:'';$('issues').hidden=!show;
+    $('battleInfo').replaceChildren(make('p','hint','填写站街面板和当前天赋后，这里会显示实战属性。'));
+    $('baseSummary').textContent='';
     if(show)say(msg);
   }
-  function read(committed=false){
-    const s=defaults();s.main=[];
-    for(const k of flags)s[k]=$(k).checked;
-    for(const k of slots)s[k]=Number($(k).value);
-    s.now.thorn=Number($('orig-thorn').value);
-    s.thornLevel=Number($('thornLevel').value);
-    $('fixEvo').hidden=true;
-    for(const k of keys){
-      s.now[k]=Number($('orig-'+k).value);
-      if(s.now[k]>s[k+'Slots'])s.now[k]=s[k+'Slots'];
+  function preview(p,s){
+    const info=$('battleInfo');info.replaceChildren();
+    const wrap=make('div','previewStats');
+    for(const [l,n] of [['进化伤害',s.evo],['额外伤害',s.add]]){
+      const div=make('div');div.append(make('span','small',l),make('strong','',pp(n)));wrap.append(div);
     }
-    let first='',display=committed;
-    const val=k=>controls.get(k).valueAsNumber;
-    for(const k of ['restRate','restCD'])controls.get(k).disabled=s.noncrit;
+    info.append(wrap);
+    for(const g of engine.groups(s)){
+      if(g.weight<1e-10)continue;
+      const item=make('div','battleLine');
+      item.append(make('span','',g.name+' · '+pp(g.weight*100)),make('strong','',g.eligible?'暴击 '+pp(g.rate)+'  /  暴伤 '+pp(g.cd):'不可暴击'));
+      if(g.extraEvo)item.append(make('span','small','法力技能进化 '+pp(s.evo+g.extraEvo)));
+      info.append(item);
+    }
+    for(const id of ['fastResults','fastCurve','skipExtras'])$(id).hidden=!p.fifth;
+    $('results').hidden=!p.fifth;$('copyResult').disabled=!p.fifth;$('issues').hidden=true;
+  }
+  function currentNames(p){
+    return [...P.tree.slice(1).map(t=>t.nodes.filter(([id])=>p.tree[id]).map(([id,n])=>n+(t.row===4?'':' '+p.tree[id])).join(' + ')||nodeTitle(t)+'未填'),
+      !p.fifth?'第五排未填':(p.fifth==='thorn'?'钉锤':P.fifths[p.fifth][0])+' '+p.level,optionText(state,'dagger',p.dagger)].join(' / ');
+  }
+  function read(committed=false,blurred=''){
+    const p=P.blank(),val=k=>controls.get(k).valueAsNumber;
+    for(const id of P.flags)p[id]=$(id).checked;
+    p.fifth=$('fifth').value;p.level=Number($('thornLevel').value);p.altKind=$('altKind').value;
+    p.dagger=Number($('orig-dagger').value);p.migrated=profile.migrated;
+    readTree(p);
+    for(const k of ['restRate','restCD'])controls.get(k).disabled=p.noncrit;
+    for(const k of ['old','daggerRate','penalty'])controls.get(k).disabled=p.dagger===-1;
+    let first='',show=false,invalid=false;
+    const issue=(msg,field,always=false)=>{
+      const visible=always||committed||blurred===field||controls.get(field)?.getAttribute('aria-invalid')==='true';
+      if(!first||(visible&&!show))first=msg;
+      if(visible){show=true;if(controls.has(field))error(field,msg)}
+    };
     for(const [k,el] of controls){
-      const t=fieldCheck(el);
-      if(t&&!first)first=inputNames.get(k)+'需要填写 '+el.min+' 至 '+el.max+' 之间的数值。';
-      if(!t)error(k,'');
-      else if(committed||el.getAttribute('aria-invalid')==='true'){error(k,t);display=true;}
+      if(!el.disabled&&(!el.validity.valid||!Number.isFinite(el.valueAsNumber))){
+        issue(inputNames.get(k)+'请填 '+el.min+' 至 '+el.max,k);
+        if(!k.startsWith('street')||el.value!==''||el.validity.badInput)invalid=true;
+      }else error(k,'');
     }
-    for(const k of Object.keys(config))s[k]=controls.get(k).disabled?state[k]:val(k);
-    if(state.altEstimate&&state.altEvo===s.altEvo&&!s.now.thorn)s.altEstimate=true;
-    const {fixed}=engine.thornRule(s);
-    $('thornName').textContent=pathName(s,1);
-    $('evoHint').textContent=s.now.thorn?
-      '上方进化型伤害应含钉锤固定的 '+fixed+' 点，不含超出 80% 的转化量。普通天赋填换回后提供的进化伤害。':
-      (s.altEstimate?'已保留旧配置，普通天赋暂按 '+rnd(s.altEvo)+' 点估算，请核对。':'普通天赋填换成钉锤时会失去的进化伤害。')+'上方进化型伤害应已包含这部分。';
-    state.main.forEach((_,i)=>s.main.push({rate:val('skill'+i+'rate'),cd:val('skill'+i+'cd'),share:val('skill'+i+'share')}));
-    const total=s.main.reduce((sum,g)=>sum+g.share,0);
+    for(const k of Object.keys(P.fields)){
+      const el=controls.get(k);
+      p[k]=el.disabled?profile[k]:Number.isFinite(val(k))?val(k):null;
+    }
+    p.main=profile.main.map((_,i)=>({
+      rate:val('skill'+i+'rate'),cd:val('skill'+i+'cd'),share:val('skill'+i+'share'),
+      head:$('skill'+i+'head').checked,mana:$('skill'+i+'mana').checked
+    }));
+    const total=p.main.reduce((sum,g)=>sum+g.share,0);
     $('restShare').textContent=Number.isFinite(total)&&total<100+1e-8?pp(Math.max(0,100-total)):'—';
     $('mainShare').textContent='主力合计 '+(Number.isFinite(total)?pp(total):'—');
-    $('cdHint').textContent= s.main.every(g=>Number.isFinite(g.cd))?
-      '主力总暴伤 '+s.main.map(g=>pp(g.cd+(s.bonus?300:0))).join(' / ')+(s.bonus?'，上方暴伤不重复填 300 点。':'。开启后只给主力加 300 点。'):'请填写暴伤。';
-    if(first){block(first,display);return false}
-    if(total>100+1e-8){
-      const msg='主力占比之和超出 100%，请减少 '+pp(total-100)+'。';
-      s.main.forEach((_,i)=>error('skill'+i+'share','合计超过 100%'));
-      block(msg,true);return false;
+    $('oldData').hidden=!p.migrated;
+    $('daggerStats').textContent=p.dagger===-1?'不参与比较':'暴击 +'+(p.daggerRate??'—')+' / 暴伤 −'+(p.penalty??'—');
+    const isThorn=p.fifth==='thorn';
+    const cap=p.altKind==='standing'?'默认满层。':p.altKind==='sonic'||p.altKind==='furnace'?'按上限预填，可改成实际收益。':'';
+    $('evoHint').textContent=!p.fifth?'选择当前天赋，用于扣除换到钉锤时失去的进化伤害。':isThorn?'钉锤固定进化 +'+(p.level*9.5)+' 点，超过 80% 的暴击率由计算器转化。普通天赋填换回后的总收益。':
+      cap+'只补实战与站街的差值。若面板已含全部效果，两格填相同数值。';
+    const s=P.battle(p);
+    $('cdHint').textContent=p.streetCD!=null&&s.main.every(g=>Number.isFinite(g.cd))?
+      '主力总暴伤 '+s.main.map(g=>pp(g.cd+(p.bonus?300:0))).join(' / ')+'。':'仅给主力技能增加 300 点暴伤。';
+    const extras=[];
+    if(p.tree.master&&!p.masterShown)extras.push('满层达人补 7 点暴击、8.5 点额外伤害');
+    if(p.tree.dance&&!p.danceShown)extras.push('热情舞姿补 '+p.tree.dance*6+' 点进化');
+    const fifth=isThorn?(p.thornHidden?p.level*9.5:0):p.altEvo-p.shownEvo;
+    if(p.fifth&&fifth>0)extras.push('第五排补 '+rnd(fifth)+' 点进化');
+    if(p.tree.critical)extras.push('强击仅作用于暴击命中');
+    $('autoBonus').textContent=extras.length?'已自动计入 '+extras.join('，')+'。':'';
+    $('autoBonus').hidden=!extras.length;
+    const fixed=P.standingEvo(p);
+    $('passiveCheck').hidden=first!==''||p.streetEvo>=fixed-1e-7;
+    $('passiveCheck').textContent='已填天赋预计含 '+pp(fixed)+' 常驻进化伤害，高于站街面板。请核对等级和第五排已含数值，计算仍以面板为准。';
+    if(!P.validTree(p))issue('本排点数已超出上限，请调低等级。','',true);
+    if(!first&&total>100+1e-8)issue('占比之和超过 100%，请减少 '+pp(total-100)+'。','skill0share',true);
+    if(!first&&p.fifth&&!isThorn&&p.shownEvo>p.altEvo+1e-7)issue('已含数值不能超过该天赋的实战收益。','shownEvo',true);
+    if(!first&&p.fifth&&s.evo<Math.max(0,isThorn?9.5*p.level-p.altEvo:p.altEvo-9.5*p.level)-1e-7)issue('进化伤害不足以比较两种第五排，请检查站街面板和第五排已含数值。','streetEvo',true);
+    if(!first&&s.add<0)issue('实战额外伤害不能低于 0%。','bonusAdd',true);
+    if(!first&&engine.groups(s).some(g=>g.eligible&&g.weight>1e-10&&(g.rate<0||g.cd<100)))issue('技能实战暴击率不能低于 0%，总暴伤不能低于 100%。请核对加成。','',true);
+    const resetPlan=keys.some(k=>state.now[k]!==s.now[k])||state.now.thorn!==s.now.thorn||
+      state.senseSlots!==s.senseSlots||state.smiteSlots!==s.smiteSlots;
+    if(!invalid&&P.valid(p)){
+      profile=p;
+      if(resetPlan){auto=true;plan={...s.now}}
+      state=s;
     }
-    if(s.now.master===1&&s.add<8.5){
-      block('当前选择满层达人，额外伤害至少应为 8.5%。请核对原配装。',true);return false;
+    if(first){
+      block(first,show);
+      if(!invalid&&!show&&P.valid(p))persist();
+      return false;
     }
-    minimum=engine.minEvo(s)+(s.now.thorn?fixed:s.altEvo);
-    if(s.evo<minimum-1e-8){
-      const msg='原配天赋合计至少提供 '+pp(minimum)+' 进化伤害。请核对总值，未使用的排可选“固定不动”。';
-      $('fixEvo').textContent='将进化型伤害填为 '+pp(minimum);
-      $('fixEvo').hidden=minimum>1000;
-      block(msg,true);return false;
+    preview(p,s);
+    if(!p.fifth){
+      selected=null;$('baseSummary').textContent='选择第五排后，可计算换点和钉锤收益。';
+      if(committed){
+        $('fifthError').hidden=false;$('fifth').setAttribute('aria-invalid','true');
+        $('fifth').setAttribute('aria-describedby','fifthError');say('请选择当前第五排天赋。');
+      }
+      persist();return false;
     }
-    if(s.noncrit){
-      for(const k of ['restRate','restCD'])controls.get(k).value=String(s[k]);
-    }
-    const changed=state.now.thorn!==s.now.thorn||keys.some(k=>state.now[k]!==s.now[k])||slots.some(k=>state[k]!==s[k])||keys.some(k=>Number($('orig-'+k).value)!==s.now[k]);
-    const price=state.old!==s.old;
-    state=s;
-    if(changed){auto=true;plan={...s.now};syncOriginal()}
-    else if(price)$('orig-dagger').options[0].textContent=optionText(s,'dagger',0);
-    showIssue('');
-    $('useBase').disabled=false;$('useBest').disabled=false;
-    render();
-    return true;
+    render();return true;
   }
+
   function displayMatrix(s){
     const focus=document.activeElement?.id;
     const reference={...s.now,thorn:plan.thorn};
     const referenceDamage=1+engine.test(s,reference).gain;
     $('guide').textContent='按'+(plan.thorn?' ':'')+pathName(s,plan.thorn)+'计算各项单独替换的收益。自动择优会同时比较钉锤和多重暴击。';
     const rows=document.createDocumentFragment();
-    const info={sense:'每级替换突破极限',smite:'每级替换战车',master:'达人按满层计算',dagger:'遗物 4 阶短刀'};
+    const info={sense:'每级替换突破极限',smite:'每级替换破坏战车',master:'达人按满层计算',dagger:'遗物 4 阶短刀'};
+    for(const [k,n,other] of [['sense',2,'limit'],['smite',3,'tank']]){
+      const t=P.tree[n-1],held=t.nodes.filter(([id])=>id!==k&&id!==other&&profile.tree[id]);
+      const text=held.map(([id,name])=>name+' '+profile.tree[id]).join('、');
+      info[k]=nodeTitle(t)+' '+P.spent(profile,t)+'/'+t.limit+' 级'+(text?' · 保留'+text:'');
+    }
     for(const k of keys){
       const row=make('fieldset','choiceRow');
       const leg=make('legend','sr',titles[k]+'方案');row.append(leg);
@@ -1353,7 +1776,7 @@ const ArkMath = (() => {
       const opts=engine.available(s,k);
       const list=make('div','options');list.style.setProperty('--n',opts.length);
       if(opts[0]===-1){
-        list.append(make('span','frozen','固定不动'));
+        list.append(make('span','frozen',k==='sense'||k==='smite'?(k==='sense'?profile.lock2:profile.lock3)?'本排已锁定':'未投入可互换的点数':'固定不动'));
       }else{
         for(const value of opts){
           const raw=engine.test(s,{...reference,[k]:value});
@@ -1362,7 +1785,7 @@ const ArkMath = (() => {
           el.className='sr radio';el.checked=plan[k]===value;
           el.disabled=!engine.test(s,{...plan,[k]:value});
           const lab=make('label','opt');lab.htmlFor=el.id;
-          const head=make('span','labText',optionText(s,k,value));
+          const head=make('span','labText',k==='sense'?'敏锐 '+value+' · 突破 '+(s.senseSlots-value):k==='smite'?'神魂 '+value+' · 战车 '+(s.smiteSlots-value):optionText(s,k,value));
           let val;
           if(value===s.now[k])val=make('span','origTag','原配');
           else if(raw){
@@ -1503,38 +1926,99 @@ const ArkMath = (() => {
   function render(){
     const s=state, ranked=engine.rank(s);
     recommendation=ranked[0];
-    const manual=auto?null:engine.test(s,plan);
+    const manual=auto||!keys.every(k=>engine.available(s,k).includes(plan[k]))?null:engine.test(s,plan);
     if(!manual)auto=true;
     selected=manual||recommendation;plan={...selected.plan};
-    $('baseSummary').textContent='原配 · '+[...keys.map(k=>optionText(s,k,s.now[k],true)),pathName(s,s.now.thorn)].join(' / ');
+    $('baseSummary').textContent='原配 · '+currentNames(profile);
     $('count').textContent='已比较 '+ranked.length+' 种组合';
     compare(s,ranked);setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);
     curves.refresh(s,plan);persist();
   }
-  function snapshot(){return JSON.parse(JSON.stringify({state,auto,plan,curve:curves.snapshot()}));}
-  function validateSave(obj){
-    const valid=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
-    const s=obj?.state;
-    if(!s||!s.now||!obj.plan||typeof obj.auto!=='boolean'||!Array.isArray(s.main)||!valid(s.main.length,1,3))return false;
-    if(s.now.thorn==null){
-      s.now.thorn=0;obj.plan.thorn=0;s.thornLevel=2;s.altEstimate=true;
-      s.altEvo=Math.max(0,Math.min(21,Number((s.evo-engine.minEvo(s)).toFixed(8))));
-    }
-    if(![0,1].includes(s.now.thorn)||![0,1].includes(obj.plan.thorn)||![1,2].includes(s.thornLevel))return false;
-    if(!s.main.every(g=>valid(g.rate,0,1000)&&valid(g.cd,100,10000)&&valid(g.share,0,100))||s.main.reduce((t,g)=>t+g.share,0)>100.00000001)return false;
-    if(!Object.keys(config).every(k=>valid(s[k],config[k][1],config[k][2]))||!flags.every(k=>typeof s[k]==='boolean')||!slots.every(k=>[1,2].includes(s[k])))return false;
-    return keys.every(k=>Number.isInteger(s.now[k])&&valid(s.now[k],-1,s[k+'Slots']||1)&&engine.available(s,k).includes(obj.plan[k]));
+  function snapshot(){
+    return JSON.parse(JSON.stringify({profile,auto,plan,curve:curves.snapshot(),sample:!$('sampleTip').hidden}));
   }
   function persist(){
-    if(storeOK)try{localStorage.setItem(STORE,JSON.stringify(snapshot()));}catch(e){storeOK=false}
+    if(storeOK)try{localStorage.setItem(STORE,JSON.stringify(snapshot()))}catch(e){storeOK=false}
     $('storage').textContent=storeOK?'已保存到本机':'仅本次有效';
   }
-  function restore(o){state=o.state;auto=o.auto;plan=o.plan;curves.restore(o.curve);}
+  function restore(o){
+    profile=o.profile;auto=o.auto!==false;plan=o.plan;curves.restore(o.curve);
+    $('sampleTip').hidden=!o.sample;
+  }
+  function edited(){
+    undo=null;$('reset').querySelector('span').textContent='载入示例';$('sampleTip').hidden=true;
+  }
+  function changeFifth(id){
+    const level=Number($('thornLevel').value),kind=$('fifth').value;
+    if(!kind){controls.get('altEvo').value=10.5*level;controls.get('shownEvo').value=6*level;$('altKind').value='standing';return}
+    if(kind!=='thorn')$('altKind').value=kind;
+    const alt=$('altKind').value;
+    let [name,total,shown]=P.fifths[alt];
+    const a=controls.get('altEvo'),b=controls.get('shownEvo');
+    if(id==='thornLevel'){
+      const ratio=level/lastLevel;
+      for(const field of [a,b])if(field.validity.valid)field.value=rnd(Math.min(100,field.valueAsNumber*ratio),8);
+    }else if(kind!=='thorn'||id==='altKind'){
+      a.value=total===null?0:total*level;b.value=shown===null?0:shown*level;
+    }
+    lastLevel=level;
+  }
+  base.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(read(true)){
+      $('results').focus({preventScroll:true});$('results').scrollIntoView({block:'start'});
+    }else{
+      const el=base.querySelector('[aria-invalid="true"]');
+      if(el){
+        const box=el.closest('details');if(box)box.open=true;
+        el.focus();el.scrollIntoView({block:'center'});
+      }else $('issues').scrollIntoView({block:'center'});
+    }
+  });
+  base.addEventListener('input',e=>{
+    edited();
+    if(e.target.type==='number')read();
+  });
+  base.addEventListener('change',e=>{
+    if(e.target.type==='number')return;
+    if(['fifth','altKind','thornLevel'].includes(e.target.id))changeFifth(e.target.id);
+    read();
+  });
+  base.addEventListener('focusout',e=>{if(e.target.type==='number'&&!e.target.validity.valid)read(false,e.target.name)});
+  $('split').addEventListener('click',()=>{
+    read();
+    if(profile.main.length===3||[...controls].some(([k,el])=>k.startsWith('skill')&&!el.validity.valid))return;
+    const i=profile.main.length-1,previous=profile.main[i],added=Math.round(previous.share*50)/100;
+    previous.share=Number((previous.share-added).toFixed(8));
+    profile.main.push({...previous,share:added});edited();buildGroups();read();
+    controls.get('skill'+(i+1)+'rate').focus();message('已平分上一组的占比，可分别修改两组加成。');
+  });
+  $('merge').addEventListener('click',()=>{
+    read();if(profile.main.length<=1)return;
+    const tail=profile.main.pop(),last=profile.main[profile.main.length-1];last.share=Number((last.share+tail.share).toFixed(8));
+    edited();buildGroups();read();message('已合并占比，沿用前一组加成。');
+    if($('merge').hidden)$('split').focus();
+  });
+  $('confirmOld').addEventListener('click',()=>{profile.migrated=false;read()});
+  function replaceData(sample){
+    if(undo&&sample){
+      restore(undo);undo=null;$('reset').querySelector('span').textContent='载入示例';message('已撤销，恢复之前的输入。');
+    }else{
+      undo=snapshot();restore({profile:sample?P.example():P.blank(),sample,auto:true});
+      $('reset').querySelector('span').textContent=sample?'撤销示例':'撤销清空';
+      message(sample?'已载入示例，可直接修改。':'已清空，可在页面顶部撤销。');
+    }
+    lastLevel=profile.level;populate();
+  }
+  $('reset').addEventListener('click',()=>replaceData(true));
+  $('clearData').addEventListener('click',()=>{replaceData(false);controls.get('streetRate').focus()});
+
   function summary(){
     if(!selected)return '';
     const s=state;
     return [
       '命运方舟 · 多重暴击收益',
+      '站街 · 暴击率 '+pp(profile.streetRate)+'，进化伤害 '+pp(profile.streetEvo)+'，额外伤害 '+pp(profile.streetAdd)+'，总暴伤 '+pp(profile.streetCD),
       ...engine.groups(s).filter(g=>g.weight>1e-10).map(g=>g.name+'（'+pp(g.weight*100)+'）'+(g.eligible?' 暴击率 '+pp(g.rate)+'，总暴伤 '+pp(g.cd):' 不可暴击')),
       '进化伤害 '+pp(s.evo)+'，额外伤害 '+pp(s.add)+'，'+(s.critical?'有':'无')+'强击',
       $('baseSummary').textContent,
@@ -1547,38 +2031,6 @@ const ArkMath = (() => {
       curves.summary()
     ].filter(Boolean).join('\n');
   }
-  base.addEventListener('submit',e=>{e.preventDefault();if(!read(true))base.querySelector('[aria-invalid="true"]')?.focus()});
-  base.addEventListener('input',e=>{if(e.target.type==='number')read()});
-  let previousLevel;
-  base.addEventListener('change',e=>{
-    if(e.target.id==='thornLevel'){
-      const alt=controls.get('altEvo'),ratio=Number(e.target.value)/(previousLevel||state.thornLevel);
-      if(alt.validity.valid&&alt.valueAsNumber*ratio<=100){
-        alt.value=String(Number((alt.valueAsNumber*ratio).toFixed(8)));
-        message('普通天赋已按等级调整为 '+pp(alt.valueAsNumber)+'，可手动修改。');
-      }
-      previousLevel=Number(e.target.value);
-    }
-    if(e.target.type!=='number')read();
-  });
-  $('fixEvo').addEventListener('click',()=>{
-    const el=controls.get('evo');el.value=String(Number(minimum.toFixed(8)));el.focus();read(true);
-  });
-  base.addEventListener('focusout',e=>{if(e.target.type==='number'&&!e.target.validity.valid)read(true)});
-  $('split').addEventListener('click',()=>{
-    if(!read(true)||state.main.length===3)return;
-    const i=state.main.length-1,previous=state.main[i];
-    const added=Math.round(previous.share*50)/100;
-    previous.share=Number((previous.share-added).toFixed(8));
-    state.main.push({...previous,share:added});buildGroups();read();controls.get('skill'+(i+1)+'rate').focus();
-    message('已平分上一组的占比，可分别修改两组属性。');
-  });
-  $('merge').addEventListener('click',()=>{
-    if(!read(true)||state.main.length<=1)return;
-    const tail=state.main.pop(),last=state.main[state.main.length-1];last.share=Number((last.share+tail.share).toFixed(8));
-    buildGroups();read();message('已合并占比，沿用前一组的暴击率和暴伤。');
-    if($('merge').hidden)$('split').focus();
-  });
   $('matrix').addEventListener('change',e=>{
     if(!e.target.matches('.radio'))return;
     const k=e.target.name.slice(7);plan={...plan,[k]:Number(e.target.value)};auto=false;render();
@@ -1590,20 +2042,26 @@ const ArkMath = (() => {
     $('choose'+key).addEventListener('click',()=>{auto=false;plan={...plan,thorn:i};render()});
     $('best'+key).addEventListener('click',()=>{auto=false;plan={...bestPaths[i].plan};render()});
   }
-  $('reset').addEventListener('click',()=>{
-    if(undo){restore(undo);undo=null;$('reset').querySelector('span').textContent='恢复示例';message('已撤销恢复操作。')}
-    else{undo=snapshot();state=defaults();auto=true;plan={...state.now};curves.restore();$('reset').querySelector('span').textContent='撤销恢复';message('已恢复示例参数。')}
-    previousLevel=null;populate();
-  });
-  base.addEventListener('input',()=>{if(undo){undo=null;$('reset').querySelector('span').textContent='恢复示例'}});
   $('copyResult').addEventListener('click',async()=>{
     if(!selected){read(true);message('请先检查当前实战属性。');return}
     const text=summary();
     try{await navigator.clipboard.writeText(text);message('结果已复制。')}
     catch(e){$('resultText').value=text;$('fallback').showModal();$('resultText').select()}
   });
-  try{const data=JSON.parse(localStorage.getItem(STORE));if(validateSave(data))restore(data)}catch(e){storeOK=false}
-  buildOriginal();populate();
+  buildTree();
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORE));
+    const o=P.valid(saved?.profile)?saved:P.migrate(JSON.parse(localStorage.getItem(legacyStore)));
+    if(o)restore(o);
+  }catch(e){storeOK=false}
+  function unchanged(value,initial){
+    if(!initial||typeof initial!=='object')return value===initial;
+    return value&&Object.keys(initial).every(k=>unchanged(value[k],initial[k]));
+  }
+  if(['#curve','#results','#thorn'].includes(location.hash)&&unchanged(profile,P.blank())){
+    restore({profile:P.example(),sample:true});
+  }
+  lastLevel=profile.level;populate();
 })();
 </script>
 </body>
