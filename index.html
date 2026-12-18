@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>多重暴击收益计算器 · 命运方舟</title>
+<title>多重暴击收益计算器 · 钉锤对比 · 命运方舟</title>
 <style>:root{
  color-scheme:dark;
  --background:#0b111b;--panel:#121d2b;--line:#293949;--muted:#a5b6c8;--text:#f0f4f8;
@@ -83,6 +83,10 @@ input[aria-invalid=true],input:user-invalid{border-color:var(--loss)}
 .switchLine input:checked:before{left:1.2rem;background:#103327}
 #cdHint{margin-top:.14rem;font-size:.775rem}
 .multipliers{display:grid;gap:.85rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+.thornSettings{padding-block:1rem .8rem;border-bottom:1px solid var(--line)}
+.thornSettings .sheading{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;margin-bottom:.8rem;font-size:.9rem;font-weight:550}
+.thornSettings .pair{grid-template-columns:.92fr 1.08fr}
+#fixEvo{padding:.25rem 0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.92rem;align-items:end}
 .pair label,.selectLine label{font-size:.83rem;display:block;color:#c9d6e4;margin-bottom:.33rem;line-height:1.5}
 .boxTick{display:flex;align-items:center;gap:.55rem;min-height:2.68rem}
@@ -106,7 +110,7 @@ select{padding:.46rem .5rem;font-size:.89rem}
 .right{display:grid;gap:1rem;min-width:0;align-content:start}
 .hero{background:radial-gradient(ellipse at 80% 50%,#203e446b,transparent 50%),linear-gradient(112deg,#17293a,#132335 64%,#162736);border-color:#44554f;position:relative;isolation:isolate;overflow:hidden;padding:1.14rem 1.55rem}
 .astro{position:absolute;right:-.5rem;top:50%;transform:translateY(-50%);width:49%;z-index:-1;opacity:.8;pointer-events:none}
-.heroTop{gap:.73rem}
+.heroTop{display:flex;gap:.3rem .73rem;flex-wrap:wrap}
 .heroTop h2{font-size:.9rem;color:#d6e1ed;font-weight:530}
 .badge{font-size:.705rem;letter-spacing:.05em;color:var(--amber);background:#e9c58b10;border:1px solid #ab90625e;border-radius:.39rem;padding:.08rem .42rem}
 .heroContent{max-width:78%}
@@ -114,6 +118,52 @@ select{padding:.46rem .5rem;font-size:.89rem}
 .planText{font-size:.96rem;font-weight:540;letter-spacing:.02rem}
 .delta{font-size:.76rem;color:#b5c6d6;margin-top:.27rem;white-space:pre-wrap}
 .pos{color:var(--green)}.neg{color:var(--loss)}.neutral{color:var(--text)}
+.thornPanel{padding-block:1.05rem .12rem;container-type:inline-size}
+.difference{font-size:.8rem;color:#cad6e5}
+.difference strong{font-size:1rem;margin-left:.26rem}
+.thornPanel .hint{margin-top:.35rem}
+.quickCompare{display:flex;align-items:center;justify-content:space-between;gap:.3rem .85rem;margin-top:.23rem}
+.quickCompare .hint{margin:0}
+#matchOriginal{flex:none}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.84rem;margin-top:.42rem}
+.path{width:100%;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.12rem .7rem;padding:.7rem 1rem .65rem;font-size:.91rem;font-weight:580;border:1px solid #465b71;border-radius:.66rem;text-align:left;background:#0e1926}
+.path:hover{background:#182837;border-color:#91a3b7}
+.path strong{font-size:1.19rem;text-align:right;overflow-wrap:anywhere}
+.pathSub{font-size:.77rem;color:var(--muted);grid-column:1/-1;font-weight:450}
+.path[aria-pressed=true]{background:linear-gradient(108deg,#372f25,#25272a);border-color:#d8b276}
+.path[aria-pressed=true]>span:first-child{color:var(--amber)}
+.path[aria-pressed=true]>span:first-child:before{content:"";display:inline-block;vertical-align:.14rem;margin-right:.43rem;width:.44rem;height:.44rem;background:var(--amber);transform:rotate(45deg)}
+.pathBest{width:100%;font-size:.8rem;color:#c4d3e0;gap:.4rem;min-height:2.54rem;flex-wrap:wrap}
+.pathBest:hover{color:var(--amber);text-decoration:underline;text-underline-offset:4px}
+.pathBest svg{width:.96rem;height:.96rem}
+#bestDiff{margin:0 0 .63rem;text-align:center;color:#c5d3e1;font-size:.78rem}
+#thornDetails{border-top:1px solid var(--line)}
+#thornDetails summary{min-height:2.72rem;color:var(--muted);font-size:.83rem}
+#thornDetails summary:hover,#thornDetails[open] summary{color:var(--amber)}
+#thornDetails table{margin-top:0;font-size:.82rem}
+#thornDetails .hint{margin:.55rem 0 .9rem}
+.thornTable{container-type:inline-size}
+@container (max-width:35rem){
+ .thornTable table,.thornTable tbody{display:block}
+ .thornTable thead{display:none}
+ .thornTable tr{display:grid;grid-template-columns:1fr;padding:.3rem 0;border-bottom:1px solid var(--line)}
+ .thornTable th,.thornTable td{border:0;padding:.2rem 0;white-space:normal}
+ .thornTable td{display:flex;justify-content:space-between;gap:.65rem}
+ .thornTable td:before{content:attr(data-key);color:var(--muted);text-align:left}
+ .thornTable th{color:var(--amber)}
+}
+.thornPanel .sheading{flex-wrap:wrap;gap:.35rem .65rem}
+@container (max-width:34rem){
+ .paths{gap:.55rem}
+ .path{display:flex;flex-direction:column;gap:.2rem;padding-inline:.3rem}
+ .path strong{font-size:1.08rem}
+ .pathSub{font-size:.72rem;text-align:center}
+ .pathBest{gap:.26rem;padding:.48rem .05rem}
+ .pathBest svg{display:none}
+ .difference{width:100%}
+ .quickCompare{margin-top:.5rem}
+ #bestDiff{text-align:left}
+}
 .choices{padding-top:1.12rem;padding-bottom:1.06rem;container-type:inline-size}
 .toggles{display:flex;gap:.4rem}
 .action{font-size:.79rem;padding:.23rem .67rem;min-height:2.1rem}
@@ -204,7 +254,7 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
  .hero{position:sticky;top:.35rem;align-self:start}
  html{scroll-padding-block-start:13rem}
 }
-@container (max-width:52rem){
+@container (max-width:54rem){
  .tableWrap table,.tableWrap tbody{display:block}
  .tableWrap thead{display:none}
  .tableWrap tr{display:grid;grid-template-columns:1fr;padding-block:.4rem;border-bottom:1px solid var(--line)}
@@ -248,7 +298,7 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
  footer{justify-content:center;gap:.18rem}
 }
 @media(pointer:coarse){
- input[type=number],select,.tools button,.action,.textButton,summary,.boxTick,.switchLine{min-height:3rem}
+ input[type=number],select,.tools button,.action,.textButton,summary,.boxTick,.switchLine,.pathBest,#thornDetails summary{min-height:3rem}
  select{font-size:1rem}
  .boxTick label{padding-block:.78rem}
 }
@@ -276,6 +326,7 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
   <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M5 15v-4m6 4V6m6 9V3"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
 </defs>
 </svg>
 <header class="mast wrap">
@@ -302,7 +353,7 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
         <h2 id="baseTitle"><svg aria-hidden="true"><use href="#sliders"/></svg>当前实战属性</h2>
         <span class="small">改点前</span>
       </div>
-      <p class="hint">填入含现有刻印、天赋和队友增益的数值。暴击率可以超过 100%。</p>
+      <p class="hint">填入含现有刻印、天赋和队友增益的数值。暴击率填钉锤限制前的数值，可超过 100%。</p>
       <fieldset class="groupBox">
         <legend class="sr">按技能分组填写换装前数据，单位为百分比</legend>
         <div class="gRow cols" aria-hidden="true"><span>技能组</span><span>暴击率</span><span>暴伤</span><span>伤害占比</span></div>
@@ -331,6 +382,26 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
         <div class="pair"><div data-field="evo"></div><div data-field="add"></div></div>
         <div class="pair"><div data-field="old"></div><div class="boxTick"><input type="checkbox" name="critical" id="critical"><label for="critical">强击 <span>+12%</span></label></div></div>
       </fieldset>
+      <fieldset class="thornSettings">
+        <legend class="sr">钉锤和普通天赋的对比参数</legend>
+        <div class="sheading">
+          <label for="orig-thorn">原配第五排</label>
+          <select id="orig-thorn" name="orig-thorn">
+            <option value="0">普通天赋 · 多重暴击</option>
+            <option value="1">厚钝荆棘 · 钉锤</option>
+          </select>
+        </div>
+        <div class="pair">
+          <div><label for="thornLevel">钉锤等级</label><select id="thornLevel" name="thornLevel">
+            <option value="2">2 级 · 1.4 倍</option>
+            <option value="1">1 级 · 1.2 倍</option>
+          </select></div>
+          <div data-field="altEvo"></div>
+        </div>
+        <p class="hint" id="evoHint"></p>
+        <p id="issues" hidden></p>
+        <button id="fixEvo" class="textButton" type="button" hidden></button>
+      </fieldset>
       <details id="original">
         <summary><span>当前天赋与刻印</span></summary>
         <p class="hint">选择原配装。已有加成应包含在上面的数据中。没有对应节点时，选“固定不动”。</p>
@@ -348,7 +419,6 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
         <p class="hint">遗物 4 阶精密短刀默认加 21 点暴击率，减 6 点暴伤。若有额外能力石效果，可自行调整。</p>
       </details>
       <div id="baseSummary" class="hint"></div>
-      <div id="issues" hidden></div>
     </form>
     <div class="right">
       <section class="hero" id="hero">
@@ -379,12 +449,50 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
           <div class="delta" id="changes"></div>
         </div>
       </section>
+      <section class="card thornPanel" id="thorn" aria-labelledby="thornTitle">
+        <div class="sheading">
+          <h2 id="thornTitle"><svg aria-hidden="true"><use href="#compare"/></svg>钉锤对比</h2>
+          <div class="difference">同配装下，钉锤相对多重暴击 <strong id="thornDiff">—</strong></div>
+        </div>
+        <div class="quickCompare">
+          <p class="hint">只切换第五排，沿用下方四项。两栏均显示相对原配的整场增幅。</p>
+          <button class="textButton" type="button" id="matchOriginal">按原配四项对比</button>
+        </div>
+        <div class="paths">
+          <div>
+            <button id="chooseMulti" class="path" type="button" aria-pressed="false">
+              <span>多重暴击</span><strong id="multiNet">—</strong>
+              <span class="pathSub" id="multiDesc"></span>
+            </button>
+            <button class="pathBest" id="bestMulti" type="button">选多重最优 <strong id="multiOpt">—</strong><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div>
+            <button id="chooseThorn" class="path" type="button" aria-pressed="false">
+              <span id="thornName">钉锤</span><strong id="thornNet">—</strong>
+              <span class="pathSub" id="thornDesc"></span>
+            </button>
+            <button class="pathBest" id="bestThorn" type="button">选钉锤最优 <strong id="thornOpt">—</strong><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <p id="bestDiff" class="hint"></p>
+        <details id="thornDetails">
+          <summary>各技能的钉锤转化与收益</summary>
+          <div class="thornTable">
+            <table>
+              <caption class="sr">沿用所选四项，各组暴击率限制、钉锤进化伤害及相对多重暴击的增幅</caption>
+              <thead><tr><th scope="col">技能组</th><th scope="col">限幅前 → 实际</th><th scope="col">固定 + 转化</th><th scope="col">进化净变化</th><th scope="col">钉锤增幅</th></tr></thead>
+              <tbody id="thornRows"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="thornNote"></p>
+        </details>
+      </section>
       <section class="card choices">
         <div class="sheading">
           <h2><svg aria-hidden="true"><use href="#gem"/></svg>配装对比</h2>
           <div class="toggles"><button class="action" type="button" id="useBase">选原配</button><button class="action" type="button" id="useBest" aria-pressed="true">自动择优</button></div>
         </div>
-        <p class="hint" id="guide">选项内显示单独替换的收益。点选不同排，上方会重算组合收益。</p>
+        <p class="hint" id="guide"></p>
         <div id="matrix"></div>
         <div class="choiceFoot"><span id="count"></span><span id="gap"></span></div>
         <p id="speedWarning" class="hint"></p>
@@ -399,8 +507,8 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
     <div class="sheading"><h2>技能收益明细</h2><span class="small">原配装 → 所选组合</span></div>
     <div class="tableWrap">
       <table>
-        <caption class="sr">暴击率、总暴伤、多重暴击概率与技能伤害增幅，按原伤害占比加权</caption>
-        <thead><tr><th scope="col">技能组</th><th scope="col">暴击率</th><th scope="col">总暴伤</th><th scope="col">多重暴击率</th><th scope="col">技能增幅</th><th scope="col">整场贡献</th></tr></thead>
+        <caption class="sr">实际暴击率、总暴伤、进化伤害、多重暴击概率与技能伤害增幅，按原伤害占比加权</caption>
+        <thead><tr><th scope="col">技能组</th><th scope="col">实际暴击率</th><th scope="col">总暴伤</th><th scope="col">进化伤害</th><th scope="col">多重暴击率</th><th scope="col">技能增幅</th><th scope="col">整场贡献</th></tr></thead>
         <tbody id="breakRows"></tbody>
       </table>
     </div>
@@ -419,16 +527,20 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
         <p>输入改动前的实战总属性。暴击率 90% 就填 90，基础 200% 加 50 点暴伤就填 250。若已在暴伤中算入职业的 300 点加成，请关闭额外暴伤开关。</p>
         <p>伤害占比来自原配装的伤害统计。拆分主力可分别设置最多三组技能，其余伤害自动补足。切换特性时保持占比不变，实测占比变化后应重新填入。</p>
         <p>自动择优逐一比较可选组合。每项改动都从当前配装出发，原配节点、可互换等级和刻印可在“当前天赋与刻印”中设置。固定项和未列出的节点保持不变。</p>
+        <h3>如何对比钉锤</h3>
+        <p>第五排普通天赋填同等点数实际提供的进化伤害，示例为 2 级共 21 点。切换钉锤等级时，普通天赋的数值会等比例调整，可再修改。进化型伤害总值要包含原配第五排的固定加成，原配钉锤时不含超出 80% 的转化量。</p>
+        <p>同配装对比只换第五排。点击“选多重最优”或“选钉锤最优”可分别套用该分支的最高期望搭配。两边择优后的差距按两套最优伤害之比计算。</p>
         <h3>适用范围</h3>
-        <p>适用于常规多重暴击。厚钝荆棘、乐园、特殊必暴、暴击率转伤害等机制不适用。原增伤刻印按独立乘算且全程生效。未模拟攻速、冷却、命中与释放次数变化，比较的是同一套技能打完的平均伤害。</p>
+        <p>普通天赋按各技能相同的实战进化增伤计算。若受层数、攻移速或耗蓝影响，请手动估算平均值。无法暴击的技能仅计第五排固定增伤，不计溢出转化。未模拟乐园、特殊必暴、其他暴击转化机制及攻速、冷却、命中或释放次数变化。原增伤刻印按全程独立乘算。</p>
       </div>
       <div>
         <h3>如何计算</h3>
         <p>把百分数化为小数。设暴击率为 C，总暴伤为 D，则单次期望 M = 1 + C × (D − 1)。例如 120% 暴击率与 250% 总暴伤，期望为基础伤害的 2.8 倍。保留强击时，仅暴击命中的伤害乘 1.12，每击最多一次。</p>
+        <p>厚钝荆棘（钉锤）限制实际暴击率最高为 80%，无法多重暴击。1 / 2 级固定增加 9.5 / 19 点进化伤害，超出 80% 的暴击率分别按 1.2 / 1.4 倍转为进化伤害，不设旧版上限。每个技能单独结算。例如 120% 暴击率下，2 级提供 19 + 40 × 1.4 = 75 点，换掉 21 点普通天赋后净增 54 点进化伤害。</p>
         <p>每组伤害倍率 = 新旧暴击期望之比 × 进化型伤害倍率之比 × 额外伤害倍率之比 × 独立增伤倍率之比。全程增幅按每组原伤害占比加权。多重暴击率指至少出现第二重的概率，超过 200% 仍按实际层数计算。</p>
         <p>各级敏锐感知替换突破极限时，暴击率 +4，进化伤害 −5。各级神魂强击替换战车时，暴击率 +12，进化伤害 −10，攻速 −4。满层达人替换粉碎时，暴击率 +7，额外伤害 +8.5，进化伤害 −20。以上均为百分点。</p>
         <div class="links">
-          <a href="https://www.playlostark.com/en-us/game/releases/crit-the-halls?language-picker=true" target="_blank" rel="noreferrer">官方多重暴击规则 ↗</a>
+          <a href="https://www.playlostark.com/en-us/game/releases/crit-the-halls?language-picker=true" target="_blank" rel="noreferrer">官方多重暴击与钉锤规则 ↗</a>
           <a href="https://lostark.wiki/database/engravings/precise-dagger-303" target="_blank" rel="noreferrer">精密短刀等级表 ↗</a>
           <a href="https://gamelobby.kr/games/lost-ark/topics/checkpoint-bb7d1316716a1c/" target="_blank" rel="noreferrer">进化天赋数值 ↗</a>
         </div>
@@ -465,36 +577,55 @@ const ArkMath = (() => {
     return Array.from({length:n+1},(_,i)=>i);
   }
   function possible(s) {
-    return axes.reduce((list,k)=>list.flatMap(old=>available(s,k).map(n=>({...old,[k]:n}))),[{}]);
+    const plans=axes.reduce((list,k)=>list.flatMap(old=>available(s,k).map(n=>({...old,[k]:n}))),[{}]);
+    return s.now.thorn==null?plans:plans.flatMap(p=>[{...p,thorn:0},{...p,thorn:1}]);
+  }
+  function minEvo(s) {
+    return (s.now.sense<0?0:s.senseSlots*10-5*s.now.sense)+
+      (s.now.smite<0?0:s.smiteSlots*12-10*s.now.smite)+(s.now.master===0?20:0);
+  }
+  function thornRule(s) {
+    return s.thornLevel===1?{fixed:9.5,scale:1.2}:{fixed:19,scale:1.4};
+  }
+  function resolve(rate,eligible,thorn,rule) {
+    if(!eligible)return {effective:0,converted:0};
+    return thorn?{effective:Math.min(80,rate),converted:rule.scale*Math.max(0,rate-80)}:
+      {effective:rate,converted:0};
   }
   function delta(s,t) {
     const x=t.sense-s.now.sense, y=t.smite-s.now.smite, a=t.master-s.now.master, z=t.dagger-s.now.dagger;
+    const thorn=t.thorn??s.now.thorn??0;
+    const fifth=(thorn-(s.now.thorn||0))*(thornRule(s).fixed-(s.altEvo||0));
     return {
-      rate:4*x+12*y+7*a+s.daggerRate*z, cd:-s.penalty*z, evo:-5*x-10*y-20*a,
+      rate:4*x+12*y+7*a+s.daggerRate*z, cd:-s.penalty*z, evo:-5*x-10*y-20*a+fifth, thorn,
       add:8.5*a, speed:-4*y, factor:Math.pow(1+s.old/100,-z)
     };
   }
   const empty={rate:0,cd:0,evo:0,add:0,speed:0,factor:1};
   function evaluate(s,change) {
-    const d={...empty,...change};
+    const d={...empty,thorn:s.now.thorn||0,...change};
     if(s.evo+d.evo < -1e-7 || s.add+d.add < -1e-7) return null;
-    const common=(1+d.evo/(100+s.evo))*(1+d.add/(100+s.add))*d.factor;
+    const common=(1+d.add/(100+s.add))*d.factor,rule=thornRule(s);
     const items=[];
     let total=0;
     for(const g of groups(s)) {
       const rate=g.rate+d.rate,cd=g.cd+d.cd;
       if(g.eligible && g.weight>1e-10 && (rate< -1e-7 || cd<100-1e-7))return null;
-      const from=g.eligible?hit(g.rate,g.cd,s.critical):1;
-      const to=g.eligible?hit(Math.max(0,rate),cd,s.critical):1;
-      const mult=common*to/from;
+      const before=resolve(g.rate,g.eligible,s.now.thorn,rule);
+      const after=resolve(Math.max(0,rate),g.eligible,d.thorn,rule);
+      const from=g.eligible?hit(before.effective,g.cd,s.critical):1;
+      const to=g.eligible?hit(after.effective,cd,s.critical):1;
+      const oldEvo=s.evo+before.converted,newEvo=s.evo+d.evo+after.converted;
+      const mult=common*(100+newEvo)/(100+oldEvo)*to/from;
       total+=mult*g.weight;
-      items.push({...g,newRate:Math.max(0,rate),newCD:cd,from,to,mult,contribution:g.weight*(mult-1)});
+      items.push({...g,rate:before.effective,newRate:after.effective,rawRate:Math.max(0,rate),newCD:cd,
+        oldEvo,newEvo,converted:after.converted,from,to,mult,contribution:g.weight*(mult-1)});
     }
     return {gain:total-1,items,common,delta:d};
   }
   function test(s,t) {
     const value=evaluate(s,delta(s,t));
-    return value?{...value,plan:t,cost:axes.reduce((a,k)=>a+Math.abs(s.now[k]-t[k]),0)}:null;
+    return value?{...value,plan:t,cost:axes.reduce((a,k)=>a+Math.abs(s.now[k]-t[k]),Number(value.delta.thorn!==(s.now.thorn||0)))}:null;
   }
   function rank(s) {
     return possible(s).map(t=>test(s,t)).filter(Boolean).sort((a,b)=>{
@@ -514,7 +645,7 @@ const ArkMath = (() => {
     const stacks=Math.floor(c/100);
     return {stacks,next:(c-100*stacks)/100};
   }
-  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top};
+  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top,thornRule,minEvo};
 })();
 </script>
 <script>(() => {
@@ -525,19 +656,20 @@ const ArkMath = (() => {
   const base=$('base'), controls=new Map(), inputNames=new Map();
   const defaults=()=>({
     main:[{rate:90,cd:250,share:60}],restRate:80,restCD:250,
-    bonus:false,evo:80,add:50,old:17,critical:true,noncrit:false,
+    bonus:false,evo:85,add:50,old:17,critical:true,noncrit:false,altEvo:21,thornLevel:2,
     senseSlots:2,smiteSlots:2,daggerRate:21,penalty:6,
-    now:{sense:0,smite:0,master:0,dagger:0}
+    now:{sense:0,smite:0,master:0,dagger:0,thorn:0}
   });
   const config={
     restRate:['其他技能暴击率',0,1000],restCD:['其他技能暴伤',100,10000],
     evo:['进化型伤害',0,1000],add:['额外伤害',0,1000],old:['原刻印增伤',0,200],
-    daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100]
+    daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100],
+    altEvo:['普通天赋进化伤害',0,100]
   };
   const flags=['bonus','critical','noncrit'], slots=['senseSlots','smiteSlots'];
   const titles={sense:'敏锐感知',smite:'神魂强击',master:'第四排',dagger:'刻印'};
   let state=defaults(),plan={...state.now},auto=true,selected=null,recommendation=null;
-  let undo=null,storeOK=true,timer,announceTimer;
+  let undo=null,storeOK=true,timer,announceTimer,bestPaths=[],minimum=0;
   const rnd=(x,n=2)=>String(Number(x.toFixed(n)));
   const pp=x=>rnd(x)+'%';
   const signed=x=>(x>0?'+':x<0?'−':'')+rnd(Math.abs(x));
@@ -547,7 +679,8 @@ const ArkMath = (() => {
     return (x>0?'+':'−')+(a<.005?a.toPrecision(2):a.toFixed(2))+'%';
   };
   const tone=x=>x>1e-10?'pos':x< -1e-10?'neg':'neutral';
-  const same=(a,b)=>keys.every(k=>a[k]===b[k]);
+  const same=(a,b)=>a.thorn===b.thorn&&keys.every(k=>a[k]===b[k]);
+  const pathName=(s,t)=>t?s.thornLevel+' 级钉锤':'多重暴击';
   const pipe=(a,b)=>Math.abs(a-b)<1e-7?pp(a):pp(a)+' → '+pp(b);
   const make=(tag,css,text)=>{
     const node=document.createElement(tag);
@@ -569,11 +702,13 @@ const ArkMath = (() => {
     return [n?titles[k]+' '+n:'',left?(k==='sense'?'突破极限':'战车')+' '+left:''].filter(Boolean).join(' + ');
   }
   function changes(s,p) {
-    return keys.filter(k=>p[k]!==s.now[k]).map(k=>{
+    const list=keys.filter(k=>p[k]!==s.now[k]).map(k=>{
       const n=p[k]-s.now[k];
       if(k==='sense'||k==='smite')return (n>0?titles[k]:(k==='sense'?'突破极限':'战车'))+' +'+Math.abs(n)+' 级';
       return '换'+optionText(s,k,p[k]);
     });
+    if(p.thorn!==s.now.thorn)list.push(p.thorn?'换成 '+pathName(s,1):'换普通天赋');
+    return list;
   }
   function buildField(host,key,text,min,max,value,hiddenLabel=false){
     const label=make('label',hiddenLabel?'sr':'',text);label.htmlFor='num-'+key;
@@ -628,6 +763,8 @@ const ArkMath = (() => {
     buildGroups();
     for(const k of flags)$(k).checked=state[k];
     for(const k of slots)$(k).value=String(state[k]);
+    $('orig-thorn').value=String(state.now.thorn);
+    $('thornLevel').value=String(state.thornLevel);
     syncOriginal();
     read();
   }
@@ -651,7 +788,10 @@ const ArkMath = (() => {
     $('net').textContent='—';$('net').className='impact neutral';
     $('mode').textContent='待输入';$('chosen').textContent=show?msg:'正在编辑实战属性';
     $('verdict').textContent='整场期望伤害';
-    for(const k of ['changes','matrix','gap','count','speedWarning','more','breakRows','shortWindow','daggerEqual','hitRows'])$(k).replaceChildren();
+    for(const k of ['changes','matrix','gap','count','speedWarning','more','breakRows','shortWindow','daggerEqual','hitRows','baseSummary',
+      'thornRows','multiDesc','thornDesc','bestDiff','thornNote'])$(k).replaceChildren();
+    for(const k of ['multiNet','thornNet','multiOpt','thornOpt','thornDiff']){$(k).textContent='—';$(k).className='neutral'}
+    for(const btn of $('thorn').querySelectorAll('button'))btn.disabled=true;
     $('matrix').append(make('p','hint pending','填写完整后自动重新计算。'));
     $('useBest').disabled=true;$('useBase').disabled=true;
     showIssue(show?msg:'');
@@ -661,6 +801,9 @@ const ArkMath = (() => {
     const s=defaults();s.main=[];
     for(const k of flags)s[k]=$(k).checked;
     for(const k of slots)s[k]=Number($(k).value);
+    s.now.thorn=Number($('orig-thorn').value);
+    s.thornLevel=Number($('thornLevel').value);
+    $('fixEvo').hidden=true;
     for(const k of keys){
       s.now[k]=Number($('orig-'+k).value);
       if(s.now[k]>s[k+'Slots'])s.now[k]=s[k+'Slots'];
@@ -675,6 +818,12 @@ const ArkMath = (() => {
       else if(committed||el.getAttribute('aria-invalid')==='true'){error(k,t);display=true;}
     }
     for(const k of Object.keys(config))s[k]=controls.get(k).disabled?state[k]:val(k);
+    if(state.altEstimate&&state.altEvo===s.altEvo&&!s.now.thorn)s.altEstimate=true;
+    const {fixed}=engine.thornRule(s);
+    $('thornName').textContent=pathName(s,1);
+    $('evoHint').textContent=s.now.thorn?
+      '上方进化型伤害应含钉锤固定的 '+fixed+' 点，不含超出 80% 的转化量。普通天赋填换回后提供的进化伤害。':
+      (s.altEstimate?'已保留旧配置，普通天赋暂按 '+rnd(s.altEvo)+' 点估算，请核对。':'普通天赋填换成钉锤时会失去的进化伤害。')+'上方进化型伤害应已包含这部分。';
     state.main.forEach((_,i)=>s.main.push({rate:val('skill'+i+'rate'),cd:val('skill'+i+'cd'),share:val('skill'+i+'share')}));
     const total=s.main.reduce((sum,g)=>sum+g.share,0);
     $('restShare').textContent=Number.isFinite(total)&&total<100+1e-8?pp(Math.max(0,100-total)):'—';
@@ -690,14 +839,17 @@ const ArkMath = (() => {
     if(s.now.master===1&&s.add<8.5){
       block('当前选择满层达人，额外伤害至少应为 8.5%。请核对原配装。',true);return false;
     }
-    const minEvo=(s.now.sense<0?0:s.senseSlots*10-5*s.now.sense)+(s.now.smite<0?0:s.smiteSlots*12-10*s.now.smite)+(s.now.master===0?20:0);
-    if(s.evo<minEvo-1e-8){
-      block('当前所选原节点共提供 '+pp(minEvo)+' 进化伤害。请核对进化型伤害，或在“当前天赋与刻印”中将未使用的排设为固定不动。',true);return false;
+    minimum=engine.minEvo(s)+(s.now.thorn?fixed:s.altEvo);
+    if(s.evo<minimum-1e-8){
+      const msg='原配天赋合计至少提供 '+pp(minimum)+' 进化伤害。请核对总值，未使用的排可选“固定不动”。';
+      $('fixEvo').textContent='将进化型伤害填为 '+pp(minimum);
+      $('fixEvo').hidden=minimum>1000;
+      block(msg,true);return false;
     }
     if(s.noncrit){
       for(const k of ['restRate','restCD'])controls.get(k).value=String(s[k]);
     }
-    const changed=keys.some(k=>state.now[k]!==s.now[k])||slots.some(k=>state[k]!==s[k])||keys.some(k=>Number($('orig-'+k).value)!==s.now[k]);
+    const changed=state.now.thorn!==s.now.thorn||keys.some(k=>state.now[k]!==s.now[k])||slots.some(k=>state[k]!==s[k])||keys.some(k=>Number($('orig-'+k).value)!==s.now[k]);
     const price=state.old!==s.old;
     state=s;
     if(changed){auto=true;plan={...s.now};syncOriginal()}
@@ -709,6 +861,9 @@ const ArkMath = (() => {
   }
   function displayMatrix(s){
     const focus=document.activeElement?.id;
+    const reference={...s.now,thorn:plan.thorn};
+    const referenceDamage=1+engine.test(s,reference).gain;
+    $('guide').textContent='按'+(plan.thorn?' ':'')+pathName(s,plan.thorn)+'计算各项单独替换的收益。自动择优会同时比较钉锤和多重暴击。';
     const rows=document.createDocumentFragment();
     const info={sense:'每级替换突破极限',smite:'每级替换战车',master:'达人按满层计算',dagger:'遗物 4 阶短刀'};
     for(const k of keys){
@@ -723,16 +878,19 @@ const ArkMath = (() => {
         list.append(make('span','frozen','固定不动'));
       }else{
         for(const value of opts){
-          const raw=engine.test(s,{...s.now,[k]:value});
+          const raw=engine.test(s,{...reference,[k]:value});
           const el=document.createElement('input');
           el.name='choice-'+k;el.type='radio';el.id='choose-'+k+'-'+value;el.value=String(value);
           el.className='sr radio';el.checked=plan[k]===value;
-          el.disabled=!raw || !engine.test(s,{...plan,[k]:value});
+          el.disabled=!engine.test(s,{...plan,[k]:value});
           const lab=make('label','opt');lab.htmlFor=el.id;
           const head=make('span','labText',optionText(s,k,value));
           let val;
           if(value===s.now[k])val=make('span','origTag','原配');
-          else val=make('span','v '+(raw?tone(raw.gain):''),raw?pct(raw.gain):'不适用');
+          else if(raw){
+            const gain=(1+raw.gain)/referenceDamage-1;
+            val=make('span','v '+tone(gain),pct(gain));
+          }else val=make('span','v','无法单换');
           lab.append(head,val);
           list.append(el,lab);
         }
@@ -745,13 +903,19 @@ const ArkMath = (() => {
   function setCurrent(s,r){
     const d=r.delta,change=changes(s,r.plan);
     $('verdict').textContent=auto?'整场期望增幅':'所选组合 · 整场增幅';
-    $('mode').textContent=auto?'自动择优':'手动组合';
+    $('mode').textContent=(auto?'自动':'手动')+' · '+pathName(s,r.plan.thorn);
     $('net').textContent=pct(r.gain);
     $('net').className='impact '+tone(r.gain);
     $('chosen').textContent=change.length?change.join('  ·  '):'维持当前配装';
     const tags=[];
-    for(const [id,label] of [['rate','暴击率'],['cd','暴伤'],['evo','进化伤害'],['add','额外伤害'],['speed','攻速']]){
+    const limited=s.now.thorn||r.plan.thorn;
+    for(const [id,label] of [['rate',limited?'限幅前暴击率':'暴击率'],['cd','暴伤'],['evo',limited?'固定进化':'进化伤害'],['add','额外伤害'],['speed','攻速']]){
       if(d[id])tags.push(label+' '+signed(d[id]));
+    }
+    if(limited){
+      const inc=r.items.filter(i=>i.weight>1e-10).map(i=>i.newEvo-i.oldEvo-d.evo);
+      const lo=Math.min(...inc),hi=Math.max(...inc);
+      if(Math.abs(lo)>1e-8||Math.abs(hi)>1e-8)tags.push('钉锤转化 '+signed(lo)+(hi-lo>1e-8?' 至 '+signed(hi):''));
     }
     $('changes').textContent=tags.length?tags.join('   /   ')+'（百分点）':'与原配装的属性相同';
     $('speedWarning').textContent=d.speed<0?'攻速减少 '+Math.abs(d.speed)+' 个百分点。若因此少打技能，实战收益会降低。':
@@ -760,7 +924,43 @@ const ArkMath = (() => {
     $('useBase').setAttribute('aria-pressed',String(!auto&&same(r.plan,s.now)));
     const g=recommendation.gain-r.gain;
     $('gap').textContent=g>1e-9?'最高比所选多 '+rnd(g*100,3)+' 个百分点':auto?'已选期望伤害最高的组合':'已达到最高期望';
-    say($('verdict').textContent+' '+pct(r.gain)+'，'+$('chosen').textContent);
+    say(pathName(s,r.plan.thorn)+'，'+$('verdict').textContent+' '+pct(r.gain)+'，'+$('chosen').textContent+'。同配装下钉锤相对多重暴击 '+$('thornDiff').textContent);
+  }
+  function showGain(id,x){
+    $(id).textContent=pct(x);$(id).className=tone(x);
+  }
+  function compare(s,ranked){
+    bestPaths=[0,1].map(t=>ranked.find(v=>v.plan.thorn===t));
+    const [multi,thorn]=[0,1].map(t=>engine.test(s,{...plan,thorn:t}));
+    const {fixed,scale}=engine.thornRule(s);
+    const diff=(1+thorn.gain)/(1+multi.gain)-1;
+    const optimum=(1+bestPaths[1].gain)/(1+bestPaths[0].gain)-1;
+    for(const btn of $('thorn').querySelectorAll('button'))btn.disabled=false;
+    const matched=keys.every(k=>s.now[k]===plan[k]);
+    $('matchOriginal').disabled=matched;
+    $('matchOriginal').textContent=matched?'已用原配四项':'按原配四项对比';
+    $('chooseMulti').setAttribute('aria-pressed',String(!plan.thorn));
+    $('chooseThorn').setAttribute('aria-pressed',String(!!plan.thorn));
+    showGain('multiNet',multi.gain);showGain('thornNet',thorn.gain);showGain('thornDiff',diff);
+    showGain('multiOpt',bestPaths[0].gain);showGain('thornOpt',bestPaths[1].gain);
+    $('multiDesc').textContent='普通天赋 +'+pp(s.altEvo)+' 进化';
+    $('thornDesc').textContent='暴击上限 80% · 溢出 ×'+scale;
+    $('bestDiff').replaceChildren('两边各自择优后，钉锤相对多重暴击 ',make('strong',tone(optimum),pct(optimum)),'。');
+    const labels=['限幅前 → 实际','固定 + 转化','进化净变化','钉锤增幅'];
+    const rows=document.createDocumentFragment();
+    thorn.items.forEach((g,i)=>{
+      if(g.weight<1e-10)return;
+      const row=make('tr'),name=make('th','',g.name);name.scope='row';row.append(name);
+      const net=fixed+g.converted-s.altEvo,rel=g.mult/multi.items[i].mult-1;
+      const values=[g.eligible?pipe(g.rawRate,g.newRate):'不可暴击',fixed+' + '+rnd(g.converted),
+        signed(net)+' 点',pct(rel)];
+      values.forEach((v,index)=>{
+        const cell=make('td',index===3?tone(rel):'',v);cell.dataset.key=labels[index];row.append(cell);
+      });
+      rows.append(row);
+    });
+    $('thornRows').replaceChildren(rows);
+    $('thornNote').textContent='钉锤固定增加 '+fixed+' 点进化伤害，超出 80% 的暴击率按 '+scale+' 倍转化。净变化已扣除普通天赋的 '+rnd(s.altEvo)+' 点。钉锤增幅按同配装的多重暴击伤害计算。';
   }
   function insight(s){
     const trials=[
@@ -787,17 +987,17 @@ const ArkMath = (() => {
   }
   function describe(s,r){
     const rows=document.createDocumentFragment();
-    const h=['暴击率','总暴伤','多重暴击率','技能增幅','整场贡献'];
+    const h=['实际暴击率','总暴伤','进化伤害','多重暴击率','技能增幅','整场贡献'];
     for(const item of r.items){
       if(item.weight<1e-10)continue;
       const row=document.createElement('tr');
       const name=make('th','',item.name);name.scope='row';
       name.append(make('span','weight',pp(item.weight*100)));row.append(name);
-      const vals=[item.eligible?pipe(item.rate,item.newRate):'不可暴击',item.eligible?pipe(item.cd,item.newCD):'—',
+      const vals=[item.eligible?pipe(item.rate,item.newRate):'不可暴击',item.eligible?pipe(item.cd,item.newCD):'—',pipe(item.oldEvo,item.newEvo),
         item.eligible?pipe(100*engine.multi(item.rate),100*engine.multi(item.newRate)):'—',
         pct(item.mult-1),pct(item.contribution)];
       vals.forEach((v,i)=>{
-        const cell=make('td',i>2?tone(item.mult-1):'',v);
+        const cell=make('td',i>3?tone(item.mult-1):'',v);
         cell.dataset.key=h[i];row.append(cell);
       });
       rows.append(row);
@@ -814,7 +1014,9 @@ const ArkMath = (() => {
     if(relevant){
       const p=engine.multi(relevant.newRate),detail=engine.top(relevant.newRate);
       const tiers=detail.stacks>=2?'至少 '+detail.stacks+' 重暴击'+(detail.next>1e-9?'，再上一重的概率为 '+pp(detail.next*100):'')+'。':'连续 3 次独立判定，至少出现一次多重暴击的概率为 '+pp(100*(1-(1-p)**3))+'。';
-      $('shortWindow').textContent='所选组合下，'+relevant.name+tiers;
+      $('shortWindow').textContent=r.plan.thorn?
+        '钉锤无法触发多重暴击。'+relevant.name+'连续 3 次独立判定，至少 1 次未暴击的概率为 '+pp(100*(1-(relevant.newRate/100)**3))+'。':
+        '所选组合下，'+relevant.name+tiers;
     }else $('shortWindow').textContent='当前有伤害占比的技能均无法暴击。';
     const eq=engine.daggerValue(s);
     $('daggerEqual').textContent=eq===null?'刻印已固定或输入的原属性不足以替换短刀。':
@@ -826,15 +1028,20 @@ const ArkMath = (() => {
     const manual=auto?null:engine.test(s,plan);
     if(!manual)auto=true;
     selected=manual||recommendation;plan={...selected.plan};
-    $('baseSummary').textContent='原配 · '+keys.map(k=>optionText(s,k,s.now[k],true)).join(' / ');
+    $('baseSummary').textContent='原配 · '+[...keys.map(k=>optionText(s,k,s.now[k],true)),pathName(s,s.now.thorn)].join(' / ');
     $('count').textContent='已比较 '+ranked.length+' 种组合';
-    setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);persist();
+    compare(s,ranked);setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);persist();
   }
   function snapshot(){return JSON.parse(JSON.stringify({state,auto,plan}));}
   function validateSave(obj){
     const valid=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
     const s=obj?.state;
-    if(!s||typeof obj.auto!=='boolean'||!Array.isArray(s.main)||!valid(s.main.length,1,3))return false;
+    if(!s||!s.now||!obj.plan||typeof obj.auto!=='boolean'||!Array.isArray(s.main)||!valid(s.main.length,1,3))return false;
+    if(s.now.thorn==null){
+      s.now.thorn=0;obj.plan.thorn=0;s.thornLevel=2;s.altEstimate=true;
+      s.altEvo=Math.max(0,Math.min(21,Number((s.evo-engine.minEvo(s)).toFixed(8))));
+    }
+    if(![0,1].includes(s.now.thorn)||![0,1].includes(obj.plan.thorn)||![1,2].includes(s.thornLevel))return false;
     if(!s.main.every(g=>valid(g.rate,0,1000)&&valid(g.cd,100,10000)&&valid(g.share,0,100))||s.main.reduce((t,g)=>t+g.share,0)>100.00000001)return false;
     if(!Object.keys(config).every(k=>valid(s[k],config[k][1],config[k][2]))||!flags.every(k=>typeof s[k]==='boolean')||!slots.every(k=>[1,2].includes(s[k])))return false;
     return keys.every(k=>Number.isInteger(s.now[k])&&valid(s.now[k],-1,s[k+'Slots']||1)&&engine.available(s,k).includes(obj.plan[k]));
@@ -852,15 +1059,31 @@ const ArkMath = (() => {
       ...engine.groups(s).filter(g=>g.weight>1e-10).map(g=>g.name+'（'+pp(g.weight*100)+'）'+(g.eligible?' 暴击率 '+pp(g.rate)+'，总暴伤 '+pp(g.cd):' 不可暴击')),
       '进化伤害 '+pp(s.evo)+'，额外伤害 '+pp(s.add)+'，'+(s.critical?'有':'无')+'强击',
       $('baseSummary').textContent,
-      '所选 · '+$('chosen').textContent,
+      '所选 · '+pathName(s,plan.thorn)+' / '+$('chosen').textContent,
       '同释放次数下整场期望 '+pct(selected.gain)+'，攻速变化 '+signed(selected.delta.speed)+' 点',
       '短刀参数为暴击率 +'+s.daggerRate+'、暴伤 −'+s.penalty+'，原增伤刻印 '+pp(s.old),
-      '未计入厚钝荆棘等特殊转换。'
+      '普通天赋 '+pp(s.altEvo)+' 进化伤害，对比 '+pathName(s,1)+'。暴击率为限幅前数值，原进化伤害不含钉锤转化。',
+      '同配装只换第五排 · 多重暴击 '+$('multiNet').textContent+'，钉锤 '+$('thornNet').textContent+'，钉锤相对多重暴击 '+$('thornDiff').textContent,
+      '多重最优 '+$('multiOpt').textContent+'，钉锤最优 '+$('thornOpt').textContent+'。'+$('bestDiff').textContent
     ].join('\n');
   }
   base.addEventListener('submit',e=>{e.preventDefault();if(!read(true))base.querySelector('[aria-invalid="true"]')?.focus()});
   base.addEventListener('input',e=>{if(e.target.type==='number')read()});
-  base.addEventListener('change',e=>{if(e.target.type!=='number')read()});
+  let previousLevel;
+  base.addEventListener('change',e=>{
+    if(e.target.id==='thornLevel'){
+      const alt=controls.get('altEvo'),ratio=Number(e.target.value)/(previousLevel||state.thornLevel);
+      if(alt.validity.valid&&alt.valueAsNumber*ratio<=100){
+        alt.value=String(Number((alt.valueAsNumber*ratio).toFixed(8)));
+        message('普通天赋已按等级调整为 '+pp(alt.valueAsNumber)+'，可手动修改。');
+      }
+      previousLevel=Number(e.target.value);
+    }
+    if(e.target.type!=='number')read();
+  });
+  $('fixEvo').addEventListener('click',()=>{
+    const el=controls.get('evo');el.value=String(Number(minimum.toFixed(8)));el.focus();read(true);
+  });
   base.addEventListener('focusout',e=>{if(e.target.type==='number'&&!e.target.validity.valid)read(true)});
   $('split').addEventListener('click',()=>{
     if(!read(true)||state.main.length===3)return;
@@ -882,10 +1105,15 @@ const ArkMath = (() => {
   });
   $('useBest').addEventListener('click',()=>{auto=true;render()});
   $('useBase').addEventListener('click',()=>{auto=false;plan={...state.now};render()});
+  $('matchOriginal').addEventListener('click',()=>{auto=false;plan={...state.now,thorn:plan.thorn};render()});
+  for(const [i,key] of ['Multi','Thorn'].entries()){
+    $('choose'+key).addEventListener('click',()=>{auto=false;plan={...plan,thorn:i};render()});
+    $('best'+key).addEventListener('click',()=>{auto=false;plan={...bestPaths[i].plan};render()});
+  }
   $('reset').addEventListener('click',()=>{
     if(undo){restore(undo);undo=null;$('reset').querySelector('span').textContent='恢复示例';message('已撤销恢复操作。')}
     else{undo=snapshot();state=defaults();auto=true;plan={...state.now};$('reset').querySelector('span').textContent='撤销恢复';message('已恢复示例参数。')}
-    populate();
+    previousLevel=null;populate();
   });
   base.addEventListener('input',()=>{if(undo){undo=null;$('reset').querySelector('span').textContent='恢复示例'}});
   $('copyResult').addEventListener('click',async()=>{
