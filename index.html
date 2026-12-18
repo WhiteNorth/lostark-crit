@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>多重暴击收益计算器 · 钉锤对比 · 命运方舟</title>
+<title>多重暴击收益计算器 · 钉锤对比与收益曲线 · 命运方舟</title>
 <style>:root{
  color-scheme:dark;
  --background:#0b111b;--panel:#121d2b;--line:#293949;--muted:#a5b6c8;--text:#f0f4f8;
@@ -314,6 +314,121 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
  .wrap{width:100%}
  .card,.hero{break-inside:avoid}
 }
+
+.curveJump,.curveTop,.curveKey,.curveTools,.curveAdjust,.curveSetting{display:flex;align-items:center;gap:.7rem}
+.curveJump,.curveTop,.curveAdjust{justify-content:space-between}
+.curveJump{flex-wrap:wrap;gap:.2rem .55rem;padding-bottom:.2rem}
+.curveJump #bestDiff{margin:0;text-align:left}
+#openCurve{display:inline-flex;align-items:center;gap:.35rem;min-height:2.25rem;font-size:.82rem;text-decoration:none;white-space:nowrap}
+#openCurve:hover{text-decoration:underline}
+.curveCard{margin-top:1.15rem;scroll-margin-top:.7rem;padding-top:1.16rem}
+.curveCard:focus:not(:focus-visible){outline:none}
+.curveCard .sheading{flex-wrap:wrap}
+.curveCard .toggles{flex-shrink:0}
+#curveContext{margin-top:.45rem;font-size:.84rem;color:#b8c8d7}
+.curveGrid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(22.7rem,1fr);gap:1.7rem;margin-top:1.08rem;align-items:start}
+.curveChart,.curveResults{min-width:0}
+.curveChart{padding:.6rem .91rem .29rem;border:1px solid #2b3e4d;border-radius:.85rem;background:#0e1926;container-type:inline-size}
+.curveTop{margin:0 .23rem;flex-wrap:wrap;gap:.2rem}
+.curveKey{font-size:.805rem;font-weight:530;gap:1rem}
+#curveWindow{width:auto;min-height:2rem;font-size:.79rem;padding:.25rem .4rem;border-color:#395064;color:#d1dfed;background:#121f2d}
+#curvePlot{display:block;width:100%;height:17.65rem;fill:none;stroke:none;touch-action:pan-y pinch-zoom;user-select:none;cursor:crosshair;overflow:visible}
+#curvePlot text{font-size:11.5px;fill:#b8c8d8;stroke:none}
+#curvePlot .zeroLabel{fill:#e5eaf4;font-weight:600}
+#curvePlot .plotValue{font-weight:680;fill:#102128}
+#curvePlot .emptyPlot{fill:var(--muted);font-size:13px}
+#curvePlot .plotSeries{transition:opacity .1s ease}
+.curveTools{gap:.72rem;font-size:.83rem}
+.curveTools label{white-space:nowrap;color:#bfcede}
+#cursorRate{color:var(--text);min-width:3.3rem;display:inline-block;font-weight:630;font-size:.95rem;margin-left:.16rem}
+#curveSlider{margin:0;flex:1;min-height:2.6rem;accent-color:var(--green);cursor:pointer}
+#curveHome{font-size:.77rem;white-space:nowrap;flex:none}
+.curveResults{container-type:inline-size}
+#curveTable{margin:0;width:100%;font-size:.88rem}
+#curveTable th,#curveTable td{padding:.345rem .12rem;white-space:normal;line-height:1.35}
+#curveTable td{text-align:right}
+#curveTable th:first-child{text-align:left;width:33%;padding-left:0}
+#curveTable thead th{padding-block:.41rem .66rem}
+#curveTable th:nth-child(2),#curveTable td:nth-child(2){text-align:center}
+#curveTable td:nth-child(2){color:#d8e5f1;font-weight:510}
+#curveTable td:last-child{font-size:.93rem;font-weight:600;overflow-wrap:anywhere}
+#curveTable th:last-child{color:#d5e4f2;width:25%}
+#curveTable tbody tr:first-child{background:#1a2938}
+#curveTable tbody tr:hover,#curveTable tbody tr:focus-within{background:#223141}
+#curveTable .curveOff .curveSetting,#curveTable .curveOff td{opacity:.62}
+#curveTable .interval{display:block}
+#curveTable .interval+.interval{margin-top:.18rem}
+#curveTable .curveSetting{gap:.46rem}
+.curveSwatch{position:relative;display:flex;align-items:center;min-height:2.35rem;min-width:2.4rem;gap:.36rem;padding:0}
+.curveSwatch input{margin:0;width:1rem;height:1rem;flex:none;accent-color:var(--series);cursor:pointer}
+.curveSwatch::after{content:"";display:block;flex:none;width:1.08rem;border-top:3px solid var(--series);border-radius:.12rem}
+#curveTable tr:first-child .curveSwatch::after{border-top:2px dashed var(--series)}
+.curveSwatch:has(input:not(:checked))::after{border-color:var(--muted)}
+.curveCD{display:flex;align-items:center;min-width:0;color:#b1c5d5;font-weight:530;font-size:.8rem}
+.curveCD input[type=number]{background:#0b1622;text-align:center;padding:.15rem .05rem;min-height:2.05rem;font-size:.94rem;border-radius:.4rem;width:3.55rem;border-color:#415568;color:var(--text);margin-right:.17rem}
+.curveCD input[type=number]:focus{border-color:var(--green)}
+.curveCD input[type=number].longNumber{width:4.25rem}
+.curveCD input[type=number][aria-invalid=true]{border-color:var(--loss)}
+.curveAdjust{color:var(--muted);font-size:.77rem;gap:.4rem;flex-wrap:wrap;margin-top:.22rem}
+.curveCaption{margin-top:1rem;border-top:1px solid var(--line);padding-top:.82rem;color:#c4d4e1;font-size:.84rem;line-height:1.62}
+.curveExplain{margin-top:.28rem}
+@container (max-width:23rem){
+ #curveTable .curveSetting{gap:.26rem}
+ #curveTable .curveSwatch{min-width:auto;gap:.25rem}
+ #curveTable .curveSwatch::after{width:.7rem}
+ #curveTable td,#curveTable td:last-child{font-size:.805rem}
+ #curveTable thead th{font-size:.75rem}
+ .curveCD input[type=number]{width:2.9rem;font-size:.88rem}
+}
+@container (max-width:21rem){
+ .curveTop{margin:0}
+ .curveKey{gap:.36rem;font-size:.725rem}
+ #curveWindow{font-size:.74rem;min-height:2.2rem;padding:.18rem}
+ #curvePlot text{font-size:10.5px}
+ .curveTools{gap:.42rem;font-size:.78rem}
+ #cursorRate{min-width:auto;margin-left:0;font-size:.84rem}
+ #curveHome{font-size:.73rem}
+}
+@media (max-width:63rem){
+ .curveGrid{grid-template-columns:100%;gap:.9rem}
+ #curveTable th:first-child{width:31%}
+ #curveTable th:last-child{width:25%}
+ .curveCaption{margin-top:.45rem}
+}
+@media (max-width:53rem) and (min-height:40rem){
+ /* 曲线已经在吸顶结果区之外，直接跳转时无需预留其高度。 */
+ #curve{scroll-margin-top:-12.3rem}
+}
+@media (max-width:36rem){
+ .curveCard{padding-top:.95rem}
+ .curveGrid{margin-top:.75rem;gap:.63rem}
+ .curveChart{padding:.5rem .48rem .1rem}
+ .curveCard h2{font-size:1rem}
+ .curveCard .action{font-size:.76rem;padding-inline:.45rem}
+ .curveCard .toggles{gap:.3rem}
+ #curveContext{font-size:.78rem}
+ #curvePlot{height:14.1rem}
+ #curveHome{min-height:2.5rem}
+ .curveKey{gap:.5rem}
+ .curveCaption{font-size:.8rem}
+}
+@media (max-width:22rem){
+ .curveKey{font-size:.73rem;gap:.43rem}
+ .curveTop{flex-wrap:nowrap}
+ #curveWindow{font-size:.71rem;padding-inline:.08rem}
+ #curveTable thead th{font-size:.72rem}
+ #curveTable td,#curveTable td:last-child{font-size:.755rem}
+ #curveTable .curveSwatch::after{display:none}
+ .curveSetting input[type=checkbox]{border:1px solid var(--series)}
+}
+@media (pointer:coarse){
+ .curveSwatch,.curveCD input[type=number],#curveWindow,#curveSlider,#openCurve{min-height:2.65rem}
+ .curveCD input[type=number]{font-size:1rem}
+ .curveSetting input[type=checkbox]{width:1.16rem;height:1.16rem}
+}
+@media (prefers-reduced-motion:reduce){
+ #curvePlot .plotSeries{transition:none}
+}
 </style>
 </head>
 <body>
@@ -327,6 +442,7 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
   <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M5 15v-4m6 4V6m6 9V3"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
   <symbol id="compare" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24"><path d="M3 3v17h18M5.5 15.5c4.5 0 5-10 9.5-6s5 1.5 6-4.5"/></symbol>
 </defs>
 </svg>
 <header class="mast wrap">
@@ -474,7 +590,10 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
             <button class="pathBest" id="bestThorn" type="button">选钉锤最优 <strong id="thornOpt">—</strong><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
         </div>
-        <p id="bestDiff" class="hint"></p>
+        <div class="curveJump">
+          <p id="bestDiff" class="hint"></p>
+          <a href="#curve" id="openCurve"><svg aria-hidden="true"><use href="#trend"/></svg>看收益曲线</a>
+        </div>
         <details id="thornDetails">
           <summary>各技能的钉锤转化与收益</summary>
           <div class="thornTable">
@@ -503,6 +622,55 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
       </section>
     </div>
   </div>
+  <section class="card curveCard" id="curve" aria-labelledby="curveTitle" tabindex="-1">
+    <div class="sheading">
+      <h2 id="curveTitle"><svg aria-hidden="true"><use href="#trend"/></svg>钉锤收益曲线</h2>
+      <div class="toggles" role="group" aria-label="固定哪套配装来比较第五排">
+        <button type="button" id="curveBase" class="action" aria-pressed="false">原配四项</button>
+        <button type="button" id="curvePlan" class="action" aria-pressed="true">所选四项</button>
+      </div>
+    </div>
+    <p id="curveContext" class="hint"></p>
+    <div id="curveBody">
+      <div class="curveGrid">
+        <div class="curveChart">
+          <div class="curveTop">
+            <div class="curveKey"><span class="pos">↑ 钉锤占优</span><span class="neg">↓ 多重暴击占优</span></div>
+            <label for="curveWindow" class="sr">图中暴击率范围</label>
+            <select id="curveWindow">
+              <option value="near">60% – 160%</option>
+              <option value="wide">0% – 300%</option>
+              <option value="full">0% – 1200%</option>
+            </select>
+          </div>
+          <svg id="curvePlot" role="img" aria-labelledby="curvePlotTitle curvePlotDesc">
+            <title id="curvePlotTitle">不同总暴伤下，钉锤相对多重暴击的伤害增幅</title>
+            <desc id="curvePlotDesc">横轴为限制前的暴击率，纵轴为钉锤相对增幅。圆圈标记持平点。各条曲线对应的占优区间见表格。</desc>
+            <g id="plotGrid"></g><g id="plotLines"></g><g id="plotCursor"></g>
+          </svg>
+          <div class="curveTools">
+            <label for="curveSlider">暴击率 <output for="curveSlider" id="cursorRate"></output></label>
+            <input type="range" id="curveSlider" min="60" max="160" step="0.1" value="120" aria-describedby="curveUse">
+            <button type="button" id="curveHome" class="textButton">回到面板</button>
+          </div>
+        </div>
+        <div class="curveResults">
+          <table id="curveTable">
+            <caption class="sr">各总暴伤下，钉锤胜过多重暴击的暴击率区间与查看位置的相对增幅</caption>
+            <thead><tr><th scope="col">总暴伤</th><th scope="col">钉锤占优暴击率</th><th scope="col" id="curveColumn">当前增幅</th></tr></thead>
+            <tbody id="curveRows"></tbody>
+          </table>
+          <div class="curveAdjust">
+            <span>可改总暴伤，勾选显示曲线</span>
+            <button type="button" class="textButton" id="curveDefaults">还原曲线</button>
+          </div>
+          <p class="error" id="curveError" role="status" hidden></p>
+        </div>
+      </div>
+      <p id="curveUse" class="curveCaption"></p>
+      <p class="hint curveExplain">移动指针或拖动滑杆查看增幅。圆圈表示持平，表中区间包含图外的暴击率，边界为近似值。单技能曲线直接使用表内总暴伤。</p>
+    </div>
+  </section>
   <section class="card breakdown">
     <div class="sheading"><h2>技能收益明细</h2><span class="small">原配装 → 所选组合</span></div>
     <div class="tableWrap">
@@ -530,6 +698,8 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
         <h3>如何对比钉锤</h3>
         <p>第五排普通天赋填同等点数实际提供的进化伤害，示例为 2 级共 21 点。切换钉锤等级时，普通天赋的数值会等比例调整，可再修改。进化型伤害总值要包含原配第五排的固定加成，原配钉锤时不含超出 80% 的转化量。</p>
         <p>同配装对比只换第五排。点击“选多重最优”或“选钉锤最优”可分别套用该分支的最高期望搭配。两边择优后的差距按两套最优伤害之比计算。</p>
+        <p>收益曲线固定原配或所选的二至四排天赋和刻印，只改变第五排和待考察的暴击率。纵轴为钉锤伤害 ÷ 多重暴击伤害 − 1。切换配装、普通天赋进化伤害和强击，分界点都可能变化。</p>
+        <p>整场曲线保留各技能原始伤害占比和总暴伤差异，按限制前暴击率同步增减，最低为 0%。计算器在各组暴击率达到 0%、80%、100% 的位置分段求解两边伤害相等的点。占优区间不包含持平点。</p>
         <h3>适用范围</h3>
         <p>普通天赋按各技能相同的实战进化增伤计算。若受层数、攻移速或耗蓝影响，请手动估算平均值。无法暴击的技能仅计第五排固定增伤，不计溢出转化。未模拟乐园、特殊必暴、其他暴击转化机制及攻速、冷却、命中或释放次数变化。原增伤刻印按全程独立乘算。</p>
       </div>
@@ -645,8 +815,312 @@ const ArkMath = (() => {
     const stacks=Math.floor(c/100);
     return {stacks,next:(c-100*stacks)/100};
   }
-  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top,thornRule,minEvo};
+  // 固定前四项，只改限幅前暴击率。两边共用的独立与额外增伤在相除时抵消。
+  function sweep(s,plan){
+    const base=test(s,{...plan,thorn:0});
+    if(!base)return null;
+    const rule=thornRule(s),regular=s.evo+base.delta.evo,fixed=regular-s.altEvo+rule.fixed;
+    const active=base.items.filter(g=>g.weight>1e-10),anchor=active.find(g=>g.eligible);
+    function profile(rows){
+      const knots=new Set([0]);
+      for(const g of rows)if(g.eligible){
+        for(const edge of [0,80,100])if(edge>g.offset)knots.add(edge-g.offset);
+      }
+      const cuts=[...knots].sort((a,b)=>a-b);
+      function at(x){
+        let multi=0,thorn=0;
+        for(const g of rows){
+          const rate=g.eligible?Math.max(0,x+g.offset):0;
+          const t=resolve(rate,g.eligible,true,rule);
+          multi+=g.weight*(100+regular)*hit(rate,g.cd,s.critical);
+          thorn+=g.weight*(100+fixed+t.converted)*hit(t.effective,g.cd,s.critical);
+        }
+        const diff=Math.abs(thorn-multi)<=1e-12*(thorn+multi)?0:thorn-multi;
+        return {gain:diff/multi,diff};
+      }
+      // 在各组的 0、80、100 分界之间，双方伤害差为一次函数。直接解零点，含无穷远一段。
+      const wins=[],ties=[],roots=[];
+      function append(list,a,b,join){
+        const prev=list[list.length-1];
+        if(join&&prev&&prev[1]===a)prev[1]=b;
+        else list.push([a,b]);
+      }
+      for(let i=0;i<cuts.length;i++){
+        const a=cuts[i],b=cuts[i+1]??Infinity,d0=at(a).diff;
+        let d1,slope;
+        if(b===Infinity){
+          let m=0,t=0;
+          for(const g of rows)if(g.eligible){
+            m+=g.weight*(100+regular)*(g.cd-100)/10000*(s.critical?1.12:1);
+            t+=g.weight*rule.scale*hit(80,g.cd,s.critical);
+          }
+          slope=Math.abs(t-m)<=1e-12*(t+m)?0:t-m;
+          d1=slope||d0;
+        }else{
+          d1=at(b).diff;slope=(d1-d0)/(b-a);
+        }
+        if(d0===0)roots.push(a);
+        if(d0===0&&d1===0)append(ties,a,b,true);
+        else if(d0*d1<0){
+          const root=a-d0/slope;
+          roots.push(root);
+          if(d0>0)append(wins,a,root,true);
+          else append(wins,root,b,false);
+        }else if(d0>0||d1>0)append(wins,a,b,d0>0);
+      }
+      return {at,cuts,wins,ties,roots:roots.filter(x=>!ties.some(([a,b])=>x>=a&&x<b))};
+    }
+    const whole=anchor?profile(active.map(g=>({
+      weight:g.weight/((100+g.oldEvo)*g.from),eligible:g.eligible,
+      cd:g.newCD,offset:g.rawRate-anchor.rawRate
+    }))):null;
+    const single=cd=>profile([{weight:1,eligible:true,cd,offset:0}]);
+    return {regular,fixed,whole,single,anchor};
+  }
+  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top,thornRule,minEvo,sweep};
 })();
+</script>
+<script>function createCurvePanel(options){
+  'use strict';
+  const {$,make,pp,pct,tone,rnd,changed}=options;
+  const defaults=[200,250,300,400,550];
+  const colors=['#edf5fc','#63e6c1','#ffcf81','#80b6ff','#c69eff','#ff928d'];
+  const ranges={near:[60,160],wide:[0,300],full:[0,1200]};
+  const svg=$('curvePlot'),slider=$('curveSlider'),zoom=$('curveWindow');
+  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const ns='http://www.w3.org/2000/svg';
+  const draw=(parent,tag,attrs,text)=>{
+    const el=document.createElementNS(ns,tag);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    if(text!=null)el.textContent=text;
+    parent.append(el);return el;
+  };
+  const rows=colors.map((color,i)=>{
+    const tr=make('tr'),th=make('th'),line=make('div','curveSetting');
+    tr.style.setProperty('--series',color);th.scope='row';
+    const toggle=make('input'),box=make('label','curveSwatch');
+    toggle.type='checkbox';toggle.checked=true;toggle.id='showCurve'+i;
+    box.htmlFor=toggle.id;box.append(toggle,make('span','sr','显示'+(i?'第 '+i+' 条总暴伤':'整场')+'曲线'));
+    line.append(box);
+    let cd;
+    if(i){
+      cd=make('input');cd.type='number';cd.inputMode='decimal';cd.step='any';cd.required=true;
+      cd.id='curveCD'+i;cd.value=defaults[i-1];cd.min=100;cd.max=11000;
+      const unit=make('label','curveCD');unit.htmlFor=cd.id;
+      unit.append(make('span','sr','曲线 '+i+' 总暴伤'),cd,make('span','','%'));
+      line.append(unit);
+    }else{
+      const label=make('label','','整场');label.htmlFor=toggle.id;line.append(label);
+    }
+    const wins=make('td'),gain=make('td');
+    wins.id='curveWins'+i;gain.id='curveGain'+i;
+    th.append(line);tr.append(th,wins,gain);$('curveRows').append(tr);
+    tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')highlight(i)});
+    tr.addEventListener('pointerleave',()=>highlight(null));
+    tr.addEventListener('focusin',()=>highlight(i));
+    tr.addEventListener('focusout',()=>highlight(null));
+    return {tr,toggle,cd,wins,gain,color,i};
+  });
+  let state,plan,model,basis='plan',x=120,scale=null,lastWidth=0;
+  function snapshot(){
+    return {basis,values:rows.slice(1).map((r,i)=>r.cd.validity.valid?r.cd.valueAsNumber:defaults[i]),
+      visible:rows.map(r=>r.toggle.checked)};
+  }
+  function restore(data){
+    basis=data?.basis==='base'?'base':'plan';
+    rows.forEach((r,i)=>{
+      r.toggle.checked=data?.visible?.[i]!==false;
+      if(i){
+        const v=data?.values?.[i-1];
+        r.cd.value=Number.isFinite(v)&&v>=100&&v<=11000?v:defaults[i-1];
+      }
+    });
+    zoom.value='near';
+  }
+  function interval([a,b],profile){
+    const fromZero=a===0&&profile.at(0).diff>0;
+    if(b===Infinity)return fromZero?'全程占优':'> '+pp(a);
+    if(fromZero)return '< '+pp(b);
+    return pp(a)+' – '+pp(b);
+  }
+  function labels(profile){
+    if(!profile)return ['无法暴击'];
+    if(profile.wins.length)return profile.wins.map(pair=>interval(pair,profile));
+    return [profile.ties.length&&profile.ties[0][0]===0&&profile.ties[0][1]===Infinity?'全程持平':'无占优区间'];
+  }
+  function highlight(i){
+    const any=i!=null&&rows[i].visible;
+    for(const r of rows)if(r.line)r.line.style.opacity=any&&r.i!==i?'.18':'1';
+  }
+  function updateRows(){
+    if(!model)return;
+    let invalid=false;
+    for(const r of rows){
+      const bad=r.cd&&!r.cd.validity.valid;
+      if(r.cd){
+        r.cd.setAttribute('aria-invalid',String(!!bad));
+        r.cd.classList.toggle('longNumber',r.cd.value.length>4);
+        if(bad)r.cd.setAttribute('aria-describedby','curveError');
+        else r.cd.removeAttribute('aria-describedby');
+      }
+      if(bad)invalid=true;
+      r.profile=bad?null:r.cd?model.single(r.cd.valueAsNumber):model.whole;
+      r.toggle.disabled=!r.cd&&!model.whole;
+      r.visible=!!r.profile&&r.toggle.checked;
+      r.tr.classList.toggle('curveOff',!r.toggle.checked);
+      const parts=bad?['请核对暴伤']:labels(r.profile);
+      r.wins.replaceChildren(...parts.map((v,i)=>make('span','interval',(i?'或 ':'')+v)));
+      r.wins.title=r.profile?.ties.length?'持平区间 '+r.profile.ties.map(([a,b])=>pp(a)+' 至 '+(b===Infinity?'无穷大':pp(b))).join('、'):'';
+    }
+    $('curveError').hidden=!invalid;
+    $('curveError').textContent=invalid?'总暴伤请填 100 至 11000 的数字。':'';
+    plot();
+  }
+  function resetRate(){
+    x=model.anchor?.rawRate??120;
+    if(x<ranges[zoom.value][0]||x>ranges[zoom.value][1])zoom.value=x<=300?'wide':'full';
+  }
+  function refresh(s,p){
+    state=s;plan=p;model=s?ArkMath.sweep(s,basis==='base'?s.now:p):null;
+    $('curveBase').setAttribute('aria-pressed',String(basis==='base'));
+    $('curvePlan').setAttribute('aria-pressed',String(basis==='plan'));
+    $('curveBody').hidden=!model;
+    $('curveBase').disabled=$('curvePlan').disabled=!model;
+    if(!model){
+      $('curveContext').textContent='请先填写完整的实战属性。';
+      return;
+    }
+    $('curveContext').textContent=s.thornLevel+' 级钉锤  ·  多重暴击方案的进化伤害 '+pp(model.regular)+
+      '（含第五排 '+pp(s.altEvo)+'）  ·  强击'+(s.critical?'开启':'关闭')+'  ·  纵轴为钉锤相对多重暴击的增幅';
+    const a=model.anchor;
+    $('curveUse').textContent=a?'整场虚线的横轴是'+a.name+'的暴击率（钉锤限制前）。其他技能保持原有的暴击率差，整场按各技能的实际暴伤和原伤害占比计算。':
+      '当前有伤害占比的技能均无法暴击。图中仅展示假设可暴击时的单技能收益。';
+    $('curveHome').textContent=a?'回到 '+pp(a.rawRate):'回到 120%';
+    resetRate();updateRows();
+  }
+  function niceStep(target){
+    const factor=Math.pow(10,Math.floor(Math.log10(target)));
+    return factor*([1,2,2.5,5,10].find(n=>n>=target/factor)||10);
+  }
+  function values(x0,x1,step){
+    const out=[];
+    for(let i=0;x0+i*step<=x1+1e-8;i++)out.push(x0+step*i);
+    return out;
+  }
+  function plot(){
+    if(!model)return;
+    const width=svg.clientWidth,height=svg.clientHeight;
+    if(!width||!height)return;
+    lastWidth=width;
+    const small=width<425;
+    const grid=$('plotGrid'),lines=$('plotLines');
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+    grid.replaceChildren();lines.replaceChildren();
+    const [lo,hi]=ranges[zoom.value];
+    const visible=rows.filter(r=>r.visible);
+    let bottom=0,top=0;
+    for(const r of visible){
+      // 每段都是两个一次函数的比，极值只可能在两端。
+      for(const c of [lo,hi,...r.profile.cuts.filter(n=>n>lo&&n<hi)]){
+        const v=100*r.profile.at(c).gain;bottom=Math.min(bottom,v);top=Math.max(top,v);
+      }
+    }
+    const step=niceStep(Math.max(.05,(top-bottom)/(small?4:5)));
+    const minY=Math.min(-step,Math.floor(bottom/step)*step),maxY=Math.max(step,Math.ceil(top/step)*step);
+    const largest=Math.max(Math.abs(minY),maxY);
+    const left=largest>=1000?57:largest>=100||step%1!==0?48:40,right=width-(small?18:22);
+    const y0=30,y1=height-27;
+    const X=c=>left+(right-left)*(c-lo)/(hi-lo);
+    const Y=v=>y1-(y1-y0)*(v-minY)/(maxY-minY);
+    scale={X,Y,left,right,y0,y1,lo,hi};
+    for(const [y,h,fill] of [[y0,Y(0)-y0,'#14342f'],[Y(0),y1-Y(0),'#38232c']]){
+      draw(grid,'rect',{x:left,y,width:right-left,height:h,fill,opacity:.42});
+    }
+    const xStep=zoom.value==='near'?(small?20:10):zoom.value==='wide'?(small?100:50):(small?300:200);
+    for(const c of values(lo,hi,xStep)){
+      const px=X(c),mark=c===80||c===100;
+      draw(grid,'line',{x1:px,x2:px,y1:y0,y2:y1,stroke:mark?'#627483':'#2b3b48','stroke-dasharray':mark?'3 4':'none'});
+      draw(grid,'text',{x:px,y:y1+19,'text-anchor':'middle'},c+'%');
+    }
+    for(const n of values(minY,maxY,step)){
+      const v=Math.abs(n)<1e-9?0:n,py=Y(v);
+      draw(grid,'line',{x1:left,x2:right,y1:py,y2:py,stroke:v?'#304350':'#a4b6c3','stroke-width':v?1:1.25});
+      draw(grid,'text',{x:left-6,y:py+4,'text-anchor':'end',class:v?'':'zeroLabel'},(v>0?'+':'')+rnd(v,3)+'%');
+    }
+    for(const r of rows)r.line=null;
+    // 先画单技能，再画整场虚线。额外采样分段边界和持平点。
+    for(const r of [...visible].reverse()){
+      const group=draw(lines,'g',{class:'plotSeries'}),pr=r.profile;
+      r.line=group;
+      const xs=new Set([...values(lo,hi,(hi-lo)/Math.ceil(width/2)),...pr.cuts,...pr.roots,hi]);
+      const d=[...xs].filter(c=>c>=lo&&c<=hi).sort((a,b)=>a-b).map((c,i)=>
+        (i?'L':'M')+X(c).toFixed(2)+' '+Y(pr.at(c).gain*100).toFixed(2)).join('');
+      draw(group,'path',{d,stroke:r.color,fill:'none','stroke-width':r.i?2.2:2.7,'stroke-dasharray':r.i?'none':'6 5'});
+      for(const c of pr.roots)if(c>=lo&&c<=hi){
+        draw(group,'circle',{cx:X(c),cy:Y(0),r:3.5,fill:'#0c1925',stroke:r.color,'stroke-width':2});
+      }
+    }
+    if(!visible.length)draw(lines,'text',{x:(left+right)/2,y:y0+22,'text-anchor':'middle',class:'emptyPlot'},'勾选要查看的曲线');
+    slider.min=lo;slider.max=hi;
+    updateCursor(x);
+  }
+  function updateCursor(v){
+    if(!model||!scale)return;
+    const {X,Y,lo,hi,y0,y1}=scale;
+    x=clamp(v,lo,hi);
+    const px=X(x),badge=pp(x);
+    $('cursorRate').textContent=badge;
+    $('curveColumn').textContent=badge+' 时';
+    slider.value=x;
+    const cursor=$('plotCursor');
+    cursor.replaceChildren();
+    draw(cursor,'line',{x1:px,x2:px,y1:y0-5,y2:y1,stroke:'#acc6d2','stroke-dasharray':'3 3'});
+    const width=Math.max(46,9+badge.length*7.3),center=clamp(px,width/2,svg.clientWidth-width/2);
+    draw(cursor,'rect',{x:center-width/2,y:2,width,height:20,rx:5,fill:'#c6e4ef'});
+    draw(cursor,'text',{x:center,y:16,'text-anchor':'middle',class:'plotValue'},badge);
+    const spoken=[badge];
+    for(const r of rows){
+      if(!r.profile){r.gain.textContent='—';r.gain.className='';continue}
+      const gain=r.profile.at(x).gain;
+      r.gain.textContent=pct(gain);r.gain.className=tone(gain);
+      if(r.visible){
+        draw(cursor,'circle',{cx:px,cy:Y(gain*100),r:r.i?3.6:4.6,stroke:'#0e1926',fill:r.color,'stroke-width':1.4});
+        spoken.push((r.cd?'总暴伤 '+pp(r.cd.valueAsNumber):'整场')+' 增幅 '+pct(gain));
+      }
+    }
+    slider.setAttribute('aria-valuetext',spoken.join('，'));
+  }
+  function point(e){
+    if(!scale||!model)return;
+    const bounds=svg.getBoundingClientRect(),{left,right,lo,hi}=scale;
+    const cx=(e.clientX-bounds.left)*svg.clientWidth/bounds.width;
+    updateCursor(Math.round(10*(lo+(hi-lo)*(cx-left)/(right-left)))/10);
+  }
+  svg.addEventListener('pointerdown',e=>{if(e.isPrimary){svg.setPointerCapture(e.pointerId);point(e)}});
+  svg.addEventListener('pointermove',e=>{
+    if(e.isPrimary&&(e.pointerType==='mouse'||svg.hasPointerCapture(e.pointerId)))point(e);
+  });
+  slider.addEventListener('input',()=>updateCursor(slider.valueAsNumber));
+  zoom.addEventListener('change',plot);
+  $('curveHome').addEventListener('click',()=>{if(model){resetRate();plot()}});
+  $('curveRows').addEventListener('input',e=>{
+    updateRows();if(e.target.validity.valid)changed();
+  });
+  $('curveBase').addEventListener('click',()=>{basis='base';refresh(state,plan);changed()});
+  $('curvePlan').addEventListener('click',()=>{basis='plan';refresh(state,plan);changed()});
+  $('curveDefaults').addEventListener('click',()=>{restore({basis});refresh(state,plan);changed()});
+  if('ResizeObserver' in window){
+    new ResizeObserver(()=>{if(svg.clientWidth!==lastWidth)plot()}).observe(svg);
+  }else window.addEventListener('resize',plot);
+  function summary(){
+    if(!model)return '';
+    const items=rows.filter(r=>r.visible).map(r=>
+      (r.cd?pp(r.cd.valueAsNumber)+' 暴伤':'整场（'+model.anchor.name+'）')+' '+labels(r.profile).join(' 或 '));
+    if(!items.length)return '';
+    return '钉锤占优的暴击率（'+(basis==='base'?'原配':'所选')+'四项，多重暴击方案进化伤害 '+pp(model.regular)+'）\n'+items.join(' / ');
+  }
+  return {refresh,snapshot,restore,summary};
+}
 </script>
 <script>(() => {
   'use strict';
@@ -693,6 +1167,9 @@ const ArkMath = (() => {
     clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;
     timer=setTimeout(()=>$('toast').hidden=true,2900);say(t);
   }
+  const curves=createCurvePanel({$,make,pp,pct,tone,rnd,changed:()=>{
+    if(selected)persist();
+  }});
   function optionText(s,k,n,long=false){
     if(n<0)return '固定不动';
     if(k==='master')return n?'满层达人':'粉碎';
@@ -785,6 +1262,7 @@ const ArkMath = (() => {
   }
   function block(msg,show){
     selected=null;recommendation=null;
+    curves.refresh(null,null);
     $('net').textContent='—';$('net').className='impact neutral';
     $('mode').textContent='待输入';$('chosen').textContent=show?msg:'正在编辑实战属性';
     $('verdict').textContent='整场期望伤害';
@@ -1030,9 +1508,10 @@ const ArkMath = (() => {
     selected=manual||recommendation;plan={...selected.plan};
     $('baseSummary').textContent='原配 · '+[...keys.map(k=>optionText(s,k,s.now[k],true)),pathName(s,s.now.thorn)].join(' / ');
     $('count').textContent='已比较 '+ranked.length+' 种组合';
-    compare(s,ranked);setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);persist();
+    compare(s,ranked);setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);
+    curves.refresh(s,plan);persist();
   }
-  function snapshot(){return JSON.parse(JSON.stringify({state,auto,plan}));}
+  function snapshot(){return JSON.parse(JSON.stringify({state,auto,plan,curve:curves.snapshot()}));}
   function validateSave(obj){
     const valid=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
     const s=obj?.state;
@@ -1050,7 +1529,7 @@ const ArkMath = (() => {
     if(storeOK)try{localStorage.setItem(STORE,JSON.stringify(snapshot()));}catch(e){storeOK=false}
     $('storage').textContent=storeOK?'已保存到本机':'仅本次有效';
   }
-  function restore(o){state=o.state;auto=o.auto;plan=o.plan;}
+  function restore(o){state=o.state;auto=o.auto;plan=o.plan;curves.restore(o.curve);}
   function summary(){
     if(!selected)return '';
     const s=state;
@@ -1064,8 +1543,9 @@ const ArkMath = (() => {
       '短刀参数为暴击率 +'+s.daggerRate+'、暴伤 −'+s.penalty+'，原增伤刻印 '+pp(s.old),
       '普通天赋 '+pp(s.altEvo)+' 进化伤害，对比 '+pathName(s,1)+'。暴击率为限幅前数值，原进化伤害不含钉锤转化。',
       '同配装只换第五排 · 多重暴击 '+$('multiNet').textContent+'，钉锤 '+$('thornNet').textContent+'，钉锤相对多重暴击 '+$('thornDiff').textContent,
-      '多重最优 '+$('multiOpt').textContent+'，钉锤最优 '+$('thornOpt').textContent+'。'+$('bestDiff').textContent
-    ].join('\n');
+      '多重最优 '+$('multiOpt').textContent+'，钉锤最优 '+$('thornOpt').textContent+'。'+$('bestDiff').textContent,
+      curves.summary()
+    ].filter(Boolean).join('\n');
   }
   base.addEventListener('submit',e=>{e.preventDefault();if(!read(true))base.querySelector('[aria-invalid="true"]')?.focus()});
   base.addEventListener('input',e=>{if(e.target.type==='number')read()});
@@ -1112,7 +1592,7 @@ const ArkMath = (() => {
   }
   $('reset').addEventListener('click',()=>{
     if(undo){restore(undo);undo=null;$('reset').querySelector('span').textContent='恢复示例';message('已撤销恢复操作。')}
-    else{undo=snapshot();state=defaults();auto=true;plan={...state.now};$('reset').querySelector('span').textContent='撤销恢复';message('已恢复示例参数。')}
+    else{undo=snapshot();state=defaults();auto=true;plan={...state.now};curves.restore();$('reset').querySelector('span').textContent='撤销恢复';message('已恢复示例参数。')}
     previousLevel=null;populate();
   });
   base.addEventListener('input',()=>{if(undo){undo=null;$('reset').querySelector('span').textContent='恢复示例'}});
