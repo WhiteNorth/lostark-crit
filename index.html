@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>多重暴击收益计算器 · 命运方舟</title>
+<style>:root{
+ color-scheme:dark;
+ --background:#0b111b;--panel:#121d2b;--line:#293949;--muted:#a5b6c8;--text:#f0f4f8;
+ --amber:#f3ce93;--green:#69e5c4;--loss:#ff9692;--field:#0c1521;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ font-variant-numeric:tabular-nums;line-height:1.55;color:var(--text);background:var(--background)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -40%,#162d3d77,transparent 64%),linear-gradient(130deg,#101a29,transparent 48%)}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--green);min-width:0}
+button,label[for],summary,select{cursor:pointer}
+:focus-visible,.radio:focus-visible+label{outline:3px solid #ffdb95;outline-offset:4px}
+button{border:0;background:none;display:inline-flex;justify-content:center;align-items:center;gap:.4rem;min-height:2.45rem;line-height:1.4}
+button:disabled{cursor:default;opacity:.6}
+a{color:#80dfca;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--amber)}
+h1,h2,h3,p,fieldset,legend,form{margin:0;padding:0;border:0;min-width:0}
+h1{font-size:clamp(1.45rem,1.15rem + 1vw,2rem);letter-spacing:.015em;line-height:1.3;font-weight:650}
+h2{font-size:1.065rem;letter-spacing:.015em;display:flex;align-items:center;gap:.48rem;font-weight:630}
+h3{font-size:.975rem;color:var(--text);font-weight:600}
+svg:not(.astro,.mark){width:1.12rem;height:1.12rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2 svg{color:var(--amber)}
+[hidden]{display:none!important}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;margin:-1px;border:0}
+.wrap{width:min(74rem,calc(100% - 4rem));margin-inline:auto}
+.mast,.title,.tools,.sheading,.miniActions,.heroTop,.choiceFoot,.switchLine,footer{display:flex;align-items:center}
+.mast,.sheading,.switchLine,.choiceFoot,footer{justify-content:space-between;gap:.75rem}
+.mast{padding-block:1.75rem 1.45rem;flex-wrap:wrap}
+.title{gap:.85rem}
+.mark{width:3.38rem;filter:drop-shadow(0 1px 14px #e3b7711e)}
+.cap{font-size:.76rem;font-weight:550;letter-spacing:.16em;color:var(--amber);display:block;margin-bottom:.22rem}
+.slash{color:#7d889c;margin:0 .24rem}
+.tools{gap:.65rem;flex-wrap:wrap}
+.plain,.action{font-size:.84rem;font-weight:500;border:1px solid #465a6e;border-radius:.6rem;padding:.5rem .83rem;background:#14202d}
+.plain:hover,.action:hover{background:#243346;border-color:#8295aa}
+#storage{font-size:.78rem;color:var(--muted);margin-right:.45rem}
+#storage::before{display:inline-block;background:#77c5a8;width:.38rem;height:.38rem;content:"";border-radius:50%;vertical-align:.13rem;margin-right:.42rem}
+.layout{display:grid;grid-template-columns:minmax(21rem, .93fr) minmax(0,1.67fr);align-items:start;gap:1.16rem}
+.card,.hero{border-radius:1.05rem;border:1px solid var(--line);background:var(--panel);padding:1.35rem 1.48rem;box-shadow:0 8px 22px #0001;min-width:0}
+.hint,.small,footer{color:var(--muted);font-size:.8rem;line-height:1.65}
+.hint{margin-top:.53rem}
+.small{font-size:.76rem}
+.controls{padding-inline:1.38rem}
+.groupBox{margin-top:1.02rem}
+.gRow{display:grid;grid-template-columns:minmax(2.6rem,.67fr) repeat(3,minmax(0,1fr));gap:.48rem;align-items:center;margin:.52rem 0}
+.gRow>div{min-width:0}
+.gRow.cols{margin:0;font-size:.77rem;color:var(--muted);text-align:center}
+.cols span:first-child{text-align:left}
+.groupName{font-weight:550;font-size:.875rem;display:flex;align-items:center;gap:.5rem}
+.groupName:before{display:block;content:"";width:.46rem;height:.46rem;background:var(--amber);transform:rotate(45deg);flex:none}
+#other .groupName:before{background:#80a4d6}
+#other .remaining{font-size:.95rem;text-align:center;font-weight:550;color:#d2dfec}
+.number{display:flex;position:relative;align-items:center;min-width:0}
+input[type=number],select,textarea{width:100%;border:1px solid #53687d;background:var(--field);border-radius:.55rem;outline-offset:2px;min-height:2.68rem;font-size:1rem;font-variant-numeric:tabular-nums}
+input[type=number]{appearance:textfield;padding:.43rem 1.78rem .43rem .65rem;font-weight:540}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.gRow input{padding-inline:.3rem 1.25rem;text-align:center}
+.unit{position:absolute;right:.72rem;color:var(--muted);font-size:.8rem;pointer-events:none}
+.gRow .unit{right:.47rem;font-size:.75rem}
+input[type=number]:focus,select:focus{border-color:var(--green)}
+input:disabled{opacity:.44}
+input[aria-invalid=true],input:user-invalid{border-color:var(--loss)}
+#issues,.error{color:var(--loss);font-size:.77rem}
+#issues{margin-top:.5rem}
+.miniActions{gap:.65rem;margin:.18rem 0 .43rem;flex-wrap:wrap}
+.textButton{padding:0;font-size:.8rem;gap:.16rem;color:#8dddcf;min-height:2.1rem}
+.textButton:hover{text-decoration:underline}
+.miniActions .small{margin-left:auto}
+.layer{border-block:1px solid var(--line);padding:.67rem 0 .89rem}
+.switchLine{font-size:.91rem;min-height:2rem}
+.switchLine em{color:var(--amber);font-style:normal;font-weight:600;margin-left:.18rem}
+.switchLine input{appearance:none;border-radius:2rem;width:2.4rem;height:1.38rem;background:#53657a;position:relative;margin:0;cursor:pointer;flex-shrink:0}
+.switchLine input:before{content:"";position:absolute;width:1rem;height:1rem;top:.19rem;left:.2rem;background:#f5f9ff;border-radius:50%}
+.switchLine input:checked{background:var(--green)}
+.switchLine input:checked:before{left:1.2rem;background:#103327}
+#cdHint{margin-top:.14rem;font-size:.775rem}
+.multipliers{display:grid;gap:.85rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.92rem;align-items:end}
+.pair label,.selectLine label{font-size:.83rem;display:block;color:#c9d6e4;margin-bottom:.33rem;line-height:1.5}
+.boxTick{display:flex;align-items:center;gap:.55rem;min-height:2.68rem}
+.boxTick input{margin:0;flex:none;width:1.12rem;height:1.12rem;cursor:pointer}
+.boxTick label{padding:.55rem 0;margin:0;flex:1;color:var(--text);font-size:.88rem}
+.boxTick span{color:var(--amber)}
+details{font-size:.88rem}
+summary{list-style:none;min-height:3.15rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:540}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:.43rem;height:.43rem;flex:none;transform:rotate(45deg);border-bottom:1.5px solid var(--muted);border-right:1.5px solid var(--muted);margin-inline-end:.34rem}
+details[open]>summary::after{transform:rotate(225deg)}
+summary:hover,details[open]>summary{color:var(--amber)}
+.controls details{border-bottom:1px solid var(--line)}
+.controls details[open]{padding-bottom:1rem}
+.controls details .hint:first-of-type{margin-top:0}
+.selectLine{display:grid;grid-template-columns:4rem 1fr;align-items:center;gap:.51rem;margin:.6rem 0}
+.selectLine label{margin:0}
+select{padding:.46rem .5rem;font-size:.89rem}
+.smallSlots{margin:.86rem 0 0}
+#baseSummary{margin:.91rem 0 0;font-size:.765rem}
+.right{display:grid;gap:1rem;min-width:0;align-content:start}
+.hero{background:radial-gradient(ellipse at 80% 50%,#203e446b,transparent 50%),linear-gradient(112deg,#17293a,#132335 64%,#162736);border-color:#44554f;position:relative;isolation:isolate;overflow:hidden;padding:1.14rem 1.55rem}
+.astro{position:absolute;right:-.5rem;top:50%;transform:translateY(-50%);width:49%;z-index:-1;opacity:.8;pointer-events:none}
+.heroTop{gap:.73rem}
+.heroTop h2{font-size:.9rem;color:#d6e1ed;font-weight:530}
+.badge{font-size:.705rem;letter-spacing:.05em;color:var(--amber);background:#e9c58b10;border:1px solid #ab90625e;border-radius:.39rem;padding:.08rem .42rem}
+.heroContent{max-width:78%}
+.impact{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(2.35rem,1.5rem + 2.1vw,3.48rem);line-height:1.16;font-weight:640;letter-spacing:-.045em;margin:.28rem 0 .34rem;overflow-wrap:anywhere}
+.planText{font-size:.96rem;font-weight:540;letter-spacing:.02rem}
+.delta{font-size:.76rem;color:#b5c6d6;margin-top:.27rem;white-space:pre-wrap}
+.pos{color:var(--green)}.neg{color:var(--loss)}.neutral{color:var(--text)}
+.choices{padding-top:1.12rem;padding-bottom:1.06rem;container-type:inline-size}
+.toggles{display:flex;gap:.4rem}
+.action{font-size:.79rem;padding:.23rem .67rem;min-height:2.1rem}
+.action[aria-pressed=true]{color:#251d12;background:var(--amber);border-color:var(--amber);font-weight:600}
+#guide{margin:.25rem 0 .57rem}
+.choiceRow{margin:0;border-bottom:1px solid var(--line)}
+.choiceGrid{display:grid;align-items:center;gap:.76rem;grid-template-columns:minmax(7.4rem,1.05fr) minmax(0,3.2fr);padding-block:.58rem}
+.rowName strong{font-size:.94rem;font-weight:550}
+.rowName .small{display:block;font-size:.735rem}
+.options{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.53rem}
+.opt,.frozen{min-height:3.58rem;border:1px solid #435769;border-radius:.62rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.04rem;background:#0e1926;font-size:.81rem;font-weight:530;position:relative;padding:.31rem .26rem;text-align:center}
+.frozen{min-height:2.8rem;color:var(--muted);cursor:default}
+.labText{color:#d8e2ec}
+.opt:hover{border-color:#8ba1b5;background:#1b2b3d}
+.opt .v,.origTag{font-weight:600;font-size:.94rem}
+.origTag{color:var(--muted);font-size:.79rem;line-height:1.85;font-weight:500}
+.radio:checked+label{border-color:#d8b276;background:linear-gradient(120deg,#362f26,#262729);box-shadow:inset 0 0 0 1px #d5b37927}
+.radio:checked+label .labText{color:var(--amber);font-weight:600}
+.radio:checked+label:before{content:"";position:absolute;top:.48rem;right:.5rem;width:.39rem;height:.39rem;transform:rotate(45deg);background:var(--amber)}
+.radio:disabled+label{opacity:.52;cursor:default}
+.choiceFoot{flex-wrap:wrap;gap:.3rem;color:var(--muted);font-size:.77rem;margin-top:.72rem}
+#gap{color:var(--amber)}
+#speedWarning{margin-top:.31rem}
+.pending{padding:2rem 0}
+.marginal{padding-block:1.05rem}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:.74rem}
+.metric{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem;font-size:.82rem;color:#c8d6e3}
+.metric strong{color:var(--text);font-size:.93rem;font-weight:610}
+.track{margin-top:.08rem;height:.36rem;border-radius:1rem;overflow:hidden;background:#263849;grid-row:2;grid-column:1/-1}
+.bar{height:100%;background:#7ad7c1;border-radius:1rem}
+.metric:nth-child(2) .bar{background:#e8c18c}
+.metric:nth-child(3) .bar{background:#89aee1}
+.breakdown,.help{margin-top:1.15rem}
+.tableWrap{container-type:inline-size}
+table{border-collapse:separate;border-spacing:0;margin-top:.75rem;width:100%;font-size:.89rem;text-align:right}
+th,td{padding:.7rem .36rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500}
+th:first-child{text-align:left;padding-left:0}
+thead th{color:var(--muted);font-size:.8rem}
+.weight{margin-left:.65rem;color:var(--muted);font-size:.78rem}
+.notesRow,.helpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.notesRow{margin-top:.87rem;font-size:.8rem;color:var(--muted)}
+.help{padding-block:.35rem;background:#101a27}
+.helpGrid{padding:.56rem 0 1.1rem;font-size:.855rem;color:#beccdb;line-height:1.75}
+.help p{margin-top:.54rem}
+.help h3:not(:first-child){margin-top:1rem}
+.links{margin-top:.79rem;display:flex;gap:1rem;flex-wrap:wrap}
+footer{padding-block:1.2rem 2.1rem;flex-wrap:wrap;font-size:.75rem}
+.toast{pointer-events:none;position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);z-index:10;border-radius:.75rem;padding:.65rem 1rem;border:1px solid #495c76;background:#192a3c;color:#f2f5fa;font-size:.88rem;width:max-content;max-width:90%;box-shadow:0 5px 30px #0006}
+#rolls{border-top:1px solid var(--line);margin:1rem 0 -.65rem}
+#rolls .hint{margin-top:0}
+.rollGroup{margin:1rem 0;padding:.8rem 1rem;border-radius:.75rem;background:#0d1723}
+.rollGroup h3{font-size:.87rem;color:var(--amber)}
+.rollLine{margin-top:.52rem;display:grid;align-items:center;grid-template-columns:5.5rem 1fr auto;gap:.5rem;color:#d0dfeb;font-size:.84rem}
+.rollLine strong{font-weight:530;color:var(--text)}
+.rollType{color:var(--muted)}
+dialog{background:var(--panel);border:1px solid #475b70;border-radius:1rem;width:min(92%,32rem);padding:1.34rem}
+dialog::backdrop{background:#0009}
+textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
+@media(max-width:68rem){
+ .wrap{width:calc(100% - 2.3rem)}
+ .layout{gap:1rem;grid-template-columns:minmax(21rem,.96fr) minmax(0,1.6fr)}
+ .card{padding-inline:1.05rem}
+ #more{gap:.86rem;grid-template-columns:1fr}
+ .metric{grid-template-columns:6rem minmax(0,1fr) 4.9rem}
+ .metric strong{text-align:right}
+ .track{grid-area:auto}
+ .heroContent{max-width:83%}
+ .astro{right:-2.5rem}
+}
+@media(max-width:53rem){
+ .wrap{width:min(calc(100% - 2rem),44rem)}
+ .mast{padding-block:1.15rem}
+ .layout{grid-template-columns:100%;align-items:stretch}
+ .right{display:contents}
+ .hero{grid-row:1;z-index:2;background-color:#132333;box-shadow:0 .25rem .9rem #060c1655}
+ .rollLine{grid-template-columns:1fr auto;gap:.2rem}
+ .rollLine span:nth-child(2){grid-row:2;grid-column:1/-1;font-size:.8rem}
+ .mast,.tools{gap:.66rem}
+ .controls{padding-inline:1.22rem}
+ .gRow{grid-template-columns:.7fr repeat(3,minmax(0,1fr))}
+ .pair label,.selectLine label{font-size:.88rem}
+ .notesRow,.helpGrid{grid-template-columns:1fr;gap:.6rem}
+ .tools .plain{min-height:2.2rem}
+ .notesRow{font-size:.82rem}
+}
+@media(max-width:53rem) and (min-height:40rem){
+ .hero{position:sticky;top:.35rem;align-self:start}
+ html{scroll-padding-block-start:13rem}
+}
+@container (max-width:52rem){
+ .tableWrap table,.tableWrap tbody{display:block}
+ .tableWrap thead{display:none}
+ .tableWrap tr{display:grid;grid-template-columns:1fr;padding-block:.4rem;border-bottom:1px solid var(--line)}
+ .tableWrap th,.tableWrap td{border:0;padding:.25rem 0;white-space:normal}
+ .tableWrap td{display:flex;justify-content:space-between;gap:.75rem}
+ .tableWrap td:before{content:attr(data-key);color:var(--muted);text-align:left}
+ .tableWrap th{color:var(--amber)}
+}
+@container (max-width:30rem){
+ .choiceGrid{grid-template-columns:minmax(0,1fr);gap:.4rem}
+ .rowName{display:flex;align-items:center;gap:.6rem}
+ .opt{min-height:3.6rem}
+ .radio:checked+label:before{width:.32rem;height:.32rem;top:.4rem;right:.4rem}
+ .options{gap:.39rem}
+ .sheading{flex-wrap:wrap;gap:.55rem}
+}
+@media(max-width:31rem){
+ .wrap{width:calc(100% - 1.25rem)}
+ .mast{justify-content:center;padding-top:1.2rem}
+ .title{gap:.58rem}
+ .tools{width:100%;justify-content:center}
+ #storage{font-size:.72rem;margin:0 auto 0 .1rem}
+ .mark{width:2.55rem}
+ .mast .plain{font-size:.76rem;padding:.3rem .5rem}
+ .card,.hero{border-radius:.83rem;padding-inline:.9rem}
+ .controls{padding-block:1rem}
+ .heroContent{max-width:100%}
+ .hero{padding-block:1rem}
+ .astro{opacity:.27;width:80%;right:-4.4rem}
+ .sheading{gap:.4rem;flex-wrap:wrap}
+ .gRow{gap:.36rem;grid-template-columns:3.23rem repeat(3,minmax(0,1fr))}
+ .groupName{gap:.22rem;font-size:.79rem}
+ .groupName:before{width:.29rem;height:.29rem}
+ .gRow input{padding-inline:.1rem 1.05rem}
+ .gRow .unit{right:.28rem;font-size:.68rem}
+ .choiceFoot{font-size:.76rem}
+ #guide{font-size:.78rem;margin-top:.48rem}
+ .action{padding:.22rem .53rem}
+ .weight{font-size:.85rem}
+ .breakdown h2{font-size:1rem}
+ footer{justify-content:center;gap:.18rem}
+}
+@media(pointer:coarse){
+ input[type=number],select,.tools button,.action,.textButton,summary,.boxTick,.switchLine{min-height:3rem}
+ select{font-size:1rem}
+ .boxTick label{padding-block:.78rem}
+}
+@media(forced-colors:active){
+ .radio:checked+label{outline:2px solid Highlight}
+ .switchLine input{appearance:auto}
+ .switchLine input:before{display:none}
+ .bar{background:Highlight}
+}
+@media print{
+ body{print-color-adjust:exact}
+ .tools,.help,footer,.textButton,.toggles,.toast{display:none!important}
+ .wrap{width:100%}
+ .card,.hero{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 10a8.6 8.6 0 1 1 1.5 7.5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 6h10m4 0h4M3 12h4m4 0h10M3 18h12m4 0h2"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="m12 1 9 10-9 12-9-12Zm0 5-4 5 4 6 4-6z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M5 15v-4m6 4V6m6 9V3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+</defs>
+</svg>
+<header class="mast wrap">
+  <div class="title">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 66 70" fill="none">
+      <path d="M33 1 60 35 33 69 6 35Z" stroke="#ae9160" stroke-width="1.3"/><path d="M33 8 54 35 33 62 12 35Z" stroke="#8a724d" stroke-width=".8"/>
+      <path d="m33 6 7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="#fbd59c"/>
+      <path d="m33 35 7-7-7-22v29l-7-7-22 7h29l-7 7 7 22V35l7 7 22-7z" fill="#ab773d"/>
+      <path d="m33 22 8 13-8 13-8-13Z" fill="#121f29" stroke="#ffe1aa"/><path d="m33 27 4 8-4 8-4-8Z" fill="#73edcf"/>
+    </svg>
+    <div><span class="cap">命运方舟 <span class="slash">/</span> PVE 配装</span><h1>多重暴击收益计算器</h1></div>
+  </div>
+  <div class="tools">
+    <span id="storage"></span>
+    <button class="plain" type="button" id="reset"><svg aria-hidden="true"><use href="#reload"/></svg><span>恢复示例</span></button>
+    <button class="plain" type="button" id="copyResult"><svg aria-hidden="true"><use href="#copy"/></svg>复制结果</button>
+  </div>
+</header>
+<noscript><p class="wrap">请在支持 JavaScript 的浏览器里打开此文件。</p></noscript>
+<main class="wrap">
+  <div class="layout">
+    <form class="card controls" id="base" autocomplete="off" action="#" aria-labelledby="baseTitle" novalidate>
+      <div class="sheading">
+        <h2 id="baseTitle"><svg aria-hidden="true"><use href="#sliders"/></svg>当前实战属性</h2>
+        <span class="small">改点前</span>
+      </div>
+      <p class="hint">填入含现有刻印、天赋和队友增益的数值。暴击率可以超过 100%。</p>
+      <fieldset class="groupBox">
+        <legend class="sr">按技能分组填写换装前数据，单位为百分比</legend>
+        <div class="gRow cols" aria-hidden="true"><span>技能组</span><span>暴击率</span><span>暴伤</span><span>伤害占比</span></div>
+        <div id="groups"></div>
+        <div class="gRow" id="other">
+          <strong class="groupName">其他</strong>
+          <div data-field="restRate"></div>
+          <div data-field="restCD"></div>
+          <span class="remaining" id="restShare"></span>
+        </div>
+        <div class="miniActions">
+          <button id="split" type="button" class="textButton"><svg aria-hidden="true"><use href="#plus"/></svg>拆分主力</button>
+          <button id="merge" type="button" class="textButton" hidden>合并末组</button>
+          <span class="small" id="mainShare"></span>
+        </div>
+        <div class="layer">
+          <label class="switchLine" for="bonus">
+            <span>主力额外暴伤 <em>+300</em></span>
+            <input type="checkbox" role="switch" id="bonus" name="bonus" aria-describedby="cdHint">
+          </label>
+          <p class="hint" id="cdHint"></p>
+        </div>
+      </fieldset>
+      <fieldset class="multipliers">
+        <legend class="sr">增伤与刻印效果</legend>
+        <div class="pair"><div data-field="evo"></div><div data-field="add"></div></div>
+        <div class="pair"><div data-field="old"></div><div class="boxTick"><input type="checkbox" name="critical" id="critical"><label for="critical">强击 <span>+12%</span></label></div></div>
+      </fieldset>
+      <details id="original">
+        <summary><span>当前天赋与刻印</span></summary>
+        <p class="hint">选择原配装。已有加成应包含在上面的数据中。没有对应节点时，选“固定不动”。</p>
+        <div id="originalFields"></div>
+        <div class="pair smallSlots">
+          <div><label for="senseSlots">二排可互换等级</label><select id="senseSlots" name="senseSlots"><option value="2">共 2 级</option><option value="1">共 1 级</option></select></div>
+          <div><label for="smiteSlots">三排可互换等级</label><select id="smiteSlots" name="smiteSlots"><option value="2">共 2 级</option><option value="1">共 1 级</option></select></div>
+        </div>
+        <p class="hint">可互换的等级中，剩余点数分别计入突破极限、战车。其他天赋始终不变。第四排只比较粉碎和满层达人。</p>
+      </details>
+      <details id="advanced">
+        <summary><span>技能与短刀参数</span></summary>
+        <div class="boxTick"><input id="noncrit" type="checkbox" name="noncrit"><label for="noncrit">其他技能无法暴击</label></div>
+        <div class="pair"><div data-field="daggerRate"></div><div data-field="penalty"></div></div>
+        <p class="hint">遗物 4 阶精密短刀默认加 21 点暴击率，减 6 点暴伤。若有额外能力石效果，可自行调整。</p>
+      </details>
+      <div id="baseSummary" class="hint"></div>
+      <div id="issues" hidden></div>
+    </form>
+    <div class="right">
+      <section class="hero" id="hero">
+        <svg class="astro" viewBox="0 0 370 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="blade" x1="0%" x2="100%" y1="0%" y2="100%"><stop stop-color="#fff0cb"/><stop offset=".5" stop-color="#c58a42"/><stop offset="1" stop-color="#704728"/></linearGradient>
+            <linearGradient id="glass" x1="0%" x2="20%" y1="0%" y2="100%"><stop stop-color="#a3fff1"/><stop offset=".45" stop-color="#43af9e"/><stop offset="1" stop-color="#173b48"/></linearGradient>
+          </defs>
+          <g transform="translate(215 130)" fill="none" stroke="#dab272">
+            <g opacity=".32"><circle r="154" stroke-dasharray="2 5"/><circle r="134"/><circle r="122" stroke-dasharray="28 12"/><circle r="99"/><circle r="94" stroke-dasharray="1 5"/>
+            <path d="M-180 0H180M0-180V180M-112-112l224 224M-112 112 112-112M-50-120 50 120M120-50l-240 100M-120-50l240 100M50-120-50 120"/>
+            <rect x="-70" y="-70" width="140" height="140" transform="rotate(45)"/><rect x="-70" y="-70" width="140" height="140"/></g>
+            <g stroke-width="1.25"><path d="M0-108 62 0 0 108-62 0Z M0-98 54 0 0 98-54 0Z" opacity=".65"/>
+            <path d="M-120 0-43-7-11-18 0-81 11-18 43-7 120 0 43 7 11 18 0 81-11 18-43 7Z" fill="#263739" stroke="url(#blade)"/>
+            <path d="M-55-55-19-12-12-19ZM55 55 19 12 12 19ZM55-55 12-19 19-12ZM-55 55-12 19-19 12Z" fill="url(#blade)"/>
+            <path d="M0-68 29 0 0 68-29 0Z" stroke-width="2" fill="#122337"/>
+            <path d="M0-53 21 0 0 53-21 0Z" stroke="#e3d6a6" fill="url(#glass)"/>
+            <path d="M0-53V53L-10 0Z" fill="#9cead5" stroke="none"/><path d="M0-53 10 0 0 53 21 0Z" fill="#32706a" stroke="none"/>
+            <path d="M-21 0 0-13 21 0 0 14Z" stroke="none" fill="#ecfff5"/>
+            <g fill="#ffdc9e"><circle cx="-134" r="2"/><circle cx="134" r="2"/><circle cx="-70" cy="-70" r="2"/><circle cx="70" cy="70" r="2"/></g>
+            </g>
+          </g>
+        </svg>
+        <div class="heroContent">
+          <div class="heroTop"><h2 id="verdict">整场期望伤害</h2><span class="badge" id="mode">自动择优</span></div>
+          <div class="impact" id="net">—</div>
+          <p class="planText" id="chosen"></p>
+          <div class="delta" id="changes"></div>
+        </div>
+      </section>
+      <section class="card choices">
+        <div class="sheading">
+          <h2><svg aria-hidden="true"><use href="#gem"/></svg>配装对比</h2>
+          <div class="toggles"><button class="action" type="button" id="useBase">选原配</button><button class="action" type="button" id="useBest" aria-pressed="true">自动择优</button></div>
+        </div>
+        <p class="hint" id="guide">选项内显示单独替换的收益。点选不同排，上方会重算组合收益。</p>
+        <div id="matrix"></div>
+        <div class="choiceFoot"><span id="count"></span><span id="gap"></span></div>
+        <p id="speedWarning" class="hint"></p>
+      </section>
+      <section class="card marginal">
+        <h2><svg aria-hidden="true"><use href="#chart"/></svg>原配装再加 10 点</h2>
+        <div id="more"></div>
+      </section>
+    </div>
+  </div>
+  <section class="card breakdown">
+    <div class="sheading"><h2>技能收益明细</h2><span class="small">原配装 → 所选组合</span></div>
+    <div class="tableWrap">
+      <table>
+        <caption class="sr">暴击率、总暴伤、多重暴击概率与技能伤害增幅，按原伤害占比加权</caption>
+        <thead><tr><th scope="col">技能组</th><th scope="col">暴击率</th><th scope="col">总暴伤</th><th scope="col">多重暴击率</th><th scope="col">技能增幅</th><th scope="col">整场贡献</th></tr></thead>
+        <tbody id="breakRows"></tbody>
+      </table>
+    </div>
+    <div class="notesRow"><p id="shortWindow"></p><p id="daggerEqual"></p></div>
+    <details id="rolls">
+      <summary>每次命中能打多少？</summary>
+      <p class="hint">以基础伤害 100 为例，只计算暴击率和总暴伤。这里暂不乘强击、刻印增伤等系数，整场收益仍包含这些加成。</p>
+      <div id="hitRows"></div>
+    </details>
+  </section>
+  <details class="card help" id="help">
+    <summary>计算规则、适用范围与数值来源</summary>
+    <div class="helpGrid">
+      <div>
+        <h3>怎样填写</h3>
+        <p>输入改动前的实战总属性。暴击率 90% 就填 90，基础 200% 加 50 点暴伤就填 250。若已在暴伤中算入职业的 300 点加成，请关闭额外暴伤开关。</p>
+        <p>伤害占比来自原配装的伤害统计。拆分主力可分别设置最多三组技能，其余伤害自动补足。切换特性时保持占比不变，实测占比变化后应重新填入。</p>
+        <p>自动择优逐一比较可选组合。每项改动都从当前配装出发，原配节点、可互换等级和刻印可在“当前天赋与刻印”中设置。固定项和未列出的节点保持不变。</p>
+        <h3>适用范围</h3>
+        <p>适用于常规多重暴击。厚钝荆棘、乐园、特殊必暴、暴击率转伤害等机制不适用。原增伤刻印按独立乘算且全程生效。未模拟攻速、冷却、命中与释放次数变化，比较的是同一套技能打完的平均伤害。</p>
+      </div>
+      <div>
+        <h3>如何计算</h3>
+        <p>把百分数化为小数。设暴击率为 C，总暴伤为 D，则单次期望 M = 1 + C × (D − 1)。例如 120% 暴击率与 250% 总暴伤，期望为基础伤害的 2.8 倍。保留强击时，仅暴击命中的伤害乘 1.12，每击最多一次。</p>
+        <p>每组伤害倍率 = 新旧暴击期望之比 × 进化型伤害倍率之比 × 额外伤害倍率之比 × 独立增伤倍率之比。全程增幅按每组原伤害占比加权。多重暴击率指至少出现第二重的概率，超过 200% 仍按实际层数计算。</p>
+        <p>各级敏锐感知替换突破极限时，暴击率 +4，进化伤害 −5。各级神魂强击替换战车时，暴击率 +12，进化伤害 −10，攻速 −4。满层达人替换粉碎时，暴击率 +7，额外伤害 +8.5，进化伤害 −20。以上均为百分点。</p>
+        <div class="links">
+          <a href="https://www.playlostark.com/en-us/game/releases/crit-the-halls?language-picker=true" target="_blank" rel="noreferrer">官方多重暴击规则 ↗</a>
+          <a href="https://lostark.wiki/database/engravings/precise-dagger-303" target="_blank" rel="noreferrer">精密短刀等级表 ↗</a>
+          <a href="https://gamelobby.kr/games/lost-ark/topics/checkpoint-bb7d1316716a1c/" target="_blank" rel="noreferrer">进化天赋数值 ↗</a>
+        </div>
+      </div>
+    </div>
+  </details>
+</main>
+<footer class="wrap"><span>命运方舟 · 多重暴击</span><span>按 2026 年 12 月规则计算 · 离线可用</span></footer>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+<div class="toast" hidden id="toast"></div>
+<dialog id="fallback">
+  <form method="dialog"><label for="resultText">选择下方文字即可复制</label><textarea id="resultText" readonly rows="10"></textarea><button class="plain">关闭</button></form>
+</dialog>
+<script>/* 面板和改变量均为百分数。权重、期望与相对增幅使用比例。 */
+const ArkMath = (() => {
+  "use strict";
+  const axes=["sense","smite","master","dagger"];
+  function hit(rate, cd, critical) {
+    const r=rate/100, base=1+r*(cd/100-1);
+    return critical ? base + .12*(base-Math.max(0,1-r)) : base;
+  }
+  function groups(s) {
+    const rows=s.main.map((g,i)=>({
+      name:s.main.length===1?"主力技能":"主力 "+(i+1),
+      weight:g.share/100,rate:g.rate,cd:g.cd+(s.bonus?300:0),eligible:true
+    }));
+    rows.push({name:"其他技能",weight:Math.max(0,1-rows.reduce((v,g)=>v+g.weight,0)),
+      rate:s.restRate,cd:s.restCD,eligible:!s.noncrit});
+    return rows;
+  }
+  function available(s,k) {
+    if(s.now[k]===-1) return [-1];
+    const n=k==="sense"?s.senseSlots:k==="smite"?s.smiteSlots:1;
+    return Array.from({length:n+1},(_,i)=>i);
+  }
+  function possible(s) {
+    return axes.reduce((list,k)=>list.flatMap(old=>available(s,k).map(n=>({...old,[k]:n}))),[{}]);
+  }
+  function delta(s,t) {
+    const x=t.sense-s.now.sense, y=t.smite-s.now.smite, a=t.master-s.now.master, z=t.dagger-s.now.dagger;
+    return {
+      rate:4*x+12*y+7*a+s.daggerRate*z, cd:-s.penalty*z, evo:-5*x-10*y-20*a,
+      add:8.5*a, speed:-4*y, factor:Math.pow(1+s.old/100,-z)
+    };
+  }
+  const empty={rate:0,cd:0,evo:0,add:0,speed:0,factor:1};
+  function evaluate(s,change) {
+    const d={...empty,...change};
+    if(s.evo+d.evo < -1e-7 || s.add+d.add < -1e-7) return null;
+    const common=(1+d.evo/(100+s.evo))*(1+d.add/(100+s.add))*d.factor;
+    const items=[];
+    let total=0;
+    for(const g of groups(s)) {
+      const rate=g.rate+d.rate,cd=g.cd+d.cd;
+      if(g.eligible && g.weight>1e-10 && (rate< -1e-7 || cd<100-1e-7))return null;
+      const from=g.eligible?hit(g.rate,g.cd,s.critical):1;
+      const to=g.eligible?hit(Math.max(0,rate),cd,s.critical):1;
+      const mult=common*to/from;
+      total+=mult*g.weight;
+      items.push({...g,newRate:Math.max(0,rate),newCD:cd,from,to,mult,contribution:g.weight*(mult-1)});
+    }
+    return {gain:total-1,items,common,delta:d};
+  }
+  function test(s,t) {
+    const value=evaluate(s,delta(s,t));
+    return value?{...value,plan:t,cost:axes.reduce((a,k)=>a+Math.abs(s.now[k]-t[k]),0)}:null;
+  }
+  function rank(s) {
+    return possible(s).map(t=>test(s,t)).filter(Boolean).sort((a,b)=>{
+      const diff=b.gain-a.gain;
+      return Math.abs(diff)>1e-10?diff:b.delta.speed-a.delta.speed||a.cost-b.cost;
+    });
+  }
+  function daggerValue(s){
+    if(s.now.dagger===-1)return null;
+    const forward=s.now.dagger===0;
+    const r=test(s,{...s.now,dagger:forward?1:0});
+    if(!r)return null;
+    return (1+s.old/100)*(forward?(1+r.gain):1/(1+r.gain))-1;
+  }
+  function multi(c) {return Math.max(0,Math.min(1,(c-100)/100));}
+  function top(c) {
+    const stacks=Math.floor(c/100);
+    return {stacks,next:(c-100*stacks)/100};
+  }
+  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top};
+})();
+</script>
+<script>(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const engine=ArkMath, keys=engine.axes;
+  const STORE='lostark.calc.2026-12.user.v1';
+  const base=$('base'), controls=new Map(), inputNames=new Map();
+  const defaults=()=>({
+    main:[{rate:90,cd:250,share:60}],restRate:80,restCD:250,
+    bonus:false,evo:80,add:50,old:17,critical:true,noncrit:false,
+    senseSlots:2,smiteSlots:2,daggerRate:21,penalty:6,
+    now:{sense:0,smite:0,master:0,dagger:0}
+  });
+  const config={
+    restRate:['其他技能暴击率',0,1000],restCD:['其他技能暴伤',100,10000],
+    evo:['进化型伤害',0,1000],add:['额外伤害',0,1000],old:['原刻印增伤',0,200],
+    daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100]
+  };
+  const flags=['bonus','critical','noncrit'], slots=['senseSlots','smiteSlots'];
+  const titles={sense:'敏锐感知',smite:'神魂强击',master:'第四排',dagger:'刻印'};
+  let state=defaults(),plan={...state.now},auto=true,selected=null,recommendation=null;
+  let undo=null,storeOK=true,timer,announceTimer;
+  const rnd=(x,n=2)=>String(Number(x.toFixed(n)));
+  const pp=x=>rnd(x)+'%';
+  const signed=x=>(x>0?'+':x<0?'−':'')+rnd(Math.abs(x));
+  const pct=x=>{
+    const a=Math.abs(x*100);
+    if(a<1e-8)return '0.00%';
+    return (x>0?'+':'−')+(a<.005?a.toPrecision(2):a.toFixed(2))+'%';
+  };
+  const tone=x=>x>1e-10?'pos':x< -1e-10?'neg':'neutral';
+  const same=(a,b)=>keys.every(k=>a[k]===b[k]);
+  const pipe=(a,b)=>Math.abs(a-b)<1e-7?pp(a):pp(a)+' → '+pp(b);
+  const make=(tag,css,text)=>{
+    const node=document.createElement(tag);
+    if(css)node.className=css;
+    if(text!=null)node.textContent=text;
+    return node;
+  };
+  const say=t=>{clearTimeout(announceTimer);announceTimer=setTimeout(()=>$('live').textContent=t,380)};
+  function message(t){
+    clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;
+    timer=setTimeout(()=>$('toast').hidden=true,2900);say(t);
+  }
+  function optionText(s,k,n,long=false){
+    if(n<0)return '固定不动';
+    if(k==='master')return n?'满层达人':'粉碎';
+    if(k==='dagger')return n?'精密短刀':pp(s.old)+' 增伤';
+    if(!long)return n+' 级';
+    const left=s[k+'Slots']-n;
+    return [n?titles[k]+' '+n:'',left?(k==='sense'?'突破极限':'战车')+' '+left:''].filter(Boolean).join(' + ');
+  }
+  function changes(s,p) {
+    return keys.filter(k=>p[k]!==s.now[k]).map(k=>{
+      const n=p[k]-s.now[k];
+      if(k==='sense'||k==='smite')return (n>0?titles[k]:(k==='sense'?'突破极限':'战车'))+' +'+Math.abs(n)+' 级';
+      return '换'+optionText(s,k,p[k]);
+    });
+  }
+  function buildField(host,key,text,min,max,value,hiddenLabel=false){
+    const label=make('label',hiddenLabel?'sr':'',text);label.htmlFor='num-'+key;
+    const shell=make('div','number');
+    const el=document.createElement('input');
+    el.type='number';el.min=min;el.max=max;el.inputMode='decimal';el.step='any';
+    el.id=label.htmlFor;el.name=key;el.required=true;el.value=String(value);
+    el.setAttribute('aria-invalid','false');
+    const unit=make('span','unit','%');unit.setAttribute('aria-hidden','true');
+    shell.append(el,unit);
+    const error=make('span','error');error.hidden=true;error.id='err-'+key;
+    host.replaceChildren(label,shell,error);
+    controls.set(key,el);inputNames.set(key,text);
+  }
+  function buildGroups(){
+    for(const k of Array.from(controls.keys()))if(k.startsWith('skill')){controls.delete(k);inputNames.delete(k)}
+    $('groups').replaceChildren();
+    state.main.forEach((g,i)=>{
+      const row=make('div','gRow'),name='主力'+(state.main.length===1?'':' '+(i+1));
+      row.append(make('strong','groupName',name));
+      for(const [key,l,min,max] of [['rate','暴击率',0,1000],['cd','暴伤',100,10000],['share','占比',0,100]]){
+        const h=make('div');
+        buildField(h,'skill'+i+key,name+l,min,max,g[key],true);row.append(h);
+      }
+      $('groups').append(row);
+    });
+    $('split').hidden=state.main.length===3;
+    $('merge').hidden=state.main.length===1;
+  }
+  function buildOriginal(){
+    const frag=document.createDocumentFragment();
+    for(const k of keys){
+      const box=make('div','selectLine'),label=make('label','',({sense:'第二排',smite:'第三排',master:'第四排',dagger:'刻印'})[k]);
+      const el=document.createElement('select');el.name='orig-'+k;el.id=el.name;label.htmlFor=el.id;
+      box.append(label,el);frag.append(box);
+    }
+    $('originalFields').replaceChildren(frag);
+  }
+  function syncOriginal(){
+    for(const k of keys){
+      const el=$('orig-'+k);
+      const n=state[k+'Slots']||1;
+      el.replaceChildren(...Array.from({length:n+1},(_,i)=>new Option(optionText(state,k,i,true),i)),new Option('固定不动',-1));
+      el.value=String(state.now[k]);
+    }
+  }
+  function populate(){
+    for(const [k,[l,min,max]] of Object.entries(config)){
+      const el=base.querySelector('[data-field="'+k+'"]');
+      buildField(el,k,l,min,max,state[k],k.startsWith('rest'));
+    }
+    buildGroups();
+    for(const k of flags)$(k).checked=state[k];
+    for(const k of slots)$(k).value=String(state[k]);
+    syncOriginal();
+    read();
+  }
+  function error(key,t){
+    const el=controls.get(key),err=$('err-'+key);
+    el.setAttribute('aria-invalid',String(!!t));
+    err.hidden=!t;err.textContent=t||'';
+    if(t)el.setAttribute('aria-describedby',err.id);
+    else el.removeAttribute('aria-describedby');
+  }
+  function fieldCheck(el){
+    if(el.disabled)return '';
+    if(!el.validity.valid || !Number.isFinite(el.valueAsNumber))return '请填 '+el.min+' 至 '+el.max;
+    return '';
+  }
+  function showIssue(msg){
+    $('issues').textContent=msg;$('issues').hidden=!msg;
+  }
+  function block(msg,show){
+    selected=null;recommendation=null;
+    $('net').textContent='—';$('net').className='impact neutral';
+    $('mode').textContent='待输入';$('chosen').textContent=show?msg:'正在编辑实战属性';
+    $('verdict').textContent='整场期望伤害';
+    for(const k of ['changes','matrix','gap','count','speedWarning','more','breakRows','shortWindow','daggerEqual','hitRows'])$(k).replaceChildren();
+    $('matrix').append(make('p','hint pending','填写完整后自动重新计算。'));
+    $('useBest').disabled=true;$('useBase').disabled=true;
+    showIssue(show?msg:'');
+    if(show)say(msg);
+  }
+  function read(committed=false){
+    const s=defaults();s.main=[];
+    for(const k of flags)s[k]=$(k).checked;
+    for(const k of slots)s[k]=Number($(k).value);
+    for(const k of keys){
+      s.now[k]=Number($('orig-'+k).value);
+      if(s.now[k]>s[k+'Slots'])s.now[k]=s[k+'Slots'];
+    }
+    let first='',display=committed;
+    const val=k=>controls.get(k).valueAsNumber;
+    for(const k of ['restRate','restCD'])controls.get(k).disabled=s.noncrit;
+    for(const [k,el] of controls){
+      const t=fieldCheck(el);
+      if(t&&!first)first=inputNames.get(k)+'需要填写 '+el.min+' 至 '+el.max+' 之间的数值。';
+      if(!t)error(k,'');
+      else if(committed||el.getAttribute('aria-invalid')==='true'){error(k,t);display=true;}
+    }
+    for(const k of Object.keys(config))s[k]=controls.get(k).disabled?state[k]:val(k);
+    state.main.forEach((_,i)=>s.main.push({rate:val('skill'+i+'rate'),cd:val('skill'+i+'cd'),share:val('skill'+i+'share')}));
+    const total=s.main.reduce((sum,g)=>sum+g.share,0);
+    $('restShare').textContent=Number.isFinite(total)&&total<100+1e-8?pp(Math.max(0,100-total)):'—';
+    $('mainShare').textContent='主力合计 '+(Number.isFinite(total)?pp(total):'—');
+    $('cdHint').textContent= s.main.every(g=>Number.isFinite(g.cd))?
+      '主力总暴伤 '+s.main.map(g=>pp(g.cd+(s.bonus?300:0))).join(' / ')+(s.bonus?'，上方暴伤不重复填 300 点。':'。开启后只给主力加 300 点。'):'请填写暴伤。';
+    if(first){block(first,display);return false}
+    if(total>100+1e-8){
+      const msg='主力占比之和超出 100%，请减少 '+pp(total-100)+'。';
+      s.main.forEach((_,i)=>error('skill'+i+'share','合计超过 100%'));
+      block(msg,true);return false;
+    }
+    if(s.now.master===1&&s.add<8.5){
+      block('当前选择满层达人，额外伤害至少应为 8.5%。请核对原配装。',true);return false;
+    }
+    const minEvo=(s.now.sense<0?0:s.senseSlots*10-5*s.now.sense)+(s.now.smite<0?0:s.smiteSlots*12-10*s.now.smite)+(s.now.master===0?20:0);
+    if(s.evo<minEvo-1e-8){
+      block('当前所选原节点共提供 '+pp(minEvo)+' 进化伤害。请核对进化型伤害，或在“当前天赋与刻印”中将未使用的排设为固定不动。',true);return false;
+    }
+    if(s.noncrit){
+      for(const k of ['restRate','restCD'])controls.get(k).value=String(s[k]);
+    }
+    const changed=keys.some(k=>state.now[k]!==s.now[k])||slots.some(k=>state[k]!==s[k])||keys.some(k=>Number($('orig-'+k).value)!==s.now[k]);
+    const price=state.old!==s.old;
+    state=s;
+    if(changed){auto=true;plan={...s.now};syncOriginal()}
+    else if(price)$('orig-dagger').options[0].textContent=optionText(s,'dagger',0);
+    showIssue('');
+    $('useBase').disabled=false;$('useBest').disabled=false;
+    render();
+    return true;
+  }
+  function displayMatrix(s){
+    const focus=document.activeElement?.id;
+    const rows=document.createDocumentFragment();
+    const info={sense:'每级替换突破极限',smite:'每级替换战车',master:'达人按满层计算',dagger:'遗物 4 阶短刀'};
+    for(const k of keys){
+      const row=make('fieldset','choiceRow');
+      const leg=make('legend','sr',titles[k]+'方案');row.append(leg);
+      const box=make('div','choiceGrid');
+      const name=make('div','rowName');name.append(make('strong','',titles[k]),make('span','small',info[k]));
+      box.append(name);
+      const opts=engine.available(s,k);
+      const list=make('div','options');list.style.setProperty('--n',opts.length);
+      if(opts[0]===-1){
+        list.append(make('span','frozen','固定不动'));
+      }else{
+        for(const value of opts){
+          const raw=engine.test(s,{...s.now,[k]:value});
+          const el=document.createElement('input');
+          el.name='choice-'+k;el.type='radio';el.id='choose-'+k+'-'+value;el.value=String(value);
+          el.className='sr radio';el.checked=plan[k]===value;
+          el.disabled=!raw || !engine.test(s,{...plan,[k]:value});
+          const lab=make('label','opt');lab.htmlFor=el.id;
+          const head=make('span','labText',optionText(s,k,value));
+          let val;
+          if(value===s.now[k])val=make('span','origTag','原配');
+          else val=make('span','v '+(raw?tone(raw.gain):''),raw?pct(raw.gain):'不适用');
+          lab.append(head,val);
+          list.append(el,lab);
+        }
+      }
+      box.append(list);row.append(box);rows.append(row);
+    }
+    $('matrix').replaceChildren(rows);
+    if(focus?.startsWith('choose-'))$(focus)?.focus({preventScroll:true});
+  }
+  function setCurrent(s,r){
+    const d=r.delta,change=changes(s,r.plan);
+    $('verdict').textContent=auto?'整场期望增幅':'所选组合 · 整场增幅';
+    $('mode').textContent=auto?'自动择优':'手动组合';
+    $('net').textContent=pct(r.gain);
+    $('net').className='impact '+tone(r.gain);
+    $('chosen').textContent=change.length?change.join('  ·  '):'维持当前配装';
+    const tags=[];
+    for(const [id,label] of [['rate','暴击率'],['cd','暴伤'],['evo','进化伤害'],['add','额外伤害'],['speed','攻速']]){
+      if(d[id])tags.push(label+' '+signed(d[id]));
+    }
+    $('changes').textContent=tags.length?tags.join('   /   ')+'（百分点）':'与原配装的属性相同';
+    $('speedWarning').textContent=d.speed<0?'攻速减少 '+Math.abs(d.speed)+' 个百分点。若因此少打技能，实战收益会降低。':
+      '按相同释放次数计算。攻速变化不直接折算成伤害。';
+    $('useBest').setAttribute('aria-pressed',String(auto));
+    $('useBase').setAttribute('aria-pressed',String(!auto&&same(r.plan,s.now)));
+    const g=recommendation.gain-r.gain;
+    $('gap').textContent=g>1e-9?'最高比所选多 '+rnd(g*100,3)+' 个百分点':auto?'已选期望伤害最高的组合':'已达到最高期望';
+    say($('verdict').textContent+' '+pct(r.gain)+'，'+$('chosen').textContent);
+  }
+  function insight(s){
+    const trials=[
+      ['暴击率',{rate:10}],['进化型伤害',{evo:10}],['暴击伤害',{cd:10}]
+    ].map(([label,delta])=>[label,engine.evaluate(s,delta).gain]);
+    const max=Math.max(...trials.map(t=>t[1]),.00001);
+    const frag=document.createDocumentFragment();
+    for(const [name,x] of trials){
+      const row=make('div','metric');
+      const track=make('div','track'),bar=make('div','bar');
+      bar.style.width=(x/max*100)+'%';track.append(bar);track.setAttribute('aria-hidden','true');
+      row.append(make('span','',name),track,make('strong','',pct(x)));frag.append(row);
+    }
+    $('more').replaceChildren(frag);
+  }
+  function rollLine(label,c,d,canCrit){
+    const line=make('div','rollLine');
+    const {stacks,next}=engine.top(c);
+    const hit=(n,p)=>(n?n+' 重':'普通')+' '+rnPrec(100+n*(d-100))+'（'+pp(p*100)+'）';
+    const text=canCrit?hit(stacks,1-next)+(next>1e-8?'  ·  '+hit(stacks+1,next):''):'普通 100（100%）';
+    function rnPrec(x){return rnd(x,3)}
+    line.append(make('span','rollType',label),make('span','',text),make('strong','','平均 '+rnd(canCrit?engine.hit(c,d,false)*100:100,3)));
+    return line;
+  }
+  function describe(s,r){
+    const rows=document.createDocumentFragment();
+    const h=['暴击率','总暴伤','多重暴击率','技能增幅','整场贡献'];
+    for(const item of r.items){
+      if(item.weight<1e-10)continue;
+      const row=document.createElement('tr');
+      const name=make('th','',item.name);name.scope='row';
+      name.append(make('span','weight',pp(item.weight*100)));row.append(name);
+      const vals=[item.eligible?pipe(item.rate,item.newRate):'不可暴击',item.eligible?pipe(item.cd,item.newCD):'—',
+        item.eligible?pipe(100*engine.multi(item.rate),100*engine.multi(item.newRate)):'—',
+        pct(item.mult-1),pct(item.contribution)];
+      vals.forEach((v,i)=>{
+        const cell=make('td',i>2?tone(item.mult-1):'',v);
+        cell.dataset.key=h[i];row.append(cell);
+      });
+      rows.append(row);
+    }
+    $('breakRows').replaceChildren(rows);
+    const allRolls=document.createDocumentFragment();
+    for(const g of r.items.filter(row=>row.weight>1e-10)){
+      const sub=make('div','rollGroup');
+      sub.append(make('h3','',g.name),rollLine('原配装',g.rate,g.cd,g.eligible),rollLine('所选组合',g.newRate,g.newCD,g.eligible));
+      allRolls.append(sub);
+    }
+    $('hitRows').replaceChildren(allRolls);
+    const relevant=r.items.find(t=>t.weight>1e-10&&t.eligible);
+    if(relevant){
+      const p=engine.multi(relevant.newRate),detail=engine.top(relevant.newRate);
+      const tiers=detail.stacks>=2?'至少 '+detail.stacks+' 重暴击'+(detail.next>1e-9?'，再上一重的概率为 '+pp(detail.next*100):'')+'。':'连续 3 次独立判定，至少出现一次多重暴击的概率为 '+pp(100*(1-(1-p)**3))+'。';
+      $('shortWindow').textContent='所选组合下，'+relevant.name+tiers;
+    }else $('shortWindow').textContent='当前有伤害占比的技能均无法暴击。';
+    const eq=engine.daggerValue(s);
+    $('daggerEqual').textContent=eq===null?'刻印已固定或输入的原属性不足以替换短刀。':
+      '只比较刻印时，短刀相对空刻印位的增幅为 '+pct(eq)+'。原增伤刻印为 '+pp(s.old)+'。';
+  }
+  function render(){
+    const s=state, ranked=engine.rank(s);
+    recommendation=ranked[0];
+    const manual=auto?null:engine.test(s,plan);
+    if(!manual)auto=true;
+    selected=manual||recommendation;plan={...selected.plan};
+    $('baseSummary').textContent='原配 · '+keys.map(k=>optionText(s,k,s.now[k],true)).join(' / ');
+    $('count').textContent='已比较 '+ranked.length+' 种组合';
+    setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);persist();
+  }
+  function snapshot(){return JSON.parse(JSON.stringify({state,auto,plan}));}
+  function validateSave(obj){
+    const valid=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
+    const s=obj?.state;
+    if(!s||typeof obj.auto!=='boolean'||!Array.isArray(s.main)||!valid(s.main.length,1,3))return false;
+    if(!s.main.every(g=>valid(g.rate,0,1000)&&valid(g.cd,100,10000)&&valid(g.share,0,100))||s.main.reduce((t,g)=>t+g.share,0)>100.00000001)return false;
+    if(!Object.keys(config).every(k=>valid(s[k],config[k][1],config[k][2]))||!flags.every(k=>typeof s[k]==='boolean')||!slots.every(k=>[1,2].includes(s[k])))return false;
+    return keys.every(k=>Number.isInteger(s.now[k])&&valid(s.now[k],-1,s[k+'Slots']||1)&&engine.available(s,k).includes(obj.plan[k]));
+  }
+  function persist(){
+    if(storeOK)try{localStorage.setItem(STORE,JSON.stringify(snapshot()));}catch(e){storeOK=false}
+    $('storage').textContent=storeOK?'已保存到本机':'仅本次有效';
+  }
+  function restore(o){state=o.state;auto=o.auto;plan=o.plan;}
+  function summary(){
+    if(!selected)return '';
+    const s=state;
+    return [
+      '命运方舟 · 多重暴击收益',
+      ...engine.groups(s).filter(g=>g.weight>1e-10).map(g=>g.name+'（'+pp(g.weight*100)+'）'+(g.eligible?' 暴击率 '+pp(g.rate)+'，总暴伤 '+pp(g.cd):' 不可暴击')),
+      '进化伤害 '+pp(s.evo)+'，额外伤害 '+pp(s.add)+'，'+(s.critical?'有':'无')+'强击',
+      $('baseSummary').textContent,
+      '所选 · '+$('chosen').textContent,
+      '同释放次数下整场期望 '+pct(selected.gain)+'，攻速变化 '+signed(selected.delta.speed)+' 点',
+      '短刀参数为暴击率 +'+s.daggerRate+'、暴伤 −'+s.penalty+'，原增伤刻印 '+pp(s.old),
+      '未计入厚钝荆棘等特殊转换。'
+    ].join('\n');
+  }
+  base.addEventListener('submit',e=>{e.preventDefault();if(!read(true))base.querySelector('[aria-invalid="true"]')?.focus()});
+  base.addEventListener('input',e=>{if(e.target.type==='number')read()});
+  base.addEventListener('change',e=>{if(e.target.type!=='number')read()});
+  base.addEventListener('focusout',e=>{if(e.target.type==='number'&&!e.target.validity.valid)read(true)});
+  $('split').addEventListener('click',()=>{
+    if(!read(true)||state.main.length===3)return;
+    const i=state.main.length-1,previous=state.main[i];
+    const added=Math.round(previous.share*50)/100;
+    previous.share=Number((previous.share-added).toFixed(8));
+    state.main.push({...previous,share:added});buildGroups();read();controls.get('skill'+(i+1)+'rate').focus();
+    message('已平分上一组的占比，可分别修改两组属性。');
+  });
+  $('merge').addEventListener('click',()=>{
+    if(!read(true)||state.main.length<=1)return;
+    const tail=state.main.pop(),last=state.main[state.main.length-1];last.share=Number((last.share+tail.share).toFixed(8));
+    buildGroups();read();message('已合并占比，沿用前一组的暴击率和暴伤。');
+    if($('merge').hidden)$('split').focus();
+  });
+  $('matrix').addEventListener('change',e=>{
+    if(!e.target.matches('.radio'))return;
+    const k=e.target.name.slice(7);plan={...plan,[k]:Number(e.target.value)};auto=false;render();
+  });
+  $('useBest').addEventListener('click',()=>{auto=true;render()});
+  $('useBase').addEventListener('click',()=>{auto=false;plan={...state.now};render()});
+  $('reset').addEventListener('click',()=>{
+    if(undo){restore(undo);undo=null;$('reset').querySelector('span').textContent='恢复示例';message('已撤销恢复操作。')}
+    else{undo=snapshot();state=defaults();auto=true;plan={...state.now};$('reset').querySelector('span').textContent='撤销恢复';message('已恢复示例参数。')}
+    populate();
+  });
+  base.addEventListener('input',()=>{if(undo){undo=null;$('reset').querySelector('span').textContent='恢复示例'}});
+  $('copyResult').addEventListener('click',async()=>{
+    if(!selected){read(true);message('请先检查当前实战属性。');return}
+    const text=summary();
+    try{await navigator.clipboard.writeText(text);message('结果已复制。')}
+    catch(e){$('resultText').value=text;$('fallback').showModal();$('resultText').select()}
+  });
+  try{const data=JSON.parse(localStorage.getItem(STORE));if(validateSave(data))restore(data)}catch(e){storeOK=false}
+  buildOriginal();populate();
+})();
+</script>
+</body>
+</html>
