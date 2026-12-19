@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>多重暴击收益计算器 · 钉锤对比与收益曲线 · 命运方舟</title>
+<title>多重暴击收益计算器 · 尖刺重锤、精密短刀与钉锤对比 · 命运方舟</title>
 <style>:root{
  color-scheme:dark;
  --background:#0b111b;--panel:#121d2b;--line:#293949;--muted:#a5b6c8;--text:#f0f4f8;
@@ -500,6 +500,23 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
 #base .pair{align-items:start}
 #base .pair label{font-size:.83rem}
 .engravingRow{margin-top:1.05rem}
+#hammerLink{font-size:.8rem;text-decoration:none}
+#hammerLink:hover{text-decoration:underline}
+.engraveToggle{display:flex;align-items:center;gap:.55rem;min-height:2.8rem;font-size:.86rem;color:#d8e3ef}
+.engraveToggle input{margin:0;flex:none;width:1.09rem;height:1.09rem;cursor:pointer}
+.engraveToggle span{font-size:.75rem;margin-left:auto;color:var(--muted)}
+.engraveToggle:has(:checked) span{color:var(--amber)}
+#dual:disabled,.engraveToggle:has(:disabled){cursor:default}
+#slotHint{margin-top:-.25rem}
+#hammerIncluded{color:var(--amber)}
+#hammerSettings+#advanced{margin:0;border-top:0}
+#base #hammerSettings .chanceLine{align-items:center;margin-top:.78rem}
+.chanceCost{display:grid;gap:.25rem}
+.chanceCost strong{color:var(--loss);font-size:.86rem;font-weight:560}
+#hammerStats,#daggerStats{text-align:right}
+.equipCard summary>span:first-child{flex-shrink:0}
+.equipCard #hammerSettings .hint{margin-top:.65rem}
+.equipCard #hammerSettings select{font-size:.9rem}
 .equipCard details{margin-top:.68rem;border-block:1px solid var(--line)}
 .equipCard summary{min-height:2.7rem;font-size:.85rem}
 .equipCard summary .small{margin-left:auto}
@@ -543,6 +560,29 @@ textarea{margin:.75rem 0;padding:.6rem;resize:vertical}
 .resultGrid .track{grid-area:auto}
 .resultGrid .metric strong{text-align:right}
 .resultGrid .labText{font-size:.775rem}
+.options.paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hammerBox{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);column-gap:3rem;align-items:center;align-content:center;scroll-margin-top:1rem;container-type:inline-size}
+#hammerBox .sheading{align-self:end;flex-wrap:wrap}
+#hammerBox .hint{font-size:.86rem}
+#hammerTable{grid-column:2;grid-row:1/4;margin:0;table-layout:fixed}
+#hammerTable th:first-child{width:40%}
+#hammerTable th,#hammerTable td{padding-block:.49rem;white-space:normal;overflow-wrap:anywhere}
+#hammerTable td{font-weight:610}
+#hammerTable th:last-child,#hammerTable td:last-child{padding-right:0}
+#hammerTable tbody th{color:#d8e3ef;font-size:.83rem}
+#hammerVerdict{color:#d3e0ec;align-self:start}
+#hammerVerdict strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:60.01rem){
+ .resultGrid{grid-template-rows:auto auto 1fr}
+ .resultGrid .choices{align-self:stretch}
+ .resultGrid .choiceGrid{padding-block:.82rem}
+}
+@container(max-width:23rem){
+ #hammerTable th,#hammerTable td,#hammerTable tbody th{font-size:.79rem;padding-inline:.1rem}
+ #hammerTable th:first-child{width:41%}
+ .equipCard #hammerSettings select,#orig-dagger{font-size:.83rem;padding-inline:.3rem}
+ #hammerStats,#daggerStats{font-size:.75rem}
+}
 html{scroll-padding-block-start:0}
 #curve{scroll-margin-top:1rem}
 @container (max-width:38rem){
@@ -572,7 +612,10 @@ html{scroll-padding-block-start:0}
 @media(max-width:60rem){
  #skipExtras{display:inline-flex;font-size:.84rem;min-height:2.5rem;align-items:center;margin-top:.38rem}
  .setupGrid{grid-template-columns:100%}
- .resultGrid{grid-template-columns:100%;grid-template-areas:"hero" "choices" "thorn" "marginal"}
+ .resultGrid{grid-template-columns:100%;grid-template-areas:"hero" "choices" "hammer" "thorn" "marginal"}
+ #hammerBox{grid-area:hammer;grid-template-columns:100%}
+ #hammerBox .hint{font-size:.81rem}
+ #hammerTable{grid-column:auto;grid-row:auto;margin-top:.52rem}
  .panelFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
  .extras{grid-template-columns:1fr 1fr;align-items:start}
  .recap{grid-column:1/-1}
@@ -583,6 +626,7 @@ html{scroll-padding-block-start:0}
  .resultGrid .heroContent{max-width:100%}
  .resultGrid .astro{width:49%;opacity:.29;right:-2rem}
  .resultGrid .hero{position:sticky;top:.3rem}
+ #hammerBox{scroll-margin-top:14.5rem}
  .notice{display:block}
  .treeCard,.equipCard,.skillCard,.recap{padding:1.04rem .94rem}
 }
@@ -694,16 +738,33 @@ html{scroll-padding-block-start:0}
     </section>
     <div class="extras">
       <section class="card equipCard" aria-labelledby="equipTitle">
-        <div class="sheading"><h2 id="equipTitle"><span class="stepNum">03</span>刻印与实战加成</h2></div>
+        <div class="sheading"><h2 id="equipTitle"><span class="stepNum">03</span>刻印与实战加成</h2><a id="hammerLink" href="#hammerBox" hidden>重锤对比 ↓</a></div>
         <div class="pair engravingRow">
-          <div><label for="orig-dagger">当前刻印</label><select id="orig-dagger"><option value="0">增伤刻印</option><option value="1">精密短刀</option><option value="-1">不比较刻印</option></select></div>
+          <div><label for="orig-dagger">当前刻印</label><select id="orig-dagger"><option value="0">增伤刻印</option><option value="1">精密短刀</option><option value="2">尖刺重锤</option><option value="3">短刀 + 重锤</option><option value="-1">不比较刻印</option></select></div>
           <div data-field="old"></div>
         </div>
+        <div id="engravingSettings">
+        <label for="dual" class="engraveToggle"><input type="checkbox" id="dual">允许短刀和重锤同时携带<span>占两格</span></label>
+        <p class="hint" id="slotHint"></p>
+        <label for="hammerHidden" class="engraveToggle" id="hammerIncluded" hidden><input type="checkbox" id="hammerHidden">站街暴伤未计入尖刺重锤</label>
+        <details id="hammerSettings">
+          <summary><span>尖刺重锤参数</span><span class="small" id="hammerStats"></span></summary>
+          <div class="pair">
+            <div><label for="hammerBook">重锤刻印等级</label><select id="hammerBook"></select></div>
+            <div><label for="hammerStone">重锤能力石</label><select id="hammerStone"></select></div>
+          </div>
+          <div class="pair chanceLine">
+            <div data-field="hammerChance"></div>
+            <div class="chanceCost"><span class="small">每次触发伤害降低 20%</span><strong id="hammerLoss"></strong></div>
+          </div>
+          <p class="hint">触发率默认用社区估计的 10%，可手动修改。按每次攻击计算一次，普通命中也受影响。</p>
+        </details>
         <details id="advanced">
           <summary><span>精密短刀参数</span><span class="small" id="daggerStats"></span></summary>
           <div class="pair"><div data-field="daggerRate"></div><div data-field="penalty"></div></div>
           <p class="hint">默认按遗物 4 阶计算。当前刻印已计入站街面板，切换时只计算差值。</p>
         </details>
+        </div>
         <div class="buffHead"><h3>全技能加成</h3><span class="small">选填</span></div>
         <p class="hint">只填站街面板以外的增益，如队友暴击、肾上腺素和职业增益。没有就留 0。</p>
         <div class="pair"><div data-field="bonusRate"></div><div data-field="bonusCD"></div></div>
@@ -838,6 +899,23 @@ html{scroll-padding-block-start:0}
         <div class="choiceFoot"><span id="count"></span><span id="gap"></span></div>
         <p id="speedWarning" class="hint"></p>
       </section>
+      <section class="card" id="hammerBox" aria-labelledby="hammerTitle" tabindex="-1">
+          <div class="sheading">
+            <h2 id="hammerTitle"><svg aria-hidden="true"><use href="#gem"/></svg>尖刺重锤对比</h2>
+            <button type="button" class="action" id="toggleHammer">换上重锤</button>
+          </div>
+          <p class="hint" id="hammerBasis"></p>
+          <table id="hammerTable">
+            <caption class="sr">沿用所选天赋，尖刺重锤在两种第五排下的整场增幅</caption>
+            <thead><tr><th scope="col">携带重锤</th><th scope="col">多重暴击</th><th scope="col" id="hammerThornLabel">钉锤</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" id="hammerSwapLabel">替换增伤刻印</th><td id="hammerSwapMulti"></td><td id="hammerSwapThorn"></td></tr>
+              <tr id="hammerKnifeRow"><th scope="row">替换精密短刀</th><td id="hammerKnifeMulti"></td><td id="hammerKnifeThorn"></td></tr>
+              <tr><th scope="row">相对空刻印位</th><td id="hammerEmptyMulti"></td><td id="hammerEmptyThorn"></td></tr>
+            </tbody>
+          </table>
+          <p class="hint" id="hammerVerdict" aria-live="polite"></p>
+      </section>
       <section class="card marginal">
         <h2><svg aria-hidden="true"><use href="#chart"/></svg>原配装再加 10 点</h2>
         <div id="more"></div>
@@ -918,6 +996,10 @@ html{scroll-padding-block-start:0}
         <p>伤害占比来自原配装的伤害统计。拆分主力可分别设置最多三组技能，其余伤害自动补足。切换特性时保持占比不变，实测占比变化后应重新填入。</p>
         <p>第二排共 3 级，突破极限最多 3 级，敏锐感知最多 2 级。第三排共 2 级。自动择优只在已投入的敏锐感知与突破极限、神魂强击与破坏战车之间换点。如果第四排只点了达人和粉碎中的一个，可以比较这两项。其余节点、未分配点数和锁定的排保持不动。</p>
         <p>第三排绝迹猛击的常驻暴击率已在面板中。勾选方向性技能才补对应的暴伤。禁断咒语的额外法力技能进化伤害按技能勾选，整场曲线也会计入。单技能参考曲线按通用进化伤害计算。满层达人和热情舞姿默认在实战时补入，站街已含时可勾选排除。</p>
+        <h3>尖刺重锤与精密短刀</h3>
+        <p>尖刺重锤是刻印，钉锤是第五排的厚钝荆棘，两者可以同时生效。已带重锤时，按站街总暴伤录入。如果游戏面板没有显示重锤提供的暴伤，勾选“站街暴伤未计入尖刺重锤”。</p>
+        <p>遗物 4 阶尖刺重锤加 52 点暴伤，能力石另加。负面效果按独立触发估算，期望倍率 = 1 − 触发率 × 20%。默认触发率 10%，即每次攻击平均乘 0.98。换下时会同时移除暴伤加成和负面效果。</p>
+        <p>默认比较同一格的增伤刻印、短刀和重锤。允许同时携带时，按两枚相同增伤的刻印独立相乘，短刀与重锤各替换一枚。重锤对比表固定所选的二至四排天赋，分别比较两种第五排。表中正值表示带重锤更高，负值表示不带更高。</p>
         <h3>如何对比钉锤</h3>
         <p>第五排普通天赋填同等点数实际提供的进化伤害，示例为 2 级共 21 点。切换钉锤等级时，普通天赋的数值会等比例调整，可再修改。普通天赋会自动补上实战收益与站街已含部分的差值。伫立英姿按满层预填，音速突破和法力熔炉按上限预填，请按实战调整。钉锤默认站街已含固定加成，超出 80% 的转化由计算器处理。</p>
         <p>同配装对比只换第五排。点击“选多重最优”或“选钉锤最优”可分别套用该分支的最高期望搭配。两边择优后的差距按两套最优伤害之比计算。</p>
@@ -935,6 +1017,8 @@ html{scroll-padding-block-start:0}
         <div class="links">
           <a href="https://www.playlostark.com/en-us/game/releases/crit-the-halls?language-picker=true" target="_blank" rel="noreferrer">官方多重暴击与钉锤规则 ↗</a>
           <a href="https://lostark.wiki/database/engravings/precise-dagger-303" target="_blank" rel="noreferrer">精密短刀等级表 ↗</a>
+          <a href="https://lostark.wiki/database/engravings/keen-blunt-weapon-141" target="_blank" rel="noreferrer">尖刺重锤等级与能力石 ↗</a>
+          <a href="https://www.inven.co.kr/board/lostark/5348/93071" target="_blank" rel="noreferrer">重锤负面触发率估值 ↗</a>
           <a href="https://gamelobby.kr/games/lost-ark/topics/checkpoint-bb7d1316716a1c/" target="_blank" rel="noreferrer">进化天赋数值 ↗</a>
         </div>
       </div>
@@ -951,6 +1035,10 @@ html{scroll-padding-block-start:0}
 const ArkMath = (() => {
   "use strict";
   const axes=["sense","smite","master","dagger"];
+  // 沿用旧存档的刻印编号。0 为增伤，1 为短刀，2 为重锤，3 为两枚同时携带。
+  const hasKnife=id=>id===1||id===3;
+  const hasHammer=id=>id===2||id===3;
+  const hammerFactor=s=>1-(s.hammerChance??10)/100*.2;
   function hit(rate, cd, critical) {
     const r=rate/100, base=1+r*(cd/100-1);
     return critical ? base + .12*(base-Math.max(0,1-r)) : base;
@@ -966,6 +1054,7 @@ const ArkMath = (() => {
   }
   function available(s,k) {
     if(s.now[k]===-1) return [-1];
+    if(k==="dagger"&&s.hammerCD!=null)return s.dual?[0,1,2,3]:[0,1,2];
     const n=k==="sense"?Math.min(2,s.senseSlots):k==="smite"?Math.min(2,s.smiteSlots):1;
     return Array.from({length:n+1},(_,i)=>i);
   }
@@ -986,12 +1075,14 @@ const ArkMath = (() => {
       {effective:rate,converted:0};
   }
   function delta(s,t) {
-    const x=t.sense-s.now.sense, y=t.smite-s.now.smite, a=t.master-s.now.master, z=t.dagger-s.now.dagger;
+    const x=t.sense-s.now.sense, y=t.smite-s.now.smite, a=t.master-s.now.master;
+    const z=Number(hasKnife(t.dagger))-Number(hasKnife(s.now.dagger));
+    const h=Number(hasHammer(t.dagger))-Number(hasHammer(s.now.dagger));
     const thorn=t.thorn??s.now.thorn??0;
     const fifth=(thorn-(s.now.thorn||0))*(thornRule(s).fixed-(s.altEvo||0));
     return {
-      rate:4*x+12*y+7*a+s.daggerRate*z, cd:-s.penalty*z, evo:-5*x-10*y-20*a+fifth, thorn,
-      add:8.5*a, speed:-4*y, factor:Math.pow(1+s.old/100,-z)
+      rate:4*x+12*y+7*a+s.daggerRate*z,cd:-s.penalty*z+(s.hammerCD||0)*h,evo:-5*x-10*y-20*a+fifth,thorn,
+      add:8.5*a,speed:-4*y,factor:Math.pow(1+s.old/100,-z-h)*Math.pow(hammerFactor(s),h)
     };
   }
   const empty={rate:0,cd:0,evo:0,add:0,speed:0,factor:1};
@@ -1017,12 +1108,13 @@ const ArkMath = (() => {
     return {gain:total-1,items,common,delta:d};
   }
   function test(s,t) {
+    if(!available(s,'dagger').includes(t.dagger))return null;
     if((t.sense>=0&&(t.sense>2||t.sense>s.senseSlots))||(t.smite>=0&&(t.smite>2||t.smite>s.smiteSlots)))return null;
     const d=delta(s,t);
     // 仅比较进化伤害在两种第五排下均有效的搭配。
     if(s.now.thorn!=null&&s.evo+d.evo+(d.thorn?-1:1)*(thornRule(s).fixed-s.altEvo)<-1e-7)return null;
     const value=evaluate(s,d);
-    return value?{...value,plan:t,cost:axes.reduce((a,k)=>a+Math.abs(s.now[k]-t[k]),Number(value.delta.thorn!==(s.now.thorn||0)))}:null;
+    return value?{...value,plan:t,cost:axes.reduce((a,k)=>a+(k==='dagger'?Number(s.now[k]!==t[k]):Math.abs(s.now[k]-t[k])),Number(value.delta.thorn!==(s.now.thorn||0)))}:null;
   }
   function rank(s) {
     return possible(s).map(t=>test(s,t)).filter(Boolean).sort((a,b)=>{
@@ -1030,13 +1122,15 @@ const ArkMath = (() => {
       return Math.abs(diff)>1e-10?diff:b.delta.speed-a.delta.speed||a.cost-b.cost;
     });
   }
-  function daggerValue(s){
+  function engravingComparison(s,plan,kind){
     if(s.now.dagger===-1)return null;
-    const forward=s.now.dagger===0;
-    const r=test(s,{...s.now,dagger:forward?1:0});
-    if(!r)return null;
-    return (1+s.old/100)*(forward?(1+r.gain):1/(1+r.gain))-1;
+    const keep=s.dual&&(kind===2?hasKnife(plan.dagger):hasHammer(plan.dagger))?3-kind:0;
+    const withoutItem=test(s,{...plan,dagger:keep}),withItem=test(s,{...plan,dagger:kind+keep});
+    if(!withoutItem||!withItem)return null;
+    const ratio=(1+withItem.gain)/(1+withoutItem.gain);
+    return {keep,swap:ratio-1,empty:ratio*(1+s.old/100)-1};
   }
+  function daggerValue(s){return engravingComparison(s,s.now,1)?.empty??null}
   function multi(c) {return Math.max(0,Math.min(1,(c-100)/100));}
   function top(c) {
     const stacks=Math.floor(c/100);
@@ -1104,7 +1198,8 @@ const ArkMath = (() => {
     const single=cd=>profile([{weight:1,eligible:true,cd,offset:0,extraEvo:0}]);
     return {regular,fixed,whole,single,anchor};
   }
-  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top,thornRule,minEvo,sweep};
+  return {hit,groups,axes,available,possible,delta,evaluate,test,rank,daggerValue,multi,top,thornRule,minEvo,sweep,
+    hasKnife,hasHammer,hammerFactor,engravingComparison};
 })();
 
 /* 站街属性作为基准。已显示在面板的常驻天赋只在更换方案时计算差值。 */
@@ -1129,17 +1224,21 @@ const ArkProfile=(()=>{
     streetRate:['站街暴击率',0,1000,65],streetEvo:['进化伤害',0,1000,85],
     streetAdd:['额外伤害',0,1000,50],streetCD:['暴击伤害',100,10000,250],
     altEvo:['普通天赋实战进化',0,100],shownEvo:['其中站街已含',0,100],
-    old:['原增伤刻印',0,200],daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100],
+    old:['每枚增伤刻印',0,200],daggerRate:['短刀加暴击率',0,100],penalty:['短刀减暴伤',0,100],
+    hammerChance:['负面触发率',0,100],
     bonusRate:['额外暴击率',-100,1000],bonusCD:['额外暴伤',-100,10000],
     bonusEvo:['额外进化伤害',-100,1000],bonusAdd:['额外伤害加成',-100,1000],
     restRate:['其他技能暴击率加成',-1000,1000],restCD:['其他技能暴伤加成',-10000,10000]
   };
-  const flags=['bonus','noncrit','masterShown','thornHidden','danceShown','lock2','lock3','lock4','restMana','restHead'];
+  const flags=['bonus','noncrit','masterShown','thornHidden','danceShown','lock2','lock3','lock4','restMana','restHead','dual','hammerHidden'];
+  const hammerBooks=[36,38,40,42,44,46,48,50,52],hammerStones=[0,7.5,9.4,13.2,15];
+  const hammerDefaults={hammerBook:52,hammerStone:0,hammerChance:10,dual:false,hammerHidden:false};
   const blank=()=>({
     streetRate:null,streetEvo:null,streetAdd:null,streetCD:null,tree:Object.fromEntries(tree.flatMap(t=>t.nodes.map(([id])=>[id,0]))),
     bonusRate:0,bonusCD:0,bonusEvo:0,bonusAdd:0,restRate:0,restCD:0,
     main:[{rate:0,cd:0,share:60,mana:false,head:false}],fifth:'',altKind:'standing',
     level:2,altEvo:21,shownEvo:12,dagger:0,old:17,daggerRate:21,penalty:6,
+    ...hammerDefaults,
     ...Object.fromEntries(flags.map(f=>[f,false])),migrated:false
   });
   function example(){
@@ -1162,7 +1261,9 @@ const ArkProfile=(()=>{
   function battle(p){
     const a=p.tree,thorn=p.fifth==='thorn';
     const master=a.master&&!p.masterShown;
-    const commonRate=p.streetRate+p.bonusRate+(master?7:0),commonCD=p.streetCD+p.bonusCD;
+    const hammerCD=p.hammerBook+p.hammerStone;
+    const commonRate=p.streetRate+p.bonusRate+(master?7:0);
+    const commonCD=p.streetCD+p.bonusCD+(p.hammerHidden&&ArkMath.hasHammer(p.dagger)?hammerCD:0);
     const fifth=!p.fifth?0:thorn?(p.thornHidden?9.5*p.level:0):p.altEvo-p.shownEvo;
     const evo=p.streetEvo+p.bonusEvo+fifth+(p.danceShown?0:6*a.dance);
     const add=p.streetAdd+p.bonusAdd+(master?8.5:0);
@@ -1171,6 +1272,7 @@ const ArkProfile=(()=>{
     const rest=group({rate:p.restRate,cd:p.restCD,mana:p.restMana,head:p.restHead});
     return {main:p.main.map(group),restRate:rest.rate,restCD:rest.cd,restEvo:rest.extraEvo,commonRate,commonCD,
       evo,add,bonus:p.bonus,critical:!!a.critical,noncrit:p.noncrit,old:p.old,daggerRate:p.daggerRate,penalty:p.penalty,
+      hammerCD,hammerChance:p.hammerChance,dual:p.dual,
       altEvo:p.altEvo,thornLevel:p.level,senseSlots,smiteSlots,
       now:{sense:p.lock2||!senseSlots?-1:a.sense,smite:p.lock3||!smiteSlots?-1:a.smite,
         master:p.lock4||a.master===a.crush?-1:a.master,dagger:p.dagger,thorn:Number(thorn)}};
@@ -1195,14 +1297,15 @@ const ArkProfile=(()=>{
   }
   function valid(p){
     const inRange=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
-    return p&&p.tree&&validTree(p)&&[1,2].includes(p.level)&&[-1,0,1].includes(p.dagger)&&
+    return p&&p.tree&&validTree(p)&&[1,2].includes(p.level)&&[-1,0,1,2,3].includes(p.dagger)&&
+      (p.dagger!==3||p.dual)&&hammerBooks.includes(p.hammerBook)&&hammerStones.includes(p.hammerStone)&&
       (p.fifth===''||p.fifth==='thorn'||Object.hasOwn(fifths,p.fifth))&&Object.hasOwn(fifths,p.altKind)&&
       (!p.fifth||p.fifth==='thorn'||p.fifth===p.altKind)&&flags.every(id=>typeof p[id]==='boolean')&&
       Object.entries(fields).every(([id,[,a,b]])=>(id.startsWith('street')&&p[id]===null)||inRange(p[id],a,b))&&
       Array.isArray(p.main)&&inRange(p.main.length,1,3)&&p.main.every(g=>inRange(g.rate,-1000,1000)&&inRange(g.cd,-10000,10000)&&
       inRange(g.share,0,100)&&typeof g.mana==='boolean'&&typeof g.head==='boolean');
   }
-  return {tree,fifths,fields,flags,blank,example,battle,spent,validTree,standingEvo,migrate,valid};
+  return {tree,fifths,fields,flags,hammerBooks,hammerStones,hammerDefaults,blank,example,battle,spent,validTree,standingEvo,migrate,valid};
 })();
 </script>
 <script>function createCurvePanel(options){
@@ -1316,7 +1419,8 @@ const ArkProfile=(()=>{
       return;
     }
     $('curveContext').textContent=s.thornLevel+' 级钉锤  ·  多重暴击方案的进化伤害 '+pp(model.regular)+
-      '（含第五排 '+pp(s.altEvo)+'）  ·  强击'+(s.critical?'开启':'关闭')+'  ·  纵轴为钉锤相对多重暴击的增幅';
+      '（含第五排 '+pp(s.altEvo)+'）  ·  强击'+(s.critical?'开启':'关闭')+
+      (ArkMath.hasHammer((basis==='base'?s.now:p).dagger)?'  ·  整场暴伤含尖刺重锤':'')+'  ·  纵轴为钉锤相对多重暴击的增幅';
     const a=model.anchor;
     $('curveUse').textContent=a?'整场虚线的横轴是'+a.name+'的暴击率（钉锤限制前）。其他技能保持原有的暴击率差，整场按各技能的实际暴伤和原伤害占比计算。':
       '当前有伤害占比的技能均无法暴击。图中仅展示假设可暴击时的单技能收益。';
@@ -1486,7 +1590,12 @@ const ArkProfile=(()=>{
   function optionText(s,k,n,long=false){
     if(n<0)return '固定不动';
     if(k==='master')return n?'满层达人':'粉碎';
-    if(k==='dagger')return n?'精密短刀':pp(s.old)+' 增伤';
+    if(k==='dagger'){
+      const bonus=pp(s.old)+' 增伤';
+      if(n===0)return bonus+(s.dual?' ×2':'');
+      if(n===3)return long?'精密短刀 + 尖刺重锤':'短刀 + 重锤';
+      return (n===1?'精密短刀':'尖刺重锤')+(s.dual?' + '+(long?bonus:pp(s.old)):'');
+    }
     if(!long)return n+' 级';
     const left=s[k+'Slots']-n;
     return [n?titles[k]+' '+n:'',left?(k==='sense'?'突破极限':'战车')+' '+left:''].filter(Boolean).join(' + ');
@@ -1495,7 +1604,7 @@ const ArkProfile=(()=>{
     const list=keys.filter(k=>p[k]!==s.now[k]).map(k=>{
       const n=p[k]-s.now[k];
       if(k==='sense'||k==='smite')return (n>0?titles[k]:(k==='sense'?'突破极限':'战车'))+' +'+Math.abs(n)+' 级';
-      return '换'+optionText(s,k,p[k]);
+      return '换成'+optionText(s,k,p[k],true);
     });
     if(p.thorn!==s.now.thorn)list.push(p.thorn?'换成 '+pathName(s,1):'换普通天赋');
     return list;
@@ -1554,6 +1663,13 @@ const ArkProfile=(()=>{
       for(const field of ['fifth','altKind'])$(field).add(new Option(name,key));
     }
     $('fifth').add(new Option('厚钝荆棘（钉锤）','thorn'));
+    P.hammerBooks.forEach((value,i)=>{
+      const label=i<5?'传说 '+i:'遗物 '+(i-4);
+      $('hammerBook').add(new Option(label+' 阶 · +'+value,value));
+    });
+    P.hammerStones.forEach((value,i)=>{
+      $('hammerStone').add(new Option(i?i+' 级 · +'+value:'不带能力石',value));
+    });
   }
   function readTree(p){
     for(const t of P.tree){
@@ -1630,6 +1746,7 @@ const ArkProfile=(()=>{
     }
     for(const k of P.flags)$(k).checked=profile[k];
     $('orig-dagger').value=String(profile.dagger);
+    for(const id of ['hammerBook','hammerStone'])$(id).value=String(profile[id]);
     $('fifth').value=profile.fifth;$('altKind').value=profile.altKind;
     $('thornLevel').value=String(profile.level);
     buildGroups();state=P.battle(profile);
@@ -1646,6 +1763,7 @@ const ArkProfile=(()=>{
   }
   function block(msg,show){
     selected=null;recommendation=null;
+    $('hammerLink').hidden=true;
     $('results').hidden=true;$('copyResult').disabled=true;
     for(const id of ['fastResults','fastCurve','skipExtras'])$(id).hidden=true;
     $('issues').textContent=show?msg:'';$('issues').hidden=!show;
@@ -1655,6 +1773,7 @@ const ArkProfile=(()=>{
   }
   function preview(p,s){
     const info=$('battleInfo');info.replaceChildren();
+    $('hammerLink').hidden=!p.fifth||p.dagger===-1;
     const wrap=make('div','previewStats');
     for(const [l,n] of [['进化伤害',s.evo],['额外伤害',s.add]]){
       const div=make('div');div.append(make('span','small',l),make('strong','',pp(n)));wrap.append(div);
@@ -1672,16 +1791,22 @@ const ArkProfile=(()=>{
   }
   function currentNames(p){
     return [...P.tree.slice(1).map(t=>t.nodes.filter(([id])=>p.tree[id]).map(([id,n])=>n+(t.row===4?'':' '+p.tree[id])).join(' + ')||nodeTitle(t)+'未填'),
-      !p.fifth?'第五排未填':(p.fifth==='thorn'?'钉锤':P.fifths[p.fifth][0])+' '+p.level,optionText(state,'dagger',p.dagger)].join(' / ');
+      !p.fifth?'第五排未填':(p.fifth==='thorn'?'钉锤':P.fifths[p.fifth][0])+' '+p.level,optionText(state,'dagger',p.dagger,true)].join(' / ');
   }
   function read(committed=false,blurred=''){
     const p=P.blank(),val=k=>controls.get(k).valueAsNumber;
     for(const id of P.flags)p[id]=$(id).checked;
     p.fifth=$('fifth').value;p.level=Number($('thornLevel').value);p.altKind=$('altKind').value;
     p.dagger=Number($('orig-dagger').value);p.migrated=profile.migrated;
+    for(const id of ['hammerBook','hammerStone'])p[id]=Number($(id).value);
+    if(p.dagger===3)p.dual=$('dual').checked=true;
+    $('dual').disabled=p.dagger===3;
+    $('engravingSettings').hidden=p.dagger===-1;
+    $('hammerIncluded').hidden=!engine.hasHammer(p.dagger);
+    $('slotHint').textContent=p.dual?'短刀和重锤各替换一枚同等增伤的刻印。':'用同一个刻印位比较增伤刻印、精密短刀和尖刺重锤。';
     readTree(p);
     for(const k of ['restRate','restCD'])controls.get(k).disabled=p.noncrit;
-    for(const k of ['old','daggerRate','penalty'])controls.get(k).disabled=p.dagger===-1;
+    for(const k of ['old','daggerRate','penalty','hammerChance'])controls.get(k).disabled=p.dagger===-1;
     let first='',show=false,invalid=false;
     const issue=(msg,field,always=false)=>{
       const visible=always||committed||blurred===field||controls.get(field)?.getAttribute('aria-invalid')==='true';
@@ -1712,9 +1837,13 @@ const ArkProfile=(()=>{
     $('evoHint').textContent=!p.fifth?'选择当前天赋，用于扣除换到钉锤时失去的进化伤害。':isThorn?'钉锤固定进化 +'+(p.level*9.5)+' 点，超过 80% 的暴击率由计算器转化。普通天赋填换回后的总收益。':
       cap+'只补实战与站街的差值。若面板已含全部效果，两格填相同数值。';
     const s=P.battle(p);
+    const chanceOK=controls.get('hammerChance').validity.valid;
+    $('hammerStats').textContent='暴伤 +'+rnd(s.hammerCD)+(chanceOK?' / 期望 ×'+rnd(engine.hammerFactor(s),5):'');
+    $('hammerLoss').textContent=chanceOK?'平均损失 '+pp(p.hammerChance*.2):'—';
     $('cdHint').textContent=p.streetCD!=null&&s.main.every(g=>Number.isFinite(g.cd))?
       '主力总暴伤 '+s.main.map(g=>pp(g.cd+(p.bonus?300:0))).join(' / ')+'。':'仅给主力技能增加 300 点暴伤。';
     const extras=[];
+    if(p.hammerHidden&&engine.hasHammer(p.dagger))extras.push('尖刺重锤补 '+rnd(s.hammerCD)+' 点暴伤');
     if(p.tree.master&&!p.masterShown)extras.push('满层达人补 7 点暴击、8.5 点额外伤害');
     if(p.tree.dance&&!p.danceShown)extras.push('热情舞姿补 '+p.tree.dance*6+' 点进化');
     const fifth=isThorn?(p.thornHidden?p.level*9.5:0):p.altEvo-p.shownEvo;
@@ -1732,7 +1861,7 @@ const ArkProfile=(()=>{
     if(!first&&s.add<0)issue('实战额外伤害不能低于 0%。','bonusAdd',true);
     if(!first&&engine.groups(s).some(g=>g.eligible&&g.weight>1e-10&&(g.rate<0||g.cd<100)))issue('技能实战暴击率不能低于 0%，总暴伤不能低于 100%。请核对加成。','',true);
     const resetPlan=keys.some(k=>state.now[k]!==s.now[k])||state.now.thorn!==s.now.thorn||
-      state.senseSlots!==s.senseSlots||state.smiteSlots!==s.smiteSlots;
+      state.senseSlots!==s.senseSlots||state.smiteSlots!==s.smiteSlots||state.dual!==s.dual;
     if(!invalid&&P.valid(p)){
       profile=p;
       if(resetPlan){auto=true;plan={...s.now}}
@@ -1761,7 +1890,8 @@ const ArkProfile=(()=>{
     const referenceDamage=1+engine.test(s,reference).gain;
     $('guide').textContent='按'+(plan.thorn?' ':'')+pathName(s,plan.thorn)+'计算各项单独替换的收益。自动择优会同时比较钉锤和多重暴击。';
     const rows=document.createDocumentFragment();
-    const info={sense:'每级替换突破极限',smite:'每级替换破坏战车',master:'达人按满层计算',dagger:'遗物 4 阶短刀'};
+    const info={sense:'每级替换突破极限',smite:'每级替换破坏战车',master:'达人按满层计算',
+      dagger:s.now.dagger===-1?'不比较刻印':s.dual?'比较两个刻印位':'同一格三选一'};
     for(const [k,n,other] of [['sense',2,'limit'],['smite',3,'tank']]){
       const t=P.tree[n-1],held=t.nodes.filter(([id])=>id!==k&&id!==other&&profile.tree[id]);
       const text=held.map(([id,name])=>name+' '+profile.tree[id]).join('、');
@@ -1775,6 +1905,7 @@ const ArkProfile=(()=>{
       box.append(name);
       const opts=engine.available(s,k);
       const list=make('div','options');list.style.setProperty('--n',opts.length);
+      if(k==='dagger'&&opts.length===4)list.classList.add('paired');
       if(opts[0]===-1){
         list.append(make('span','frozen',k==='sense'||k==='smite'?(k==='sense'?profile.lock2:profile.lock3)?'本排已锁定':'未投入可互换的点数':'固定不动'));
       }else{
@@ -1829,6 +1960,48 @@ const ArkProfile=(()=>{
   }
   function showGain(id,x){
     $(id).textContent=pct(x);$(id).className=tone(x);
+  }
+  function hammerTarget(s){
+    const keep=s.dual&&engine.hasKnife(plan.dagger)?1:0;
+    if(!engine.hasHammer(plan.dagger))return 2+keep;
+    return !s.dual&&s.now.dagger===1?1:keep;
+  }
+  function showHammer(s){
+    $('hammerBox').hidden=s.now.dagger===-1;
+    if(s.now.dagger===-1)return;
+    const keepKnife=s.dual&&engine.hasKnife(plan.dagger),wearing=engine.hasHammer(plan.dagger);
+    const target=hammerTarget(s),next=engine.test(s,{...plan,dagger:target});
+    $('toggleHammer').disabled=!next;
+    $('toggleHammer').textContent=wearing?(!s.dual&&target===1?'换回短刀':'换成 '+pp(s.old)+' 增伤'):
+      (!s.dual&&plan.dagger===1?'短刀换重锤':'换上重锤');
+    $('hammerBasis').textContent='固定所选二至四排天赋'+(keepKnife?'和精密短刀':'')+'。重锤增加 '+rnd(s.hammerCD)+
+      ' 点暴伤，负面效果平均损失 '+pp(s.hammerChance*.2)+' 伤害。表中正值表示带重锤更高。';
+    $('hammerSwapLabel').textContent='替换 '+pp(s.old)+' 增伤';
+    $('hammerThornLabel').textContent=pathName(s,1);
+    $('hammerKnifeRow').hidden=s.dual;
+    const cell=(id,n)=>{
+      if(n!=null)showGain(id,n);
+      else{$(id).className='neutral';$(id).textContent='—'}
+    };
+    let missing=false;
+    for(const [thorn,suffix] of ['Multi','Thorn'].entries()){
+      const path={...plan,thorn},eq=engine.engravingComparison(s,path,2);
+      cell('hammerSwap'+suffix,eq?.swap);
+      cell('hammerEmpty'+suffix,eq?.empty);
+      if(!s.dual){
+        const knife=engine.test(s,{...path,dagger:1}),hammer=engine.test(s,{...path,dagger:2});
+        cell('hammerKnife'+suffix,knife&&hammer?(1+hammer.gain)/(1+knife.gain)-1:null);
+        missing||=!knife;
+      }
+      missing||=!eq;
+    }
+    const verdict=$('hammerVerdict');
+    if(next){
+      const diff=(1+next.gain)/(1+selected.gain)-1;
+      verdict.replaceChildren('所选组合'+(wearing?'已带':'未带')+'重锤。按 '+pathName(s,plan.thorn)+' 计算，'+$('toggleHammer').textContent+'后整场伤害 ',
+        make('strong',tone(diff),pct(diff)),'。');
+    }else verdict.textContent='无法切换重锤。';
+    if(missing)verdict.append('“—”表示换装后属性不足，请核对暴击率和总暴伤。');
   }
   function compare(s,ranked){
     bestPaths=[0,1].map(t=>ranked.find(v=>v.plan.thorn===t));
@@ -1921,7 +2094,7 @@ const ArkProfile=(()=>{
     }else $('shortWindow').textContent='当前有伤害占比的技能均无法暴击。';
     const eq=engine.daggerValue(s);
     $('daggerEqual').textContent=eq===null?'刻印已固定或输入的原属性不足以替换短刀。':
-      '只比较刻印时，短刀相对空刻印位的增幅为 '+pct(eq)+'。原增伤刻印为 '+pp(s.old)+'。';
+      '沿用原配天赋，短刀相对空刻印位的增幅为 '+pct(eq)+'。每枚增伤刻印按 '+pp(s.old)+' 计算。';
   }
   function render(){
     const s=state, ranked=engine.rank(s);
@@ -1931,7 +2104,7 @@ const ArkProfile=(()=>{
     selected=manual||recommendation;plan={...selected.plan};
     $('baseSummary').textContent='原配 · '+currentNames(profile);
     $('count').textContent='已比较 '+ranked.length+' 种组合';
-    compare(s,ranked);setCurrent(s,selected);displayMatrix(s);insight(s);describe(s,selected);
+    compare(s,ranked);setCurrent(s,selected);displayMatrix(s);showHammer(s);insight(s);describe(s,selected);
     curves.refresh(s,plan);persist();
   }
   function snapshot(){
@@ -2024,7 +2197,10 @@ const ArkProfile=(()=>{
       $('baseSummary').textContent,
       '所选 · '+pathName(s,plan.thorn)+' / '+$('chosen').textContent,
       '同释放次数下整场期望 '+pct(selected.gain)+'，攻速变化 '+signed(selected.delta.speed)+' 点',
-      '短刀参数为暴击率 +'+s.daggerRate+'、暴伤 −'+s.penalty+'，原增伤刻印 '+pp(s.old),
+      s.now.dagger!==-1&&'精密短刀 · 暴击率 +'+s.daggerRate+'、暴伤 −'+s.penalty+'，每枚增伤刻印 '+pp(s.old),
+      s.now.dagger!==-1&&'尖刺重锤 · 暴伤 +'+rnd(s.hammerCD)+'，负面触发率 '+pp(s.hammerChance)+'，期望倍率 ×'+rnd(engine.hammerFactor(s),5),
+      s.now.dagger!==-1&&'沿用所选天赋'+(s.dual&&engine.hasKnife(plan.dagger)?'并保留短刀':'')+'，重锤替换增伤刻印 · 多重暴击 '+$('hammerSwapMulti').textContent+'，钉锤 '+$('hammerSwapThorn').textContent,
+      s.now.dagger!==-1&&!s.dual&&'重锤替换精密短刀 · 多重暴击 '+$('hammerKnifeMulti').textContent+'，钉锤 '+$('hammerKnifeThorn').textContent,
       '普通天赋 '+pp(s.altEvo)+' 进化伤害，对比 '+pathName(s,1)+'。暴击率为限幅前数值，原进化伤害不含钉锤转化。',
       '同配装只换第五排 · 多重暴击 '+$('multiNet').textContent+'，钉锤 '+$('thornNet').textContent+'，钉锤相对多重暴击 '+$('thornDiff').textContent,
       '多重最优 '+$('multiOpt').textContent+'，钉锤最优 '+$('thornOpt').textContent+'。'+$('bestDiff').textContent,
@@ -2034,6 +2210,11 @@ const ArkProfile=(()=>{
   $('matrix').addEventListener('change',e=>{
     if(!e.target.matches('.radio'))return;
     const k=e.target.name.slice(7);plan={...plan,[k]:Number(e.target.value)};auto=false;render();
+  });
+  $('toggleHammer').addEventListener('click',()=>{
+    const next={...plan,dagger:hammerTarget(state)};
+    if(state.now.dagger===-1||!engine.test(state,next))return;
+    auto=false;plan=next;render();
   });
   $('useBest').addEventListener('click',()=>{auto=true;render()});
   $('useBase').addEventListener('click',()=>{auto=false;plan={...state.now};render()});
@@ -2051,6 +2232,7 @@ const ArkProfile=(()=>{
   buildTree();
   try{
     const saved=JSON.parse(localStorage.getItem(STORE));
+    if(saved?.profile)saved.profile={...P.hammerDefaults,...saved.profile};
     const o=P.valid(saved?.profile)?saved:P.migrate(JSON.parse(localStorage.getItem(legacyStore)));
     if(o)restore(o);
   }catch(e){storeOK=false}
@@ -2058,7 +2240,7 @@ const ArkProfile=(()=>{
     if(!initial||typeof initial!=='object')return value===initial;
     return value&&Object.keys(initial).every(k=>unchanged(value[k],initial[k]));
   }
-  if(['#curve','#results','#thorn'].includes(location.hash)&&unchanged(profile,P.blank())){
+  if(['#curve','#results','#thorn','#hammerBox'].includes(location.hash)&&unchanged(profile,P.blank())){
     restore({profile:P.example(),sample:true});
   }
   lastLevel=profile.level;populate();
